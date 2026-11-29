@@ -294,3 +294,8 @@ NCE1_85_MP3 200 ACAO= '*' CL= 154173 ms= 1139.2
 - 外挂资源必须由静态服务器返回 Access-Control-Allow-Origin: * 等 CORS 响应头，否则前端 fetch book.json 与 .lrc 会被浏览器拦截并提示“课件配置加载失败”。
 - js/config.js 中 DEFAULT_BOOK_KEY 仍残留旧值 'YL5A'（实际回落至 data.json 第一项 NCE1），且 LRCParser.parse() 扣除 TIME_OFFSET(0.3s) 时未钳位至 0，极早期时间戳（如 [00:00.20]）会产生 -0.1 负值（播放时由 AudioController 钳位到 0）。
 - index.html 的 viewport 设置了 user-scalable=no，在部分移动端浏览器会限制双指缩放。
+
+### 拟引用推文草稿
+> 学《新概念》练跟读推荐用这个开源网页，打开就能单句点读、按1.2倍间隙自动停顿，不用手搓进度条。全套31个文件472.6KB、零构建直接跑，还自带4套1985英音版；不过外部音频冷启动约8秒，自挂课本得开CORS头不然加载失败。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/4
