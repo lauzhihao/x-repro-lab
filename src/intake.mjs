@@ -98,24 +98,63 @@ try {
   }
 }
 
+function expandTcoUrl(url, env) {
+  try {
+    const r = spawnSync(
+      'curl',
+      ['-sSL', '--max-redirs', '4', '--max-time', '8', '--max-filesize', '65536', '-w', '\n__FINAL_URL__:%{url_effective}', url],
+      { encoding: 'utf8', env, timeout: 10000 }
+    );
+    const out = String(r.stdout || '');
+    const mFinal = out.match(/__FINAL_URL__:(\S+)/);
+    const finalUrl = mFinal ? mFinal[1].trim() : '';
+    if (finalUrl && !/^https?:\/\/t\.co\//i.test(finalUrl)) return finalUrl;
+    const mMeta = out.match(/url=(https?:\/\/[^\s"'<>]+)/i) || out.match(/location\.replace\(["'](https?:\/\/[^"']+)["']\)/i);
+    if (mMeta && !/^https?:\/\/t\.co\//i.test(mMeta[1])) return mMeta[1];
+  } catch {}
+  return '';
+}
+
 export function fetchGithubContext(post) {
   const env = proxyEnv();
-  const textPool = [
+  const selfRepo = String(loadLocalConfig().github_repo || 'lauzhihao/x-repro-lab').toLowerCase();
+  const normalizeLinkItem = (item) => {
+    if (!item) return '';
+    if (typeof item === 'string') return item.includes('github.com') ? item.replace(/\s+/g, '') : item;
+    const raw = item.expanded || item.url || '';
+    const txt = typeof item.text === 'string' && item.text.includes('github.com') ? item.text.replace(/\s+/g, '') : '';
+    return [raw, txt].filter(Boolean).join('\n');
+  };
+  const rawLinks = [
+    ...(post.links || []).map(normalizeLinkItem),
+    ...(post.linked || []).map(normalizeLinkItem),
+    ...(post.context?.linked || []).map(normalizeLinkItem),
+  ].filter(Boolean);
+
+  const prePool = [
     post.text || '',
     post.quote_text || '',
     post.article_body || '',
-    ...(post.links || []),
-    ...(post.context?.linked || []).map((l) => l.url || ''),
+    ...rawLinks,
   ].join('\n').replace(/https?:\/\/\s+/gi, (m) => m.trim());
 
-  const matches = [...textPool.matchAll(/https?:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/gi)];
+  const tcoUrls = [...new Set([...prePool.matchAll(/https?:\/\/t\.co\/[A-Za-z0-9]+/gi)].map((m) => m[0]))].slice(0, 5);
+  const expandedUrls = tcoUrls.map((u) => expandTcoUrl(u, env)).filter(Boolean);
+  const textPool = [...expandedUrls, prePool].join('\n');
+
+  const matches = [...textPool.matchAll(/(?:https?:\/\/)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)/gi)];
   const repos = [];
   const seen = new Set();
   for (const m of matches) {
     const owner = m[1];
     const name = m[2].replace(/\.git$/i, '').replace(/[.,;:!?)]+$/, '');
     const slug = `${owner}/${name}`;
-    if (seen.has(slug.toLowerCase()) || /^(features|topics|sponsors|settings|marketplace|explore|about)$/i.test(owner)) continue;
+    if (
+      !name ||
+      slug.toLowerCase() === selfRepo ||
+      seen.has(slug.toLowerCase()) ||
+      /^(features|topics|sponsors|settings|marketplace|explore|about|orgs|users|search)$/i.test(owner)
+    ) continue;
     seen.add(slug.toLowerCase());
     try {
       const viewOut = execFileSync(

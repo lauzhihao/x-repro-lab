@@ -15,6 +15,17 @@ function flagVal(args, name) {
   return i >= 0 ? args[i + 1] : null;
 }
 
+function shanghaiDateCompact(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(date);
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.year}${map.month}${map.day}`;
+}
+
 function cmdStatus() {
   const active = getActiveRuns();
   const entries = Object.values(active);
@@ -174,30 +185,43 @@ try {
     if (!file || !fs.existsSync(file)) throw new Error('usage: lab_ctl.mjs intake-batch --file <json>');
     const local = loadLocalConfig();
     const cap = Number(local.daily_auto_cap || 2);
-    const todayPrefix = `lab-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+    const todayPrefix = `lab-${shanghaiDateCompact()}`;
     const existingToday = fs.existsSync(RUNS_DIR) ? fs.readdirSync(RUNS_DIR).filter((d) => d.startsWith(todayPrefix)).length : 0;
     const seenIds = loadSeenStatusIds();
     const candidates = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const blog = (msg) => console.log(`[${new Date().toISOString()}] [intake-batch] ${msg}`);
+    blog(`start file=${path.basename(file)} prefix=${todayPrefix} existingToday=${existingToday} cap=${cap} candidates=${candidates.length}`);
     let launched = 0;
     for (const c of candidates) {
       const sid = extractStatusId(c.url);
-      if (sid && seenIds.has(sid)) continue;
-      if (existingToday + launched >= cap || Object.keys(getActiveRuns()).length >= 1) break;
+      if (sid && seenIds.has(sid)) {
+        blog(`skip seen status=${sid}`);
+        continue;
+      }
+      const activeCount = Object.keys(getActiveRuns()).length;
+      if (existingToday + launched >= cap || activeCount >= 1) {
+        blog(`stop existingToday=${existingToday} launched=${launched} cap=${cap} active=${activeCount}`);
+        break;
+      }
       const tmpPost = `/tmp/xrl-batch-${process.pid}-${launched}.json`;
       fs.writeFileSync(tmpPost, JSON.stringify(c), 'utf8');
       try {
         const res = await cmdEvaluate({ url: c.url, postJsonPath: tmpPost });
         if (sid) seenIds.add(sid);
+        blog(`evaluate status=${sid} verdict=${res.verdict} stage=${res.stage} reason=${res.reason}`);
         if (res.verdict === 'GO') {
           launched++;
           await cmdRun({ url: c.url, postJsonPath: tmpPost });
         } else {
           appendHistory({ post_url: res.intake.post.url || c.url, verdict: 'NO_GO', stage: res.stage, reason: res.reason });
         }
+      } catch (err) {
+        blog(`error status=${sid}: ${err?.message || err}`);
       } finally {
         try { fs.unlinkSync(tmpPost); } catch {}
       }
     }
+    blog(`done launched=${launched}`);
   } else if (cmd === 'draft-quote') {
     const runId = args[0];
     if (!runId) throw new Error('usage: lab_ctl.mjs draft-quote <run_id> [--issue-url <url>] [--update-issue <num>]');
