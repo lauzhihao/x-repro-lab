@@ -1,0 +1,55 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "基于纯静态 HTML/CSS/ES Module 的《新概念英语》全四册（含美音与 1985 英音版）在线双语点读与跟读网页播放器，支持挂载自定义外挂课程资源。",
+  "summary_zh": "实测源码共 31 个文件（约 472.6 KB，无任何构建步骤与追踪脚本），通过本地静态 HTTP 服务即可直接运行，成功加载《新概念英语》全四册美音版与 1985 英音版共 8 套教材。在真实 Chromium 中验证了外部音频播放、单句点读跳转、1.2 倍等待跟读模式、四档双语译文切换、倍速、暗黑主题及 390px 移动端无溢出响应式排版，并实测通过自建带 CORS 头的静态服务成功加载自定义外挂 book.json/MP3/LRC 课本。",
+  "highlights": [
+    "零构建极简静态架构：无 package.json 与任何第三方 JS 依赖，18 个原生 ES Module 脚本共 66.3 KB，静态 HTTP 服务毫秒级响应（index.html 12.99ms）。",
+    "点读与跟读体验完整：单句点击可精准跳转音频进度（点击第 3 句 5.31s 后实测 currentTime 跳转并播放至 6.02s），跟读模式可自动暂停并切换为等待状态（play-btn waiting）预留 1.2 倍跟读间隙。",
+    "资源解耦与扩展性强：data.json 除四册美音版外还额外内置四册 1985 英音版；自建带 Access-Control-Allow-Origin: * 响应头的自定义目录（#MYBOOK）可无缝接入同一播放器。"
+  ],
+  "metrics": [
+    {
+      "name": "仓库体量与构建依赖",
+      "claimed": "纯前端静态页面，无需安装",
+      "observed": "31 个文件共 472,583 B（JS 66,267 B），BUILD_FILES=[]",
+      "note": "commit 0112c2a，直接 python3 http.server 即可提供服务"
+    },
+    {
+      "name": "教材分册与课数",
+      "claimed": "全四册（README：144 / 96 / 60 / 48 课）",
+      "observed": "美音版 NCE1=72 单元（两课合一覆盖 1-144 课）、NCE2=96、NCE3=60、NCE4=48；另含 1985 英音版 72 / 96 / 55 / 60 单元",
+      "note": "NCE1 按 001&002~143&144 双课合并为 72 个音频单元"
+    },
+    {
+      "name": "浏览器冷启动加载耗时（NCE1 首课）",
+      "claimed": "加载速度过得去，外部托管音频头回播放会转圈",
+      "observed": "字幕就绪 7,366 ms，音频元数据就绪 8,182 ms（时长 37.07s，readyState=4）",
+      "note": "远端容器探测外部 book.json 耗时 852.9–5,175.8 ms，NCE2 MP3（471,837 B）下载 4,706.6 ms，NCE1/NCE3 全量 MP3 拉取在 25s 超时窗口内超时"
+    },
+    {
+      "name": "自定义外挂资源与移动端适配",
+      "claimed": "支持 CORS 外挂目录及手机/电脑自适应",
+      "observed": "#MYBOOK 带 CORS 正常加载 4.01s MP3 与 4 句字幕；无 CORS 时提示加载失败；390x844 移动端 scrollWidth=390 无横向溢出",
+      "note": "已通过 desktop_*.png 与 mobile_responsive.png 截图验证"
+    }
+  ],
+  "gotchas": [
+    "外部托管资源（nce.mleo.site 与 85.mleo.site）受跨区网络波动影响明显，冷启动或远端全量拉取大课音频时可能出现数秒缓冲甚至超时。",
+    "外挂资源必须由静态服务器返回 Access-Control-Allow-Origin: * 等 CORS 响应头，否则前端 fetch book.json 与 .lrc 会被浏览器拦截并提示“课件配置加载失败”。",
+    "js/config.js 中 DEFAULT_BOOK_KEY 仍残留旧值 'YL5A'（实际回落至 data.json 第一项 NCE1），且 LRCParser.parse() 扣除 TIME_OFFSET(0.3s) 时未钳位至 0，极早期时间戳（如 [00:00.20]）会产生 -0.1 负值（播放时由 AudioController 钳位到 0）。",
+    "index.html 的 viewport 设置了 user-scalable=no，在部分移动端浏览器会限制双指缩放。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "远端隔离容器 local/claude-tokyo:ubuntu24 缺少 git，且在 --cap-drop=ALL 下 apt-get 无法写入列表目录（Permission denied）",
+      "fix": "改用容器内自带的 curl 下载 GitHub main 分支归档包并结合 GitHub API 获取 commit SHA，同时在本地使用 Python 字节流生成标准 MPEG-1 Layer 3 静音帧并通过 afinfo 校验",
+      "outcome": "成功获取与 main 分支一致的完整源码（0112c2a）及有效 4.01s 测试 MP3"
+    },
+    {
+      "issue": "部分外部 NCE 音频和 LRC 文件名含空格与 & 字符，Python urllib 未转义导致请求失败；后续探测脚本因 NCE4 book.json 偶发超时引发 KeyError",
+      "fix": "使用 urllib.parse.quote 对文件名做 URL 百分号编码，并改用 HEAD 请求单独补充探测 NCE4 与 NCE1(85) 元数据",
+      "outcome": "成功获取全部 8 本书目录及 NCE1–NCE4、NCE1(85) 的文件大小与 CORS 头信息"
+    }
+  ]
+}

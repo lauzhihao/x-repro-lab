@@ -1,0 +1,30 @@
+{
+  "run_id": "lab-20261129-202319-282974691717-20057b",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "新概念英语全四册纯静态在线点读网页系统",
+  "post_url": "https://x.com/hgg1668/status/2126418282974691717",
+  "post_author": "hgg1668",
+  "decided_at": "2026-11-29T12:22:41.817Z",
+  "started_at": "2026-11-29T12:23:19.389Z",
+  "deadline_at": "2026-11-29T14:22:41.817Z",
+  "sla_minutes": 120,
+  "pid": 14475,
+  "pgid": 16333,
+  "ego_space_id": null,
+  "screenshots": [
+    "desktop_custom_book.png",
+    "desktop_nce1_home.png",
+    "desktop_options_follow.png",
+    "mobile_responsive.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 16333,
+  "child_pgid": 16333,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-11-29T12:31:53.284Z",
+  "elapsed_minutes": 9.2
+}
