@@ -279,3 +279,8 @@ http_code=200 time_total=0.021733s
 - 许可协议为 Sustainable Use License 1.0（Fair-Code）+ 企业版专属目录限制，并非传统 MIT/Apache OSI 开源协议，商业托管/分发前需核对授权边界。
 - n8n 2.x 默认启用内部 Task Runner（端口 5679）：在主服务运行期间执行 n8n execute CLI 会因 5679 端口被占而失败，需为 CLI 单独指定备选 Task Broker 端口；此外内置 Python Code Runner 需额外 Python 虚拟环境或外部 Runner，默认仅 JS Runner 开箱即用。
 - 非 HTTPS 的纯本地 HTTP 访问需显式放宽安全 Cookie 限制，否则登录态可能受阻；首次启动必须完成 Owner 账号表单初始化，且 2.x 中激活生产 Webhook 需要点击 Publish 弹窗确认发布。
+
+### 拟引用推文草稿
+> 想自托管把 API 和大模型拖成自动化，n8n 很顺手，内置 572 节点省掉胶水代码，Webhook 才 17.8–43.2ms。注意 2.x 要 Node 24+，服务开着跑 CLI 会撞 5679 端口，商用也非 MIT。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/5
