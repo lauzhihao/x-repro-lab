@@ -283,7 +283,11 @@ export function extractFactCard(post, githubRepos = []) {
 }
 
 export function prepareIntake({ url, postInput = null }) {
-  const post = postInput ? { ...postInput, url: postInput.url || postInput.link || url } : fetchTweetViaEgo(url);
+  const hasRichInput = Boolean(
+    postInput &&
+    (postInput.text || postInput.article_body || (postInput.links && postInput.links.length) || (postInput.linked && postInput.linked.length))
+  );
+  const post = hasRichInput ? { ...postInput, url: postInput.url || postInput.link || url } : fetchTweetViaEgo(url);
   const links = [...(post.links || [])];
   const staticCheck = checkStaticSafety(
     [post.title, post.text, post.quote_text, post.article_body].filter(Boolean).join('\n'),
