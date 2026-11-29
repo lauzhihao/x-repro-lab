@@ -1,0 +1,29 @@
+{
+  "run_id": "lab-20261130-040803-217485975957-a974d7",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "n8n 开源工作流自动化与 AI 智能体平台",
+  "post_url": "https://x.com/0xGky/status/2127129217485975957",
+  "post_author": "0xGky",
+  "decided_at": "2026-11-29T20:07:17.066Z",
+  "started_at": "2026-11-29T20:08:03.817Z",
+  "deadline_at": "2026-11-29T22:07:17.066Z",
+  "sla_minutes": 120,
+  "pid": 9867,
+  "pgid": 11434,
+  "ego_space_id": null,
+  "screenshots": [
+    "01-n8n-setup.png",
+    "02-n8n-workflows-home.png",
+    "03-n8n-canvas-executed.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 11434,
+  "child_pgid": 11434,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-11-29T20:19:35.775Z",
+  "elapsed_minutes": 12.3
+}

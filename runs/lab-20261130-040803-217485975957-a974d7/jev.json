@@ -1,0 +1,251 @@
+{
+  "post": {
+    "url": "https://x.com/0xGky/status/2127129217485975957",
+    "author": "0xGky",
+    "datetime": "2026-11-29T19:55:00.000Z",
+    "text": "哪天再碰上谁跟你讲 GitHub 挣不着钱，就干脆把这 8 个仓库怼到他眼前！\n\n1、\nhttps://\ngithub.com/n8n-io/n8n\nn8n 这套自动化工作流平台，拿得出手的是专业 AI 自动化方案，9000+ 工作流模板、1500+ 工作集成一股脑都在，帮你效率再提一档、工夫少费一点！\n\n2、\nhttps://\ngithub.com/paperswithback\ntest/awesome-systematic-trading\n…\n战斗力相当凶的量化交易仓库，40 多种量化策略、97 个交易相关仓库与软件包，还有一堆适合新手入门量化的资料，对初学者挺宽容！\n\n3、\nhttps://\ngithub.com/AZeC4/Telegram\nGroup\n…\nTG 摸不着门道的往这看！仓库收录了 10000+ 优质 Telegram 群组和频道，让你玩 Telegram 不再犯难。\n\n4、\nhttps://\ngithub.com/awesomedata/aw\nesome-public-datasets\n…\n成色相当足的公共信息来源，由上海交大陈夏明博士牵头，专收各领域高质量、主题聚焦的内容，更新节奏也一直不慢。\n\n5、\nhttps://\ngithub.com/Usagi-org/ai-g\noofish-monitor\n…\n这个是真带劲！混闲鱼的都该去扒一扒，它做的是闲鱼智能监控，商品和价格的变动盯得实时，多账号同步打理也一并支持，资深闲鱼玩家千万别漏！\n\n6、\nhttps://\ngithub.com/sindresorhus/a\nwesome\n…\n这个项目盯的是创作素材的积累和灵感的来源，旁人整理好的选题、内容、素材拿来就用，让你在内容这行比别人快半拍！\n\n7、\nhttps://\ngithub.com/XiaomingX/ai-m\noney-maker-handbook\n…\n这个仓库抓的是各种靠信息差赚钱的门道，AI 副业变现、初创团队从 0 到 1 的避坑心得、赚钱思路认知这些干货，它一样不落。\n\n8、\nhttps://\ngithub.com/lukasz-madon/a\nwesome-remote-job\n…\n数字游民几乎人人该收一个，仓库里堆了上百个远程招聘站点，横跨 5 种语言，面试技巧、租房心得这些实在内容也顺手收了进去。",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/0xGky",
+      "https://t.co/8j7THmL9IB",
+      "https://github.com/n8n-io/n8n",
+      "https://t.co/qQ5ADPlRXJ",
+      "https://github.com/paperswithbacktest/awesome-systematic-trading…",
+      "https://t.co/bbxYj7uqn9",
+      "https://github.com/AZeC4/TelegramGroup…",
+      "https://t.co/Rzkbl7jJIV",
+      "https://github.com/awesomedata/awesome-public-datasets…",
+      "https://t.co/nowNKRGFz7",
+      "https://github.com/Usagi-org/ai-goofish-monitor…",
+      "https://t.co/9jhGKnC0eM",
+      "https://github.com/sindresorhus/awesome…",
+      "https://t.co/XojE9Vn8q4",
+      "https://github.com/XiaomingX/ai-money-maker-handbook…",
+      "https://t.co/LCnUPxPIcm",
+      "https://github.com/lukasz-madon/awesome-remote-job…",
+      "https://x.com/0xGky/status/2127129217485975957/photo/1",
+      "https://x.com/0xGky/status/2127129217485975957",
+      "https://x.com/0xGky/status/2127129217485975957/analytics",
+      "https://github.com/paperswithbacktest/awesome-systematic-trading",
+      "https://github.com/AZeC4/TelegramGroup"
+    ],
+    "linked": [
+      "https://github.com/n8n-io/n8n",
+      "https://github.com/paperswithbacktest/awesome-systematic-trading",
+      "https://github.com/AZeC4/TelegramGroup"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "n8n-io/n8n",
+      "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+      "diskUsage": 903404,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "other",
+        "name": "Other",
+        "nickname": ""
+      },
+      "nameWithOwner": "n8n-io/n8n",
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 212475,
+      "readme_excerpt": "![Banner image](https://raw.githubusercontent.com/n8n-io/n8n/master/assets/readme-banner.jpg)\n\n# n8n – The Platform for AI Agents and Workflow Automation\n\nFair-code platform to build and deploy AI agents and workflows. Combine a visual canvas with custom code, run it self-hosted or in the [cloud](https://app.n8n.cloud/login), and connect to 1500+ integrations. AI automation you can trust with real work, from prototype to production.\n\n![n8n.io - Screenshot](https://raw.githubusercontent.com/n8n-io/n8n/master/assets/n8n-screenshot-readme.png)\n\n## Key Capabilities\n\n- **AI-Native Automation Platform**: Build and operationalize AI workflows and multi-step agents using your own data, models, and tools\n- **Model Flexibility, No Lock-In**: Connect to OpenAI, Anthropic, Google, or open-source models and switch providers without changing your architecture\n- **From Prototype to Production**: Design multi-step AI workflows with logic, tool use, human approvals, and full observability\n- **Code When You Need It**: Combine visual building with JavaScript, Python, and npm packages for advanced AI workflows\n- **Enterprise-Ready AI**: Self-host or deploy securely with role-based access, audit trails, and support for sensitive data\n- **Leverage What Already Exists**: 1500+ integrations and 9,000+ workflow [templates](https://n8n.io/workflows) to connect AI with your existing systems\n\n## Quick Start\n\nTry n8n instantly with our install script (requires [Docker](https://www.docker.com/)):\n\n```sh\ncurl -fsSL https://get.n8n.io | sh\n```\n\nOr deploy manually with [Docker](https://docs.n8n.io/hosting/installation/docker/):\n\n```\ndocker volume create n8n_data\ndocker run -it --rm --name n8n -p 5678:5678 -v n8n_data:[REDACTED_PATH]/.n8n docker.n8n.io/n8nio/n8n\n```\n\nAccess the editor at http://localhost:5678\n\n## Resources\n\n- 📚 [Documentation](https://docs.n8n.io)\n- 🔧 [1500+ Integrations](https://n8n.io/integrations)\n- 💡 [Example Workflows](https://n8n.io/workflows)\n- 🤖 [AI & LangChain Guide](https://docs.n8n.io/advanced-ai/)\n- 👥 [Community Forum](https://community.n8n.io)\n- 📖 [Community Tutorials](https://community.n8n.io/c/tutorials/28)\n\n## Support\n\nNeed help? Our community forum is the place to get support and connect with other users:\n[community.n8n.io](https://community.n8n.io)\n\n## License\n\nn8n is [fair-code](https://faircode.io) distributed under the [Sustainable Use License](https://github.com/n8n-io/n8n/blob/master/LICENSE.md) and [n8n Enterprise License](https://github.com/n8n-io/n8n/blob/master/LICENSE_EE.md).\n\n- **Source Available**: Always visible source code\n- **Self-Hostable**: Deploy anywhere\n- **Extensible**: Add your own nodes and functionality\n\n[Enterprise Licenses](mailto:[REDACTED_EMAIL]) available for additional features and support.\n\nAdditional information about the license model can be found in the [docs](https://docs.n8n.io/n8n-community-license/).\n\n## Contributing\n\nFound a bug 🐛 or have a feature idea ✨? Check our [Contributing Guide](https://github.com/n8n-io/n8n/blob/master/CONTRIBUTING.md) for a setup guide & best practices.\n\n## Join the Team\n\nWant to shape the future of automation? Check out our [job posts](https://n8n.io/careers) and join our team!\n\n## What does n8n mean?\n\n**Short answer:** It means \"nodemation\" and is pronounced as n-eight-n.\n\n**Long answer:** \"I get that question quite often (more often than I expected) so I decided it is probably best to answer it here. While looking for a good name for the project with a free domain I realized very quickly that all the good ones I could think of were already taken. So, in the end, I chose nodemation. 'node-' in the sense that it uses a Node-View and that it uses Node.js and '-mation' for 'automation' which is what the project is supposed to help with. However, I did not like how long the name was and I could not imagine writing something that long every time in the CLI. That is when I then ended up on 'n8n'.\" - **Jan Oberhauser, Founder and CEO, n8n.io**\n"
+    },
+    {
+      "slug": "paperswithbacktest/awesome-systematic-trading",
+      "description": "A curated list of awesome libraries, packages, strategies, books, blogs, tutorials for systematic trading.",
+      "diskUsage": 2329,
+      "isArchived": false,
+      "licenseInfo": null,
+      "nameWithOwner": "paperswithbacktest/awesome-systematic-trading",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 15956,
+      "readme_excerpt": "<div align=\"center\">\n  <img src=\"static/images/awesome-systematic-trading.jpeg\" height=200 alt=\"\"/>\n  <h1>Awesome Systematic Trading</h1>\n</div>\n<div align=center><img src=\"https://awesome.re/badge.svg\" /></div>\n\n[希望阅读中文版？点我](./README_zh.md)<br>\n[日本語版はこちら](./README_ja.md)\n\nWe are collecting a list of resources papers, softwares, books, articles for finding, developing, and running systematic trading (quantitative trading) strategies.\n\n<!-- omit in toc -->\n### Run your first paper with Papers With Backtest\n\nStart with a published strategy, its Python code and its data. Clone it into your\nworkspace and run a backtest in your browser.\n\n**[Try the value-and-size example →](https://paperswithbacktest.com/strategies/value-and-size-effect-now-you-see-it-now-you-don-t?utm_source=github&utm_medium=referral&utm_campaign=awesome_systematic_trading&utm_content=readme_en_primary)**\n\nNo card or local setup required. A free account includes **one full strategy\nunlock, one clone and $1 of research-agent credit**, once per account. The strategy\nyou unlock stays readable; the allowance does not reset.\n\nChoose one starting point for your free unlock:\n\n| Research question | Open the example |\n|---|---|\n| How do value and size affect equity returns? | [Value and Size Effect](https://paperswithbacktest.com/strategies/value-and-size-effect-now-you-see-it-now-you-don-t?utm_source=github&utm_medium=referral&utm_campaign=awesome_systematic_trading&utm_content=readme_en_equity) |\n| Can correlation improve commodity momentum? | [Commodity Momentum](https://paperswithbacktest.com/strategies/how-to-improve-commodity-momentum-using-intra-market-correlation?utm_source=github&utm_medium=referral&utm_campaign=awesome_systematic_trading&utm_content=readme_en_commodity) |\n| How do trend and mean reversion behave in Bitcoin? | [Bitcoin Seasonality, Trend and Mean Reversion](https://paperswithbacktest.com/strategies/seasonality-trend-following-and-mean-reversion-in-bitcoin?utm_source=github&utm_medium=referral&utm_campaign=awesome_systematic_trading&utm_content=readme_en_bitcoin) |\n\n<details>\n<summary>Walk through your first backtest</summary>\n\n1. Open an example, create a free account and unlock that strategy's code and results.\n2. Clone it into your workspace. Its backtest starts in the strategy chat.\n3. Inspect the result and the code. Use the available agent credit to ask which\n   trading costs the backtest includes and how they affect the result.\n\nFurther research uses the remaining agent credit or a top-up.\n**Backtester** includes 100 strategy unlocks per month, market datasets, the course,\n$10/month of browser-agent credit and catalog access from your own Claude, Codex\nor Cursor over MCP.\n[Compare free and paid access](https://paperswithbacktest.com/pricing?utm_source=github&utm_medium=referral&utm_campaign=awesome_systematic_trading&utm_content=readme_en_pricing) ·\n[Connect your own assistant](https://paperswithbacktest.com/docs/mcp/?utm_source=github&utm_medium=referral&utm_campaign=awesome_systematic_trading&utm_content=readme_en_mcp)\n\n</details>\n\n<!-- omit in toc -->\n### What will you find here?\n\n- [136 libraries and packages](#libraries-and-packages) for research and live trading, with dead and dormant projects flagged\n- [Strategies](#strategies) from published papers, each with its trading rules and runnable Python\n- [55 books](#books) for beginners and professionals\n- [22 videos](#videos) and interviews\n- And also some [blogs](#blogs) and [courses](#courses)\n\n<!-- omit in toc -->\n### What the replication record looks like\n\nWe have coded and run 4,843 of these papers over their own full history. Some numbers worth\nknowing before you pick one to implement:\n\n- The median replication returns a **Sharpe ratio of 0.37**, and **48% clear a t-statistic of 1.96**.\n  Half the published record cannot be distinguished from zero on its own sample.\n- Median test window: **34 years**. A strategy needs roughly `(1.96 / Sharpe)²` years to prove\n  itself, so a Sharpe of 0.4 needs about 24 of them.\n- The median strategy carries a **beta of +0.17** to the S&P 500. Removing it takes the median\n  information ratio down to **0.21**, so a meaningful slice of the published edge is index\n  exposure rather than skill.\n- Across 2,838 papers with a record on both sides of their publication date, we could find **no\n  measurable decay after publication** once the market period is controlled for, to within a fifth\n  of a percentage point a year.\n\nMethod and caveats are wr"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "n8n 开源工作流自动化与 AI 智能体平台",
+    "title_en": "n8n: Self-Hostable Workflow Automation and AI Agent Platform",
+    "github_repo_slug": "n8n-io/n8n",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "n8n-io/n8n",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Run the install script: curl -fsSL https://get.n8n.io | sh (requires Docker)",
+      "Or deploy manually with Docker: docker volume create n8n_data",
+      "Run the n8n container: docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:[REDACTED_PATH]/.n8n docker.n8n.io/n8nio/n8n",
+      "Access the editor at http://localhost:5678"
+    ],
+    "verification_goal_en": "Deploy n8n locally via Docker on port 5678, verify the web editor loads at http://localhost:5678, and test creating and executing a basic workflow.",
+    "detected_requirements_en": [
+      "Docker"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3012,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.9,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.9
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

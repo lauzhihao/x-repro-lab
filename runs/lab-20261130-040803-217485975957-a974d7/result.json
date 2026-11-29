@@ -1,0 +1,60 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "n8n 是一个支持自托管的可视化工作流自动化与 AI 智能体编排平台，帮助开发者和团队通过拖拽画布与自定义代码连接各类应用、API 与大模型。",
+  "summary_zh": "我们在隔离的 Ubuntu 24 容器中成功安装并运行了 n8n v2.49.8（Node.js v24.22.3），服务在 2.55 秒内通过 /healthz 就绪，Web 编辑器在 5678 端口完整渲染并顺利完成本地初始化与画布可视化运行。实测内置核心与 LangChain 节点共 572 个（运行时加载 925 个唯一节点名 / 1004 条节点定义），CLI 离线执行三步 JS 工作流耗时 2.45 秒，已发布 Webhook 接口 3 次连续请求的端到端延迟稳定在 17.8ms–43.2ms。",
+  "highlights": [
+    "冷启动与运行时响应快：服务在 2.55 秒内通过 /healthz 健康检查，已发布的 Webhook -> JS Code -> Respond to Webhook 三节点链路 3 次连续 HTTP POST 延迟分别为 43.18ms、17.77ms、21.73ms。",
+    "开发者体验与可观测性完善：支持 JSON 导入导出与 CLI 执行（2.45s 完成 3 节点计算，JS Runner 耗时 667ms），Web 画布实时展示每个节点处理条目数（1 item）及执行状态。",
+    "AI 与常规集成底座扎实：实测安装内置 445 个基础节点（414 个凭据）与 127 个 LangChain AI 节点（40 个凭据），运行时共加载 1004 条节点定义（925 个唯一节点名）。"
+  ],
+  "metrics": [
+    {
+      "name": "n8n 版本与 Node.js 运行时要求",
+      "claimed": "快速 Docker 部署启动",
+      "observed": "v2.49.8，要求 Node >= 24.0.0（实测使用 Node v24.22.3）",
+      "note": "直接通过 npm 安装或基于旧版 Node 镜像运行需升级至 Node 24+"
+    },
+    {
+      "name": "安装耗时与依赖磁盘占用",
+      "claimed": "一条命令启动",
+      "observed": "npm install 耗时 219.38s（2248 个包），node_modules 占用 2.9G",
+      "note": "官方一键脚本实则通过 Docker Compose 拉取主镜像与 1.8.1 外部 Sandbox 镜像"
+    },
+    {
+      "name": "冷启动与稳态内存占用",
+      "claimed": "支持本地 5678 端口运行",
+      "observed": "/healthz 就绪耗时 2.55s；稳态容器内存 1.332 GiB（启动迁移期峰值 1.506 GiB，32 个线程/进程）",
+      "note": "包含主进程与 JS Task Runner 子进程"
+    },
+    {
+      "name": "集成与节点数量",
+      "claimed": "1500+ integrations / 9000+ templates",
+      "observed": "内置 445 个基础节点 + 127 个 LangChain 节点；运行时 /types/nodes.json 加载 1004 条定义（925 个唯一节点名）",
+      "note": "1500+ 包含社区节点/模板生态，纯内置核心节点与多版本定义合计约千余条"
+    },
+    {
+      "name": "工作流执行延迟（CLI 与 Webhook）",
+      "claimed": "创建并执行基础工作流",
+      "observed": "CLI 3 节点 JS 工作流总耗时 2.45s（内部运行 691ms）；HTTP Webhook 3 次调用延迟 43.18ms / 17.77ms / 21.73ms",
+      "note": "均返回精确 JSON 计算结果并经画布与 curl 双重验证"
+    }
+  ],
+  "gotchas": [
+    "许可协议为 Sustainable Use License 1.0（Fair-Code）+ 企业版专属目录限制，并非传统 MIT/Apache OSI 开源协议，商业托管/分发前需核对授权边界。",
+    "n8n 2.x 默认启用内部 Task Runner（端口 5679）：在主服务运行期间执行 n8n execute CLI 会因 5679 端口被占而失败，需为 CLI 单独指定备选 Task Broker 端口；此外内置 Python Code Runner 需额外 Python 虚拟环境或外部 Runner，默认仅 JS Runner 开箱即用。",
+    "非 HTTPS 的纯本地 HTTP 访问需显式放宽安全 Cookie 限制，否则登录态可能受阻；首次启动必须完成 Owner 账号表单初始化，且 2.x 中激活生产 Webhook 需要点击 Publish 弹窗确认发布。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "容器基础镜像内 Node 版本为 v18/v22，而 n8n 2.49.8 要求 Node >= 24.0.0",
+      "fix": "在隔离容器内下载官方 Node.js LTS v24.22.3 Linux x64 压缩包并配置到执行路径（耗时 5.10s）",
+      "outcome": "成功完成 2248 个 npm 包安装与原生二进制加载"
+    },
+    {
+      "issue": "主服务运行期间直接执行 n8n execute CLI 报错：Task Broker 端口 5679 已被占用",
+      "fix": "为单次 CLI 执行指定独立备选 Task Broker 端口 5689",
+      "outcome": "CLI 顺利注册临时 JS Task Runner 并以退出码 0 完成 3 节点工作流执行"
+    }
+  ]
+}
