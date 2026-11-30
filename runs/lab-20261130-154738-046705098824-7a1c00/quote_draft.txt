@@ -1,0 +1,3 @@
+写前端跟AI讲不清风格？乔木这插件把13561套UI参考塞进Antigravity侧边栏，选中直接让Agent复刻。零依赖59ms冷启动、10ms内出检索，注意搜Neo-Brutalism会空，得改搜brutalism。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/7

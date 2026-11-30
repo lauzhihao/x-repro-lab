@@ -267,3 +267,8 @@ Validating qiaomu-ui-learn (plugin.json)
 - ui_learn_search 采用精确子串与全词匹配，未做连字符/同义词归一化：直接搜索 plugin.json 示例中的 "Neo-Brutalism" 或 README 中的 "SaaS Dashboard" 会返回空结果，需改搜 "brutalism"/"新粗野主义" 或 "Dashboard"。
 - dist/app.html 依赖 MCP App 宿主桥（mcpApp.connect()），不能直接在普通独立浏览器中脱离 Antigravity 宿主使用。
 - 图库缩略图加载与 host_rpc referenceSource 源码拉取依赖外网访问 Kombai CDN（kombai-assets.b-cdn.net / agent.kombai.com），离线环境下仅文本索引、词典、风格与内置 106 个交互标本可用。
+
+### 拟引用推文草稿
+> 写前端跟AI讲不清风格？乔木这插件把13561套UI参考塞进Antigravity侧边栏，选中直接让Agent复刻。零依赖59ms冷启动、10ms内出检索，注意搜Neo-Brutalism会空，得改搜brutalism。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/7
