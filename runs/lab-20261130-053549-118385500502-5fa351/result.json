@@ -1,0 +1,60 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "《动手学 Pi》是一套由交互式中文网页教材（pi-textbook）与 15 个可运行 Git checkpoint 代码库（pi 的 course/build-your-own-pi 分支）组成的开源课程，带学习者从零构建具备工具调用、会话树、上下文压缩与评测能力的 Pi 风格编码 Agent。",
+  "summary_zh": "实测完整克隆并验证了教材仓库与课程代码仓库：教材端安装 509 个依赖包后 5 秒即可通过 npm run dev 启动本地服务，首页与章节页均正常渲染，41 项参考实现测试与 4 项渲染 HTML 测试全绿；课程代码端 15 个 checkpoint commit 与标签完整，@pi/course 全量 120 项测试全部通过，一键生成的第 05 章练习目录确实剥离了 .git 历史与答案实现并附带 LEARNING.md 陪学指引。",
+  "highlights": [
+    "双仓库全量测试与跨仓库一致性均零失败：@pi/course 120/120 测试 3 秒跑完（1293.5ms），教材端 workshop 41/41、learning:verify 19/19、rendered-html 4/4 及 15 个 checkpoint history:verify 全部通过。",
+    "本地教材开发体验极快：npm run dev（vinext + Vite 8.1.5）仅需 5 秒即在 localhost:3000 就绪，首页与第 00/05/14 章均返回 HTTP 200（67KB–140KB 完整中文 SSR 页面）。",
+    "practice 练习目录设计严谨：生成 ../pi-practice-05 后确认无 .git 目录、仅保留脚手架与聚焦测试，并生成含清晰首红引导的 LEARNING.md。"
+  ],
+  "metrics": [
+    {
+      "name": "pi-textbook 克隆与依赖安装",
+      "claimed": "git clone + npm install",
+      "observed": "clone 2s（9.8M，15 章 / 191 目录项）；npm install 49s（509 packages，node_modules 819M）",
+      "note": "Node v22.21.1 / npm 10.9.4"
+    },
+    {
+      "name": "pi-textbook 本地开发服务与静态构建",
+      "claimed": "npm run dev 启动本地教材服务",
+      "observed": "npm run dev 冷启动 5s 就绪，4 个核心路由（/、/learn/prologue、/learn/provider-adapter、/learn/eval-capstone）均返回 HTTP 200；vinext build 耗时 5s",
+      "note": "content:build <1s，typecheck 2s"
+    },
+    {
+      "name": "pi-textbook 自动化校验套件",
+      "claimed": "教材正文、参考实现与渲染测试",
+      "observed": "workshop:verify 41/41 通过（2s）；rendered-html 4/4 通过（1s）；learning:verify 19/19 通过（3s）；history:verify 2/2 且 15 个 checkpoint 全一致（2s）",
+      "note": "需先在同级目录克隆 ../pi-course 才能使 learning:verify 全绿"
+    },
+    {
+      "name": "pi 课程分支（@pi/course）安装与测试",
+      "claimed": "15 个可运行 checkpoint 与聚焦测试",
+      "observed": "clone 5s（74M，course(00)–course(14) 与 course-v1/00–14 标签完整）；npm install 8s（353 packages）；check 2s；test 120/120 通过（3s，test runner 1293.5ms）",
+      "note": "含 @earendil-works/gondolin@0.12.0 的 EBADENGINE 警告但不影响 @pi/course"
+    },
+    {
+      "name": "checkpoint 与 practice 练习目录验证",
+      "claimed": "一行命令生成无答案练习目录并陪学",
+      "observed": "practice 05 生成非 Git 目录（HAS_GIT=NO），附带 LEARNING.md 与仅含签名/脚手架的 provider-adapter.ts；构建即触发预期的 2 处首红类型错误",
+      "note": "需按 LEARNING.md 先执行 npm install（1s，72 packages）"
+    }
+  ],
+  "gotchas": [
+    "在 pi-textbook 中运行 npm run learning:verify 与 npm run history:verify 时，默认依赖同级目录下存在 ../pi-course 仓库（否则 practice-sandbox.test.mjs 会报错，需先克隆课程仓库到 ../pi-course 或按 CONTRIBUTING.md 配置对应路径）。",
+    "在 Node v22.21.1 下对 hahhforest/pi 执行 npm install 会触发可选包 @earendil-works/gondolin@0.12.0 的 EBADENGINE 警告（声明需要 Node >=23.6.0），但不影响 @pi/course 的全部编译与 120 项测试运行。",
+    "通过 npm run practice 生成隔离练习目录后，源码保持在上一章 parent 状态并注入本章测试与脚手架，直接构建会触发预期的“首红”报错（例如第 05 章缺少 ToolDefinition 等），属于刻意设计的测试驱动学习起点而非仓库故障。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "远端节点 ubuntu_rtx5060 的容器（node:22-slim 与 local/claude-tokyo:ubuntu24）执行 git clone / curl 连接 GitHub 443 端口超时，且备选节点 orin_64g 仅装有 Node v12.22.9（低于 >=22.13.0 要求）。",
+      "fix": "记录节点网络与版本约束后，清理远端临时容器与目录，将纯 Node.js/TypeScript 评测路由切换至具备 Node v22.21.1 与稳定 GitHub/npm 连通性的 mac_headless 无头环境执行。",
+      "outcome": "成功在本地无头沙盒目录完成两个仓库的克隆、安装、测试与服务验证。"
+    },
+    {
+      "issue": "初次在 pi-textbook 运行 npm run learning:verify 时，tests/practice-sandbox.test.mjs 因同级目录尚未克隆 ../pi-course 而失败（18/19 通过）。",
+      "fix": "按 CONTRIBUTING.md 约定在同级目录完成 hahhforest/pi（course/build-your-own-pi 分支）克隆至 ../pi-course 后，重新执行 npm run learning:verify 与 npm run history:verify。",
+      "outcome": "learning:verify 19/19 全绿通过，history:verify 2/2 与 15 个 checkpoint 历史一致性校验全部通过。"
+    }
+  ]
+}
