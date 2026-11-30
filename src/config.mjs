@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -16,6 +17,21 @@ export function readJson(relPath, fallback = null) {
     if (fallback !== null) return fallback;
     throw new Error(`Failed to read JSON ${full}: ${err.message}`);
   }
+}
+
+export function resolveDailyLimit(spec, date, salt, fallback) {
+  if (Array.isArray(spec) && spec.length === 2) {
+    const lo = Math.floor(Number(spec[0])), hi = Math.floor(Number(spec[1]));
+    if (Number.isSafeInteger(lo) && Number.isSafeInteger(hi) && lo >= 0 && hi >= lo) {
+      const day = /^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))
+        ? String(date)
+        : new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+      const hex = createHash('sha256').update(`${day}:${salt}`).digest('hex').slice(0, 8);
+      return lo + (parseInt(hex, 16) % (hi - lo + 1));
+    }
+  }
+  const n = Number(spec);
+  return Number.isSafeInteger(n) && n >= 0 ? n : fallback;
 }
 
 export function loadLocalConfig() {

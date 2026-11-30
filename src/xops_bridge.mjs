@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
-import { loadLocalConfig } from './config.mjs';
+import { loadLocalConfig, resolveDailyLimit } from './config.mjs';
 
 const MIN_MS = 60_000;
 const DAY_MS = 86_400_000;
@@ -63,7 +63,7 @@ function loadDailyConfig(xopsRoot) {
   }
 }
 
-function pickAutoSlot({ qdir, nowMs, windowHm, minGapMs, dailyQuoteCap }) {
+function pickAutoSlot({ qdir, nowMs, windowHm, minGapMs, dailyQuoteCapSpec }) {
   const startHm = Array.isArray(windowHm) && windowHm[0] ? windowHm[0] : '08:30';
   const endHm = Array.isArray(windowHm) && windowHm[1] ? windowHm[1] : '23:30';
 
@@ -73,7 +73,8 @@ function pickAutoSlot({ qdir, nowMs, windowHm, minGapMs, dailyQuoteCap }) {
     const q = fs.existsSync(qPath) ? JSON.parse(fs.readFileSync(qPath, 'utf8')) : { posts: [] };
     const posts = q.posts || [];
     const labCount = posts.filter((p) => p.kind === 'lab_quote' && !['skipped', 'stale', 'held'].includes(p.status)).length;
-    if (labCount >= dailyQuoteCap) continue;
+    const dayCap = Math.max(1, resolveDailyLimit(dailyQuoteCapSpec, dateStr, 'lab_daily_cap', 3));
+    if (labCount >= dayCap) continue;
 
     const existingTimes = posts
       .filter((p) => !p.reply_to && !['skipped', 'stale', 'held'].includes(p.status))
@@ -128,11 +129,11 @@ export async function enqueueLabQuote({ meta, jevData, issueUrl = '', quoteDraft
   const daily = loadDailyConfig(xopsRoot);
   const windowHm = Array.isArray(daily.window) && daily.window.length === 2 ? daily.window : ['08:30', '23:30'];
   const minGapMs = Math.max(12, Number(daily.min_post_gap_min) || 90) * MIN_MS;
-  const dailyQuoteCap = Math.max(1, Number(local.daily_auto_quote_cap || 3));
+  const dailyQuoteCapSpec = local.daily_auto_quote_cap ?? [3, 5];
 
   const chosen = explicitAt
     ? parseExplicitAt(explicitAt)
-    : pickAutoSlot({ qdir, nowMs: Date.now(), windowHm, minGapMs, dailyQuoteCap });
+    : pickAutoSlot({ qdir, nowMs: Date.now(), windowHm, minGapMs, dailyQuoteCapSpec });
 
   const plannedAtIso = new Date(chosen.ms).toISOString();
   const authorHandle = String(jevData?.post?.author || meta?.post_author || '').replace(/^@/, '').trim();

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { RUNS_DIR, loadLocalConfig } from './config.mjs';
+import { RUNS_DIR, loadLocalConfig, resolveDailyLimit } from './config.mjs';
 import { prepareIntake, extractStatusId } from './intake.mjs';
 import { evaluateJevGate } from './jev_gate.mjs';
 import { appendEvent, appendHistory, ensureRunDir, getActiveRuns, loadMeta, loadSeenStatusIds, makeRunId, saveMeta } from './trace.mjs';
@@ -184,7 +184,8 @@ try {
     const file = flagVal(args, '--file');
     if (!file || !fs.existsSync(file)) throw new Error('usage: lab_ctl.mjs intake-batch --file <json>');
     const local = loadLocalConfig();
-    const cap = Number(local.daily_auto_cap || 2);
+    const todayIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai' }).format(new Date());
+    const cap = resolveDailyLimit(local.daily_auto_cap, todayIso, 'lab_daily_cap', 3);
     const todayPrefix = `lab-${shanghaiDateCompact()}`;
     const existingToday = fs.existsSync(RUNS_DIR) ? fs.readdirSync(RUNS_DIR).filter((d) => d.startsWith(todayPrefix)).length : 0;
     const seenIds = loadSeenStatusIds();
