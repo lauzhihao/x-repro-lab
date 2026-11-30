@@ -1,0 +1,60 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个面向 Antigravity 的零运行时依赖 MCP App 插件，内置 13,561 套 UI 设计索引、62 个交互组件词典、44 种视觉风格图鉴与审美测验，支持在侧边栏浏览标本并将复刻 Prompt 直接发送给编程 Agent。",
+  "summary_zh": "在远端 Node.js 22 沙箱与本地 Antigravity CLI 1.5.20 上完整实测通过：仓库预编译的 dist/mcp-server.mjs 在无 node_modules 条件下 59ms 完成冷启动并响应检索、笔记与状态持久化调用；npm install（68 个包，25.6s）后执行 npm run check（7.07s）全部 21 项测试通过且构建产物与预提交文件 SHA-256 逐字节一致，agy plugin validate --strict 零告警通过。",
+  "highlights": [
+    "真正零运行时依赖开箱即用：dist/mcp-server.mjs 仅导入 7 个 node:* 内置模块，无 node_modules 时 initialize 耗时 59ms、读取 4,115,299 字节（3.92 MiB）app.html 耗时 58ms、ui_learn_search 响应 0-10ms。",
+    "构建与测试完全可复现：npm run check（7.07s）通过全部 21/21 项测试（6.61s），重新打包的 dist/app.html 与 dist/mcp-server.mjs 与仓库预提交产物 SHA-256 逐字节一致。",
+    "安全边界实现扎实：ui_learn_notes 明确拦截路径穿越（../escape.md）与软链接读取，host_rpc 基于 revision 实现乐观锁防并发覆盖，agy plugin validate . --strict 返回 findings: []。"
+  ],
+  "metrics": [
+    {
+      "name": "测试套件通过率与耗时",
+      "claimed": "21 项测试全部通过",
+      "observed": "21/21 通过，0 失败/跳过，测试耗时 6605.15 ms（npm run check 总耗时 7067 ms）",
+      "note": "在 node:22-slim 沙箱内运行"
+    },
+    {
+      "name": "单文件前端产物大小",
+      "claimed": "dist/app.html 3.92 MiB",
+      "observed": "4,115,299 字节（3.92 MiB），与重编译产物 SHA-256 完全一致",
+      "note": "dist/mcp-server.mjs 为 1,674,173 字节"
+    },
+    {
+      "name": "内置数据集规模",
+      "claimed": "13,561+ 设计参考、184 分类、62 组件词典、44 视觉风格、106 标本",
+      "observed": "13,561 条设计、184 分类、62 组件、44 风格、106 对应标本（demos.json 共 107 个 HTML 键）",
+      "note": "核对自 data/catalog.json、learnui.json 与 demos.json"
+    },
+    {
+      "name": "Antigravity 插件严格校验",
+      "claimed": "agy plugin validate . --strict（0 警告通过）",
+      "observed": "本地目录与 GitHub URL 校验均返回 exit 0，findings: []（skills:1, rules:1, mcpServers:1）",
+      "note": "本地 agy CLI 1.5.20"
+    },
+    {
+      "name": "MCP Server 零依赖冷启动与检索延迟",
+      "claimed": "无需 npm install 即可启动",
+      "observed": "无 node_modules 下 initialize 59ms，resources/read 58ms，ui_learn_search 0-10ms",
+      "note": "stdio JSON-RPC 实测"
+    }
+  ],
+  "gotchas": [
+    "ui_learn_search 采用精确子串与全词匹配，未做连字符/同义词归一化：直接搜索 plugin.json 示例中的 \"Neo-Brutalism\" 或 README 中的 \"SaaS Dashboard\" 会返回空结果，需改搜 \"brutalism\"/\"新粗野主义\" 或 \"Dashboard\"。",
+    "dist/app.html 依赖 MCP App 宿主桥（mcpApp.connect()），不能直接在普通独立浏览器中脱离 Antigravity 宿主使用。",
+    "图库缩略图加载与 host_rpc referenceSource 源码拉取依赖外网访问 Kombai CDN（kombai-assets.b-cdn.net / agent.kombai.com），离线环境下仅文本索引、词典、风格与内置 106 个交互标本可用。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "远端 node:22-slim 容器首次写入挂载目录 /work/repo.tar.gz 时报 EACCES: permission denied",
+      "fix": "在宿主机对临时工作目录 /tmp/xrl-lab-20261130-154738-046705098824-7a1c00 执行 chmod 777 后重试拉取与解压",
+      "outcome": "成功下载 3,818,807 字节归档并完成构建与测试"
+    },
+    {
+      "issue": "清理阶段宿主机普通用户无法直接 rm -rf 容器内 root 属主生成的文件",
+      "fix": "复用同标签一次性 node:22-slim 容器在容器内执行 rm -rf /work/* 后再移除宿主机临时目录",
+      "outcome": "远端临时目录与容器彻底清理完毕"
+    }
+  ]
+}
