@@ -321,3 +321,8 @@ HISTORY_VERIFY_SEC=2
 - 在 pi-textbook 中运行 npm run learning:verify 与 npm run history:verify 时，默认依赖同级目录下存在 ../pi-course 仓库（否则 practice-sandbox.test.mjs 会报错，需先克隆课程仓库到 ../pi-course 或按 CONTRIBUTING.md 配置对应路径）。
 - 在 Node v22.21.1 下对 hahhforest/pi 执行 npm install 会触发可选包 @earendil-works/gondolin@0.12.0 的 EBADENGINE 警告（声明需要 Node >=23.6.0），但不影响 @pi/course 的全部编译与 120 项测试运行。
 - 通过 npm run practice 生成隔离练习目录后，源码保持在上一章 parent 状态并注入本章测试与脚手架，直接构建会触发预期的“首红”报错（例如第 05 章缺少 ToolDefinition 等），属于刻意设计的测试驱动学习起点而非仓库故障。
+
+### 拟引用推文草稿
+> 想从零手搓编码 Agent 却无从下手的朋友直接冲这套教程，5 秒拉起本地中文教材，120 项测试 3 秒全过改完就能验。记得同级目录先拉好 pi-course 才跑得通校验，练习目录故意留了报错做起点，装完依赖直接开写就行。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/6
