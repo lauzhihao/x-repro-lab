@@ -1,0 +1,221 @@
+{
+  "post": {
+    "url": "https://x.com/hgg1668/status/2127320981437927812",
+    "author": "hgg1668",
+    "datetime": "2026-11-30T08:37:00.000Z",
+    "text": "说句实在话，这项目要是半年前就让我撞上，三十个通宵起码能省下来。那阵子为了把“数据清洗→因子挖掘→模型调参→回测验证”这条链从头到尾打通，我拼了五六个库凑一堆，单是对齐接口那一步，就折腾得人仰马翻。\n\n微软亚洲研究院开源的 Qlib，一上手才知道什么叫专业选手的兵器。那些教程零零碎碎，只掰给你一个切片；它不，直接把整个量化研究的闭环给你搭齐了：最底下是 Point-in-Time 数据架构，往上是 LightGBM、LSTM、Transformer 这些封好现成的模型，再往上，强化学习拿来做交易执行优化也接得上。\n\n最近它还把 RD-Agent 这套自动化工具收了进来，因子自己挖、参数自己调，活脱脱请了个不知疲倦的科研助手。\n\n学习曲线当然有，自定义数据集、在线服务部署这两块，文档不啃透别想顺。可它的好处就在这儿：你能把劲儿全使在“策略逻辑”上，用不着一回回重新造数据清洗的轮子。冲效率来的人，这套标准化流程本身就算一件生产力。\n\n传送门：\n\nhttps://\ngithub.com/microsoft/qlib",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/hgg1668",
+      "https://t.co/y3iF8ebK3c",
+      "https://github.com/microsoft/qlib",
+      "https://x.com/hgg1668/status/2127320981437927812/photo/1",
+      "https://x.com/hgg1668/status/2127320981437927812",
+      "https://x.com/hgg1668/status/2127320981437927812/analytics"
+    ],
+    "linked": [
+      "https://github.com/microsoft/qlib"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "microsoft/qlib",
+      "description": "Qlib is an AI-oriented Quant investment platform that aims to use AI tech to empower Quant Research, from exploring ideas to implementing productions. Qlib supports diverse ML modeling paradigms, including supervised learning, market dynamics modeling, and RL, and is now equipped with https://github.com/microsoft/RD-Agent to automate R&D process.",
+      "diskUsage": 18503,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "microsoft/qlib",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 50710,
+      "readme_excerpt": "[![Python Versions](https://img.shields.io/pypi/pyversions/pyqlib.svg?logo=python&logoColor=white)](https://pypi.org/project/pyqlib/#files)\n[![Platform](https://img.shields.io/badge/platform-linux%20%7C%20windows%20%7C%20macos-lightgrey)](https://pypi.org/project/pyqlib/#files)\n[![PypI Versions](https://img.shields.io/pypi/v/pyqlib)](https://pypi.org/project/pyqlib/#history)\n[![Upload Python Package](https://github.com/microsoft/qlib/workflows/Upload%20Python%20Package/badge.svg)](https://pypi.org/project/pyqlib/)\n[![Github Actions Test Status](https://github.com/microsoft/qlib/workflows/Test/badge.svg?branch=main)](https://github.com/microsoft/qlib/actions)\n[![Documentation Status](https://readthedocs.org/projects/qlib/badge/?version=latest)](https://qlib.readthedocs.io/en/latest/?badge=latest)\n[![License](https://img.shields.io/pypi/l/pyqlib)](LICENSE)\n[![Join the chat at https://gitter.im/Microsoft/qlib](https://badges.gitter.im/Microsoft/qlib.svg)](https://gitter.im/Microsoft/qlib?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)\n\n## Unreleased breaking change: artifact loading\n\nNew source builds introduce a **backward-incompatible safety default**: recorder\nloads are restricted. If you reload saved models/datasets, resume online or delayed\ntraining, or use DDG-DA, verify the artifact writer and storage permissions before\nopting in with `trusted=True` (CLI: `--trusted=True`). Fresh in-memory training and\nsupported data-only reads need no opt-in. HIST mappings and high-frequency cache\npaths also have migration requirements.\n\nFollow the [artifact loading migration guide](https://qlib.readthedocs.io/en/latest/start/artifact_migration.html)\nbefore upgrading. Merging into `main` affects source installs before a new PyPI\nrelease; this change remains **unreleased until the first tagged release containing\nit**. That release's versioned upgrade notes should link to the same guide.\n\n> **Upgrading configuration-driven workflows?** See the\n> [configuration migration guide](docs/start/config_migration.rst) for the\n> unreleased source changes: per-component `trusted: true` for local `.py`\n> imports, restricted expressions, and explicit extension mappings. Package\n> imports remain available. Match this guide to your checkout; PR source,\n> `main`, and tagged/PyPI releases may differ.\n\n## :newspaper: **What's NEW!** &nbsp;   :sparkling_heart: \n\nRecent released features\n\n### Introducing <a href=\"https://github.com/microsoft/RD-Agent\"><img src=\"docs/_static/img/rdagent_logo.png\" alt=\"RD_Agent\" style=\"height: 2em\"></a>: LLM-Based Autonomous Evolving Agents for Industrial Data-Driven R&D\n\nWe are excited to announce the release of **RD-Agent**📢, a powerful tool that supports automated factor mining and model optimization in quant investment R&D.\n\nRD-Agent is now available on [GitHub](https://github.com/microsoft/RD-Agent), and we welcome your star🌟!\n\nTo learn more, please visit the [RD-Agent repository](https://github.com/microsoft/RD-Agent). We have prepared several public demo videos for you:\n\n| Scenario | Demo video (English) | Demo video (中文) |\n| --                      | ------    | ------    |\n| Quant Factor Mining | [YouTube](https://www.youtube.com/watch?v=X4DK2QZKaKY&t=6s) | [YouTube](https://www.youtube.com/watch?v=X4DK2QZKaKY&t=6s) |\n| Quant Factor Mining from reports | [YouTube](https://www.youtube.com/watch?v=ECLTXVcSx-c) | [YouTube](https://www.youtube.com/watch?v=ECLTXVcSx-c) |\n| Quant Model Optimization | [YouTube](https://www.youtube.com/watch?v=dm0dWL49Bc0&t=104s) | [YouTube](https://www.youtube.com/watch?v=dm0dWL49Bc0&t=104s) |\n\n- 📃**Paper**: [R&D-Agent-Quant: A Multi-Agent Framework for Data-Centric Factors and Model Joint Optimization](https://arxiv.org/abs/2505.15155)\n- 👾**Code**: https://github.com/microsoft/RD-Agent/\n```BibTeX\n@misc{li2025rdagentquant,\n    title={R\\&D-Agent-Quant: A Multi-Agent Framework for Data-Centric Factors and Model Joint Optimization},\n    author={Yuante Li and Xu Yang and Xiao Yang and Minrui Xu and Xisen Wang and Weiqing Liu and Jiang Bian},\n    year={2025},\n    eprint={2505.15155},\n    archivePrefix={arXiv},\n    primaryClass={cs.AI}\n}\n```\n![image](https://github.com/user-attachments/assets/3198bc10-47ba-4ee0-8a8e-46d5ce44f45d)\n\n***\n\n| Feature | Status |\n| --                      | ------    |\n| [R&D-Agent-Quant](https://arxiv.org/abs/2505.15155) Published | Apply R&D-Agent to Qlib for quant trading | \n| BPQP for End-to-end learning | 📈Coming soon!([Under "
+    }
+  ],
+  "fact_card": {
+    "title_zh": "微软开源的AI量化投资研究与回测平台Qlib",
+    "title_en": "Qlib AI-oriented quantitative investment platform",
+    "github_repo_slug": "microsoft/qlib",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "microsoft/qlib",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone https://github.com/microsoft/qlib or install pyqlib from PyPI",
+      "Configure Point-in-Time data architecture and select a modeling paradigm (e.g., LightGBM, LSTM, Transformer, or RL)",
+      "Run end-to-end quantitative research workflow including data processing, model training, and backtesting",
+      "Optionally pass trusted=True (CLI: --trusted=True) if reloading saved recorder artifacts on source builds"
+    ],
+    "verification_goal_en": "Install microsoft/qlib in an isolated Python environment on Ubuntu, execute a minimal sample dataset and LightGBM training/backtesting workflow, and verify that the end-to-end pipeline completes without errors.",
+    "detected_requirements_en": [
+      "Python",
+      "Linux, Windows, or macOS"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3000,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.93,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.13,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.93
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.13
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "微软开源的 AI 量化投研与回测平台，将 Point-in-Time 数据架构、因子工程、机器学习/深度学习/强化学习模型训练与交易策略回测整合为标准化闭环工作流。",
+  "summary_zh": "从 GitHub 源码构建 v0.9.8 后，可在 62.24 秒内完整跑通沪深 300 Alpha158 + LightGBM 训练、信号评估与 TopkDropoutStrategy 回测闭环；但需注意 PyPI 现行版本 pyqlib 0.9.7 因未锁定 mlflow<3.13，安装最新版 mlflow 3.18.0 后会在默认本地文件型实验记录器上直接报错，且 v0.9.8 源码版加载持久化模型需显式传入 trusted=True。",
+  "highlights": [
+    "全流程闭环效率高：CN 日频数据集（196.5MB、4943 个交易日）下载解压仅 12s，Alpha158 特征加载+LightGBM 训练+871 交易日组合回测全程 62.24s 完成（峰值内存 3127.2 MB）。",
+    "表达式引擎与信号指标可完整复现：Cython 扩展（rolling/expanding）加速后，42,000 行 CSI300 特征查询仅需 0.497s；基准实验实测 IC 0.0468、Rank IC 0.0490，含成本年化超额收益 8.07%（IR 0.9145）。",
+    "工程模块化程度高：YAML 驱动（qrun）与 Python API（D.features / R.start / PortAnaRecord）解耦清晰，内置 30+ 经典与 PyTorch 模型定义及 qlib.rl 强化学习执行框架。"
+  ],
+  "metrics": [
+    {
+      "name": "PyPI pyqlib 0.9.7 安装与默认实验记录器",
+      "claimed": "pip install pyqlib 开箱可用",
+      "observed": "pip 安装耗时 574s（exit 0），但默认 MLflowExpManager 报错退出（exit 1）",
+      "note": "pyqlib 0.9.7 拉取 mlflow 3.18.0 与 filelock 4.3.2，最新版 MLflow 禁用默认 ./mlruns 文件后端；GitHub v0.9.8 已限制 mlflow<3.13。"
+    },
+    {
+      "name": "GitHub v0.9.8 源码编译安装",
+      "claimed": "git clone 后 pip install . 编译安装",
+      "observed": "切换高速镜像后耗时 123s 编译成功（exit 0），生成 rolling/expanding Cython .so",
+      "note": "commit 5435523 / tag v0.9.8，匹配 mlflow 3.12.0 与 pandas 2.3.3。"
+    },
+    {
+      "name": "数据准备与特征/PIT 查询",
+      "claimed": "Point-in-Time 数据架构与表达式引擎",
+      "observed": "CN 数据集下载解压 12s（31,008 文件）；42,000 行表达式查询 0.497s；PIT 查询 P($$roewa_q) 返回 (384, 1)",
+      "note": "PIT 需使用 v2/qlib_data_pit_normalize_1d_latest.zip（整型 period）配合 dump_pit.py。"
+    },
+    {
+      "name": "Alpha158 + LightGBM 端到端工作流（qrun）",
+      "claimed": "数据清洗→特征→模型→回测全链路打通",
+      "observed": "总耗时 62.24s（数据准备 32.38s，回测 871 天 @ 175.84 it/s），峰值 RSS 3127.2 MB",
+      "note": "IC=0.0468, ICIR=0.3816, Rank IC=0.0490, Rank ICIR=0.4067；含成本年化超额 8.07%（IR=0.9145, 最大回撤 -8.61%），不含成本年化超额 12.60%（IR=1.4286）。"
+    },
+    {
+      "name": "v0.9.8 安全加载策略（trusted=True）",
+      "claimed": "重载持久化产物需显式传入 trusted=True",
+      "observed": "params.pkl 未传 trusted=True 抛出 LoadObjectError；传入后成功加载 LGBModel；pred.pkl 无需 opt-in 可直接读取",
+      "note": "与 v0.9.8 发布说明及 README 安全变更一致。"
+    }
+  ],
+  "gotchas": [
+    "PyPI 最新版仍停留在 0.9.7（未锁定 mlflow<3.13），直接 pip install pyqlib 后运行默认文件存储 MLflow 工作流会报 MlflowException，建议从 GitHub 源码/v0.9.8 安装或手动降级 mlflow<3.13。",
+    "官方示例数据 CLI 默认仍指向 Yahoo Finance 历史归档（CN 数据止于 2020-09-25），且未归一化字段的 PIT 原始压缩包会导致 dump_pit.py 报错，需使用 normalize 版本压缩包。",
+    "v0.9.8 源码版加载保存的模型 pickle（params.pkl）默认拦截，必须核验来源并显式传入 trusted=True。",
+    "RD-Agent 是微软关联的独立开源仓库（microsoft/RD-Agent），并非内置于 pyqlib 单包中，需单独部署衔接。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "基础容器镜像缺少 bzip2，直接通过 tar -xj 解压 micromamba 失败（exit 2）",
+      "fix": "使用镜像自带 Python 3.12 的 tarfile（r:bz2）模块提取 micromamba 二进制至工作目录",
+      "outcome": "成功自举 micromamba 2.10.0 并创建隔离 Python 3.12 环境"
+    },
+    {
+      "issue": "GitHub 源码编译时默认 PyPI CDN 下载 pyarrow-23.0.1（47.6 MB）限速至 ~15-20 KB/s 导致停滞",
+      "fix": "终止阻塞下载并改用高速 PyPI 镜像重新执行 pip install .",
+      "outcome": "123s 内完成依赖安装与 Cython 扩展编译（exit 0）"
+    },
+    {
+      "issue": "按默认前缀下载 qlib_data_pit_1d_latest.zip 返回 404，且未归一化 PIT CSV 在 dump_pit.py 中触发 TypeError",
+      "fix": "改用 v2/qlib_data_pit_normalize_1d_latest.zip（整型季度 period）执行 dump_pit.py",
+      "outcome": "成功生成 PIT 索引与数据文件，并验证 P($$roewa_q) 查询返回 384 条有效记录"
+    }
+  ]
+}
