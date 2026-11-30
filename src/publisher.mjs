@@ -185,7 +185,7 @@ export async function publishRun(runDir, { dry = false } = {}) {
 
   const staged = execFileSync('git', ['-C', LAB_ROOT, 'diff', '--cached', '--name-only'], { encoding: 'utf8' }).trim();
   if (staged) {
-    execFileSync('git', ['-C', LAB_ROOT, 'commit', '-m', `lab: record ${meta.run_id} (${vLabel})`], { encoding: 'utf8' });
+    execFileSync('git', ['-C', LAB_ROOT, '-c', 'commit.gpgsign=false', 'commit', '-m', `lab: record ${meta.run_id} (${vLabel})`], { encoding: 'utf8' });
     execFileSync('git', ['-C', LAB_ROOT, 'push', 'origin', 'HEAD:main'], { encoding: 'utf8', env, timeout: 60000 });
   }
 
