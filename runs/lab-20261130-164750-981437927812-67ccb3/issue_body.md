@@ -275,3 +275,8 @@ QRUN_RC=0 WALL_SEC=62.24 PEAK_RSS_MB=3127.2
 - 官方示例数据 CLI 默认仍指向 Yahoo Finance 历史归档（CN 数据止于 2020-09-25），且未归一化字段的 PIT 原始压缩包会导致 dump_pit.py 报错，需使用 normalize 版本压缩包。
 - v0.9.8 源码版加载保存的模型 pickle（params.pkl）默认拦截，必须核验来源并显式传入 trusted=True。
 - RD-Agent 是微软关联的独立开源仓库（microsoft/RD-Agent），并非内置于 pyqlib 单包中，需单独部署衔接。
+
+### 拟引用推文草稿
+> 微软开源的 Qlib 真是量化人的救星，从数据、因子到训练回测一套搞定，省得自己东拼西凑对齐各种库。跑沪深 300 全程只要 62 秒，试错迭代特快；但别直接 pip 装 0.9.7，它会拉新版 mlflow 报错，记得用 GitHub v0.9.8 源码装。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/8

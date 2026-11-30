@@ -1,0 +1,3 @@
+微软开源的 Qlib 真是量化人的救星，从数据、因子到训练回测一套搞定，省得自己东拼西凑对齐各种库。跑沪深 300 全程只要 62 秒，试错迭代特快；但别直接 pip 装 0.9.7，它会拉新版 mlflow 报错，记得用 GitHub v0.9.8 源码装。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/8
