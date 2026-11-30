@@ -1,0 +1,3 @@
+影视飓风这套基准专测AI在无元数据时能否靠画面认出Log曲线，帮后期告别盲猜。不用下原片，3.2GB帧集24.6秒跑完407段实拍测试；记得补装huggingface_hub并锁OpenCV 4.x开EXR，231个单测才全过。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/9

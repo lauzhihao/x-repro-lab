@@ -357,3 +357,8 @@ docker ps -a --filter label=xrl.run_id=lab-20261130-185102-895214911557-160546
 - requirements.txt 仅限制 opencv-python-headless>=4.9 而未限制 <5，当前默认安装的 OpenCV [REDACTED_IP] 移除了 OpenEXR 写入支持，导致 tests/test_synth.py::test_prep_one_normalises_to_key 失败（1/231）；需使用 OpenCV 4.x（<5）并开启 OpenEXR 编解码开关才能全部通过。
 - 公开发布的 WebP 帧为 8-bit（uint8），无训练公式基线会在日志中提示与论文 16-bit 原始帧的精度差异；此外因 DJI D-Log M 无公开公式而零惩罚，公式基线在无色卡数据集上会将绝大多数 not_log 负样本误判为 DJI D-Log M。
 - 代码未通过 pip install -e . 自动注册为全局包，必须按文档在 CameraLogBench/ 工作目录下运行各模块命令；调用 graded.grade() 时需传入 [0, 1] 归一化浮点数组而非 0-255 整型。
+
+### 拟引用推文草稿
+> 影视飓风这套基准专测AI在无元数据时能否靠画面认出Log曲线，帮后期告别盲猜。不用下原片，3.2GB帧集24.6秒跑完407段实拍测试；记得补装huggingface_hub并锁OpenCV 4.x开EXR，231个单测才全过。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/9
