@@ -1,0 +1,223 @@
+{
+  "post": {
+    "url": "https://x.com/MaxForAI/status/2127329895214911557",
+    "author": "MaxForAI",
+    "datetime": "2026-11-30T09:12:25.000Z",
+    "text": "神了，连影视飓风都开始做Bench了！？\n\n影视飓风联合中国科学院大学、南洋理工大学、上海交大、复旦、南京大学的研究人员，发布了一个面向真实影视制作工作流的多模态评测基准：MediaStormBench。\n\n他们发布的第一个子集叫CameraLogBench，测试的问题非常有意思：在没有任何元数据的情况下，AI能不能仅凭视频画面，判断素材使用了哪种相机Log曲线？\n\n这是影视后期制作中一个非常实际的问题。一旦素材在转码或交接过程中丢失元数据，调色师就可能需要手动逐一尝试不同的Log曲线。\n影视飓风拿出了330段专业拍摄的Log素材，覆盖20台相机和12种官方Log曲线，对主流多模态模型进行了测试。\n\n结果各家模型的真实素材识别准确率为：\nGemini 4 Carbon：25.9%\nGemini 3.8 Flash：20.0%\nKimi K3.1 Pro：19.6%\nQwen4-Max：19.2%\nGemini 3.1 Pro：18.8%\nDeepSeek V4.1 Flash：14.5%\nGPT-6.1 Sol：14.2%\nClaude Opus 5.5：13.0%\n\n而如果什么都不看，每道题都选出现频率最高的大疆D-Log，准确率就有16.4%。\n\n研究人员还做了一个很有意思的实验，把正确答案从选项中移除，结果绝大多数模型依然会强行选出一个错误答案。\n这说明目前的多模态模型在相当程度上仍然依赖对画面内容、拍摄场景和品牌的先验知识，精确理解图像背后的物理信息依然很困难。\n\n我觉得影视飓风做这件事情还挺有价值的。\n\n相比于实验室里设计的通用评测，这些长期处在专业生产一线的公司，可能更清楚当前AI在实际工作中到底有哪些能力缺陷。\n\n也许未来各个行业都应该有自己的Benchmark。\n\n大Bench时代万岁！\n\n论文、代码和数据集均已公开。\n\n\nhttps://\ngithub.com/MediaStorm-Tec\nh/MediaStormBench\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/MaxForAI",
+      "https://t.co/wqZJUOV4Jr",
+      "https://github.com/MediaStorm-Tech/MediaStormBench…",
+      "https://x.com/MaxForAI/status/2127329895214911557/photo/1",
+      "https://x.com/MaxForAI/status/2127329895214911557/photo/2",
+      "https://x.com/MaxForAI/status/2127329895214911557",
+      "https://x.com/MaxForAI/status/2127329895214911557/analytics",
+      "https://x.com/MaxForAI/status/2127329895214911557/quotes",
+      "https://github.com/MediaStorm-Tech/MediaStormBench"
+    ],
+    "linked": [
+      "https://github.com/MediaStorm-Tech/MediaStormBench"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "MediaStorm-Tech/MediaStormBench",
+      "description": "MediaStorm's benchmark for AI in its own production workflows.",
+      "diskUsage": 888,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "MediaStorm-Tech/MediaStormBench",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 48,
+      "readme_excerpt": "<div align=\"center\">\n\n<picture>\n  <source media=\"(prefers-color-scheme: dark)\" srcset=\"assets/mediastorm_logo_dark.svg\">\n  <img src=\"assets/mediastorm_logo_light.svg\" alt=\"MediaStorm\" height=\"60\">\n</picture>\n\n# MediaStormBench\n\n**MediaStorm's benchmark for AI in its own production workflows**\n\n[![arXiv][badge-arxiv]](https://arxiv.org/abs/2611.32172)\n[![Hugging Face dataset][badge-hf]](https://huggingface.co/datasets/mediatech-tech/MediaStormBench)\n[![Leaderboard][badge-site]](https://tech.ysjf.com/mediastormbench/)\n[![License][badge-license]](LICENSE)\n[![GitHub stars][badge-stars]](https://github.com/MediaStorm-Tech/MediaStormBench/stargazers)\n\n</div>\n\nEach subset takes one need from day-to-day production and turns it into a test. Every subset lives in its own\nfolder with its own code, README and install instructions; the data is on Hugging Face.\n\n| Subset | Question |\n|---|---|\n| [**CameraLogBench**](#cameralogbench) | Can multimodal models identify a camera's Log curve from video frames? |\n\n## News\n\n- **2026-11-25** CameraLogBench, the first subset, is released: [paper](https://arxiv.org/abs/2611.32172), [code](CameraLogBench/), [dataset](https://huggingface.co/datasets/mediatech-tech/MediaStormBench/tree/main/CameraLogBench) and [leaderboard](https://tech.ysjf.com/mediastormbench/).\n\n## CameraLogBench\n\n<a href=\"CameraLogBench/\"><img src=\"CameraLogBench/assets/teaser.png\" alt=\"A CameraLogBench question: three frames from one clip and no metadata; which Log curve was it recorded in?\" width=\"100%\"></a>\n\nCameras record Log footage by compressing a wide range of scene light into pixel code values with a\nvendor-defined logarithmic curve, and color can be restored correctly in post-production only once that curve\nis known. The curve, however, is recorded only in file metadata, which is easily lost in transcoding and in\nhand-offs between teams.\n\n**CameraLogBench** asks a multimodal model which Log encoding (transfer function and native gamut) a piece of\ncamera footage was recorded in, given only frames of the clip and no metadata. The main test set is real\nprofessional footage: **330 Log clips** from **20 camera bodies**, covering **12 official curves**. Around it,\na set of controls derived from the published vendor formulas separates content priors from actual photometric\nmeasurement: graded \"not Log\" negatives, synthetic frames in which only the curve changes, synthetic and\nphotographed color charts, re-encodes of one frame with every curve, specification digests given in context\nand a training-free formula baseline.\n\nCode and full instructions: [`CameraLogBench/`](CameraLogBench/).\n\n### Dataset\n\n| Part | Images | Questions | Content |\n|---|---|---|---|\n| `real` | 407 clips × 3 frames | 1,067 | 330 real Log clips from 20 camera bodies covering all 12 official curves (13 curve / gamut encodings) and 77 graded negatives (the same footage graded to a display look, answer *not Log*) |\n| `real_chart` | 30 | 30 | Real frames of standard color charts shot in Log on 10 camera bodies (12 encodings) |\n| `synth_scene` | 600 | 710 | Synthetic natural scenes: 100 public HDR scenes encoded with the official formulas, 50 images for each of 11 curves, plus 50 non-Log versions |\n| `synth_chart` | 53 | 53 | Synthetic ColorChecker charts encoded with each official curve at several exposures |\n| `reencode` | 84 | 84 | Six real frames inverted to scene light and re-encoded with every official curve: identical content, different answers |\n\nEvery question is multiple choice. `curve` asks for the Log encoding (17 options), `camera` for the brand, and\nthe probe `curve_absent` shows the same frames with the correct option removed, so the right answer is \"Cannot\nbe determined\". Each real clip is given as three frames taken at 25%, 50% and 75% of its duration; all frames\nare 1920 px wide, 8-bit, lossless WebP. The original 3840×2160 10-bit ProRes recordings are in the dataset as\nwell. Format and scoring are described in the\n[dataset card](https://huggingface.co/datasets/mediatech-tech/MediaStormBench/blob/main/CameraLogBench/README.md).\n\n### Leaderboard\n\nAccuracy on the curve question, frames only, every question asked in two option orders. Real footage is the\nshare of correct answers on the real Log clips; the two chart columns are averaged over encodings. The clips\nare not balanced across curves, so always answering DJI D-Log, the most frequent curve, already scores 0.164.\n\n| model | real footage | real charts | synthetic charts |\n|---|---:|---"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "影视飓风多模态视频Log曲线评测基准",
+    "title_en": "MediaStormBench: Multimodal Benchmark for Film Production Workflows",
+    "github_repo_slug": "MediaStorm-Tech/MediaStormBench",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "MediaStorm-Tech/MediaStormBench",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the repository https://github.com/MediaStorm-Tech/MediaStormBench",
+      "Navigate to the CameraLogBench/ folder and follow its README and install instructions",
+      "Download the dataset from Hugging Face (mediatech-tech/MediaStormBench)"
+    ],
+    "verification_goal_en": "Clone MediaStorm-Tech/MediaStormBench, install the CameraLogBench subset dependencies, fetch the dataset from Hugging Face, and execute the evaluation or training-free formula baseline on sample frames.",
+    "detected_requirements_en": [
+      "Python",
+      "Hugging Face dataset download (mediatech-tech/MediaStormBench)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3000,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.9,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.18,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.09,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.18,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.9
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.18
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.09
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.18
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "MediaStormBench 首个子集 CameraLogBench 是一个面向影视后期工作流的多模态评测基准与工具包，用于测试 AI 模型仅凭无元数据视频帧识别相机 Log 曲线及原生色域的能力。",
+  "summary_zh": "我们在隔离的 Ubuntu 24.04 容器中拉取了 MediaStormBench（commit baf2ab1）并从 Hugging Face 镜像完整下载了 CameraLogBench 帧与标注数据集（3.2 GB，1,988 张 1920x1080 8-bit 无损 WebP 帧）。经实际核验，数据集体量（330 段真实 Log 片段、77 段调色负样本、20 台机身、13 种编码/12 条官方曲线及 16.4% 的 DJI D-Log 多数类基线）与公开声明完全一致；在补齐未写入依赖的 huggingface_hub 并固定 OpenCV < 5 且开启 OpenEXR 编解码选项后，231/231 单元测试全部通过，全部 5 个子集的公式基线、官方评分器及评测 Runner dry-run 均已成功跑通。",
+  "highlights": [
+    "数据集标注与统计高度严谨且可完全复现：real.jsonl 包含 407 个片段（330 段真实 Log + 77 段调色负样本）、1,067 道题目（含 curve_absent 拒答探针），DJI D-Log 占比 54/330（0.1636），与宣称的 16.4% 精确吻合。",
+    "配套工程工具链完备且运行高效：无训练公式基线（8 线程）在 synth_chart（4.0 秒）上达到 1.00 准确率、在 synth_scene（34.2 秒）上达到 0.69（Log 片段），在 407 段实拍 real 集上仅耗时 24.6 秒；eval.runner 支持 --dry-run 流程校验与幂等断点续跑。",
+    "12 条官方 Log 曲线的 encode/decode 数学实现往返误差为 0.0，且内置了合成 HDR 色卡生成与 3 种 display-referred 调色负样本生成工具。"
+  ],
+  "metrics": [
+    {
+      "name": "real_log_clips_and_majority_baseline",
+      "claimed": "330 real Log clips, 20 camera bodies, 12 official curves, Always DJI D-Log = 0.164",
+      "observed": "330 real Log clips (+ 77 not_log negatives = 407 clips), 21 camera_model labels (20 physical bodies), 13 encodings (12 official curves), Always DJI D-Log = 54/330 (0.1636)",
+      "note": "iPhone 18 Pro appears as 24mm and 48mm entries, accounting for 21 strings across 20 camera bodies."
+    },
+    {
+      "name": "dataset_size_without_raw_videos",
+      "claimed": "~3 GB frames + annotations (excluding ~276 GB raw ProRes videos)",
+      "observed": "3.2 GB total (1,988 WebP frames across 5 subsets + 5 JSONL annotations + 2 CSVs), all inspected frames 1920x1080 uint8",
+      "note": "Downloaded via Hugging Face mirror excluding CameraLogBench/videos/*."
+    },
+    {
+      "name": "unit_tests_pytest",
+      "claimed": "python -m pytest -q passes after pip install -r requirements.txt",
+      "observed": "230/231 passed (1 failed on EXR write) with OpenCV [REDACTED_IP]; 231/231 passed in 9.39s with OpenCV [REDACTED_IP] + OpenEXR codec enabled",
+      "note": "requirements.txt pins opencv-python-headless>=4.9 without <5."
+    },
+    {
+      "name": "formula_baseline_synth_chart",
+      "claimed": "Training-free formula baseline runnable with --patches synth_chart",
+      "observed": "4.0s (8 workers): Log items n=51 acc=1.00, top-2=1.00; not-Log n=2 acc=1.00; eval.score (n=50 excl. 3 dji_dlogm) acc=1.00",
+      "note": "8-bit WebP frames."
+    },
+    {
+      "name": "formula_baseline_real_8bit",
+      "claimed": "Formula baseline runnable on released 8-bit real frames (close but not identical to 16-bit paper numbers)",
+      "observed": "24.6s (8 workers): real Log n=330 acc=0.08, top-2=0.23; not-Log n=77 acc=0.00 (72/77 predicted dji_dlogm); eval.score (n=407) acc=0.07, top-2=0.19",
+      "note": "Evidence JSONL records explicit uint8->uint16 rescaling warnings."
+    },
+    {
+      "name": "formula_baseline_synth_scene_real_chart_reencode",
+      "claimed": "Formula baseline runnable across all released subsets",
+      "observed": "synth_scene (34.2s): Log n=550 acc=0.69 top-2=0.89 (overall n=600 acc=0.64); real_chart (2.0s): n=30 acc=0.07 top-2=0.57; reencode (4.9s): Log n=72 acc=0.14 top-2=0.28 (scored n=78 acc=0.10)",
+      "note": "All 50 synth_scene and 12 reencode not_log items defaulted to dji_dlogm."
+    },
+    {
+      "name": "eval_runner_dry_run_and_resume",
+      "claimed": "cameralogbench.eval.runner --dry-run tests pipeline and supports append-only resume",
+      "observed": "synth_chart 318 jobs completed in 0.619s; immediate rerun skipped 318/318 jobs; eval.score produced full CircularEval report",
+      "note": "Verified without external LLM API credentials."
+    }
+  ],
+  "gotchas": [
+    "requirements.txt 与 pyproject.toml 未包含 huggingface_hub，直接按 README 执行 hf download 会报命令不存在，需单独安装 huggingface_hub；在受限网络环境下需配合镜像站下载。",
+    "requirements.txt 仅限制 opencv-python-headless>=4.9 而未限制 <5，当前默认安装的 OpenCV [REDACTED_IP] 移除了 OpenEXR 写入支持，导致 tests/test_synth.py::test_prep_one_normalises_to_key 失败（1/231）；需使用 OpenCV 4.x（<5）并开启 OpenEXR 编解码开关才能全部通过。",
+    "公开发布的 WebP 帧为 8-bit（uint8），无训练公式基线会在日志中提示与论文 16-bit 原始帧的精度差异；此外因 DJI D-Log M 无公开公式而零惩罚，公式基线在无色卡数据集上会将绝大多数 not_log 负样本误判为 DJI D-Log M。",
+    "代码未通过 pip install -e . 自动注册为全局包，必须按文档在 CameraLogBench/ 工作目录下运行各模块命令；调用 graded.grade() 时需传入 [0, 1] 归一化浮点数组而非 0-255 整型。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "容器内缺少 git、pip 与 ensurepip，导致无法直接 git clone 或运行 python3 -m venv",
+      "fix": "下载 GitHub main 分支归档压缩包（commit baf2ab1），并在 /work/.tools 安装静态二进制 uv 0.13.10 创建 .venv（含 pip 种子包）与安装依赖",
+      "outcome": "成功完成代码拉取与全部依赖安装"
+    },
+    {
+      "issue": "huggingface_hub 未列入依赖且直连 huggingface.co 超时（133 秒失败）",
+      "fix": "通过 PyPI 镜像安装 huggingface_hub==2.5.0，并使用 huggingface_hub.snapshot_download 指定 hf-mirror.com 镜像拉取非视频数据集（3.2 GB）",
+      "outcome": "完整下载全部 1,988 张 WebP 帧与标注文件"
+    },
+    {
+      "issue": "OpenCV [REDACTED_IP] 缺失 OpenEXR 写入支持导致 pytest 出现 1/231 失败",
+      "fix": "将 opencv-python-headless 降级至 <5（[REDACTED_IP]）并启用 OpenCV 的 OpenEXR 编解码开关后重跑 pytest",
+      "outcome": "231/231 全部单元测试通过（9.39 秒）"
+    }
+  ]
+}
