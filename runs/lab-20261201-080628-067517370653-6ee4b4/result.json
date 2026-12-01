@@ -1,0 +1,65 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "这是 Anthropic 发布的格密码与复杂性理论 Lean 4 形式化证明仓库，为四篇格密码论文（含针对 ML-KEM/ML-DSA 背后结构化格的渐近拟多项式量子算法）及量子字长 RAM 机器模型提供可由计算机逐步核验的 385 条核心定理证明。",
+  "summary_zh": "在受限 Ubuntu 24.04 容器（8 核、16 GiB 内存、256 进程/线程上限）中克隆 anthropics/formal-math 后，成功安装锁定工具链 Lean 4.34.1 并拉取 8,908 个 Mathlib 缓存文件，完整编译通过 Challenge/Solution 的 Machine、Paper 1 与 Papers 2–4 全部目标（4,027 个 .olean 产物），Challenge 之外零 sorry。通过 scripts/PrintAxioms.lean 实测全部 385 条对比定理仅依赖标准公理 propext、Classical.choice 与 Quot.sound，且 comparator-machine.json（63 条定理）在 Landrun 沙箱下同时通过 Lean 默认内核与独立 nanoda 内核重放检验。",
+  "highlights": [
+    "全量 385 条对比定理（Paper 1 共 185 条、Papers 2–4 共 137 条、Machine 共 63 条）的 Solution 与 Challenge 目标均编译通过，且 Challenge 目录之外 zero sorry。",
+    "官方 scripts/PrintAxioms.lean 在 4.91s 内完成全部 385 条定理公理扫描，100% 仅依赖标准三公理（propext、Classical.choice、Quot.sound），无任何 sorryAx 或额外公理。",
+    "comparator-check.sh（leanprover/comparator + lean4export + nanoda_bin + landrun）在 1m18.7s 内对 comparator-machine.json 给出 'Your solution is okay!'，证明独立内核与沙箱流水线可复现。"
+  ],
+  "metrics": [
+    {
+      "name": "lattices/ 代码规模",
+      "claimed": "4 篇格密码论文及机器模型形式化证明",
+      "observed": "4,328 个 .lean 文件（302,652 行代码），4 篇论文 PDF 共 6.2 MB",
+      "note": "commit 487d55985d80f85f6b749248c513ec43eae38336"
+    },
+    {
+      "name": "Lean 工具链与 Mathlib 缓存耗时",
+      "claimed": "leanprover/lean4:v4.34.1 + lake exe cache get",
+      "observed": "Lean 4.34.1 安装 20.1s；8,908 个 Mathlib 缓存文件下载解压 1m57.1s",
+      "note": "初始 .lake 占 7.7 GiB，编译完成后 .lake 占 19 GiB（与 README 约 21 GB 接近）"
+    },
+    {
+      "name": "Solution 编译耗时与产物",
+      "claimed": "12 核约 1 小时完成构建（12 GB 内存）",
+      "observed": "Machine 2m30.2s (2821 jobs) + Paper 1 含线程自愈重跑 28m16.9s/25m14.2s (8068 jobs) + Papers 2–4 14m28.7s (7476 jobs)，共编译 4,027 个 .olean",
+      "note": "在 8 核 16 GiB 容器中峰值触及 16.0 GiB 限额但 OOM 杀死为 0"
+    },
+    {
+      "name": "标准公理与 sorry 检查",
+      "claimed": "仅 Challenge/ 含 sorry，全部定理仅依赖 propext / Classical.choice / Quot.sound",
+      "observed": "385/385 条对比定理仅依赖 [propext, Classical.choice, Quot.sound]（4.91s），Challenge 外 sorry 为 0",
+      "note": "Challenge/ 内部占位 sorry 精确匹配 63 + 185 + 137 = 385"
+    },
+    {
+      "name": "Comparator + nanoda 独立内核复核",
+      "claimed": "Machine 约 5m、Papers 2–4 约 40m、Paper 1 约 60m（完整 CI 约 3–4 小时）",
+      "observed": "comparator-machine.json（63 条定理）实测 1m18.7s 通过（Your solution is okay!）；其余两项因 105 分钟总评估窗口限制未运行",
+      "note": "与 .github/pins/lattices.env 标注的 MANUAL_ONLY=1 及 3–4 小时全量耗时一致"
+    }
+  ],
+  "gotchas": [
+    "体量与硬件门槛高：编译完整 Solution 后 .lake 占用 19 GiB、.elan 占用 5.9 GiB，容器 16 GiB 内存上限出现 212 次限流回压；完整跑完全部 3 份 Comparator 配置需 3–4 小时，超出单次 105 分钟评测预算。",
+    "Lean 4 运行时在受限容器中会按宿主机物理核数（16 核）创建工作线程而忽略 taskset 限制，在 --pids-limit=256 容器内直接编译 Paper 1 会触发 failed to create thread (exit 134)，必须显式限制 Lean 工作线程与导入工作线程数。",
+    "在受限网络环境下，comparator-check.sh 安装 landrun 时直接访问默认 Go 代理会超时，需从官方源码压缩包搭配可达 Go 代理镜像完成构建。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "容器镜像 local/claude-tokyo:ubuntu24 为非 root 用户且缺少 git、xz、jq、go、cargo、C 编译器与 elan，且禁用提权能力无法使用 apt-get。",
+      "fix": "在用户空间 /work/.tools 下载静态 micromamba（使用 python3 tarfile 解压）安装 conda-forge 全套构建工具与 git/jq/go/rust/gcc，并安装 SHA-256 校验通过的 elan 4.2.3。",
+      "outcome": "34.8s 内完成全部工具链补齐，所有后续构建与校验工具顺利编译运行。"
+    },
+    {
+      "issue": "运行 comparator-check.sh 安装 Go 沙箱工具 landrun 时，默认 Go 代理与校验服务器连接超时，且新版 git 的 OpenSSL 3.6.5 拉取伪版本触发偶发 TLS EOF。",
+      "fix": "改用 curl 下载 landrun 锁定 commit 的 GitHub 源码压缩包，配合可达 Go 代理镜像本地执行 go build 并写入版本标记文件。",
+      "outcome": "成功构建 landrun 并顺利完成 comparator-machine.json 的 Landlock 沙箱内核重放验证。"
+    },
+    {
+      "issue": "编译 Paper 1 时因 Lean 运行时无视 taskset 仍按宿主机 16 核拉起线程，撞上容器 256 线程上限并退出（exit 134）。",
+      "fix": "清理残留 lean 进程后，显式限制 Lean 工作线程数为 4、导入工作线程数为 2，并借助 Lake 增量缓存继续构建。",
+      "outcome": "后续构建总线程数稳定在 96–106（远低于 256 上限），顺利完成 Paper 1（8,068 jobs）与 Papers 2–4（7,476 jobs）全量编译。"
+    }
+  ]
+}

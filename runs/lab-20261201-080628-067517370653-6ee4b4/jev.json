@@ -1,0 +1,229 @@
+{
+  "post": {
+    "url": "https://x.com/dotey/status/2127549067517370653",
+    "author": "dotey",
+    "datetime": "2026-11-30T23:43:20.000Z",
+    "text": "Claude 找到攻击后量子加密标准的量子算法：理论上削弱了 ML-KEM 的根基，实际破解成本大到算不过来，现有加密依然安全\n\n先说结论：你现在用的加密都安全，普通人什么都不用做。11 月 30 日，Anthropic 公开了四篇格密码论文，其中一篇给出一个量子算法，理论上比以往方法更快地攻击两项“后量子”加密标准 ML-KEM 和 ML-DSA。但放到今天实际用的密钥上，它比老办法慢得多。\n\n• 结果由 Anthropic 未发布的内部 Claude 模型发现，主要定理已写成 Lean 代码，可以由计算机逐步核对\n• 21 名外部密码学家组成的 CIRG 小组估算：攻击最小档的 ML-KEM-512，就算做 2 的 1000 次方步量子运算也远远不够\n• 另外三篇论文反过来加强了另一类格加密的理论基础\n\n【后量子加密和“格”是什么】\n\n网银、聊天软件、浏览器地址栏的小锁，背后大多靠 RSA 和椭圆曲线加密。这两种方法怕量子计算机：等量子计算机做得足够大，它们就能被很快破解。\n\n所以美国国家标准与技术研究院（NIST）2024 年定了几项“后量子”标准。ML-KEM 负责让两台电脑安全地商量出一把共享密钥，ML-DSA 负责数字签名，证明“这个文件确实是我发的”。Chrome 等浏览器访问很多网站时，已经在把 ML-KEM 和传统算法叠在一起用。\n\n这两项标准都建立在“格”上。格可以想成几百维空间里一张无限延伸的点阵，难题是：给你一个不在点阵上的位置，找出离它最近的点。维度一高，连量子计算机也没有好办法。\n\nML-KEM 和 ML-DSA 用的是“结构化格”。为了让密钥更短、算得更快，点阵带着重复规律，像瓷砖花纹一样一块块拼起来。密码学界一直担心，这种规律有一天会成为攻击者的突破口。\n\n【这次发现了什么】\n\nAnthropic 的主论文有 283 页，找到的正是一种利用这种规律的量子攻击。CIRG 说，它的意义在“渐近”上：如果把这类标准按某种方式不断放大，它们抵抗量子攻击的能力会比原以为的涨得慢得多。\n\n可现行标准恰好不是按这种方式放大的。ML-KEM 和 ML-DSA 提高安全等级的办法是多拼几块“瓷砖”，每块的大小固定在 256；新算法要等单块瓷砖变得极大才占便宜。论文自己举的例子是：攻击 ML-KEM-512 时，中间某些步骤要处理的格，维度超过 2 的 10400 次方。论文把这类算法叫作“galactic”，指理论上快、现实中永远跑不动。\n\nAnthropic 在 X 上说，团队试过把这个方法改造成对现实系统的威胁，没有成功。Anthropic 仍认为 ML-KEM 和 ML-DSA 是目前最强的公钥算法之一，只是对结构化格的长期信心降低了，把这次结果看作“结构化格将来可能被找到弱点”的一个有限信号。\n\n另外三篇论文研究不带重复规律的“非结构化格”。它们把“这类加密有多安全”和“公认的格难题有多难”之间的联系做得更紧，等于给这类加密的安全性补了更扎实的数学证明。CIRG 认为，这是非结构化格加密在量子时代依然安全的有意义的证据。这类方案效率低一些，但留给攻击者的口子可能更少。\n\n【谁核查过，和 RSA 传言什么关系】\n\nAnthropic 11 月 16 日把草稿发给了 CIRG 的几位成员和美国政府。CIRG 成员包括斯坦福的 Dan Boneh、约翰斯·霍普金斯的 Matthew Green，以及 ML-KEM 和 ML-DSA 的设计者之一、IBM 的 Vadim Lyubashevsky。\n\n上周 X 上一直传“某家 AI 实验室破解了 RSA-2048”，马斯克 11 月 29 日也回帖说“听好几个人说过”。11 月 30 日，法国密码学家 Nadim Kobeissi 发帖说拿到了 Anthropic 即将公布的结果，“非常重要”，从他看到的材料看几乎完全是靠给 Claude 提示词做出来的，但和 RSA 无关；随后他又补充，也不影响今天部署的比特币和以太坊。RSA-2048 被破解的说法，至今没有任何证据。\n\n【企业和开发者该做什么】\n\nAnthropic 和 CIRG 的建议一致：继续往后量子加密迁移，别因为这个结果停下来。CIRG 的理由是，推迟迁移就得继续依赖 RSA 和椭圆曲线，而量子计算机攻破它们所需的资源，比这次的新攻击少得多。\n\n具体有三条。用混合方案，把 ML-KEM 和传统椭圆曲线算法叠在一起，攻击者得两个都攻破才行。性能允许时选最高安全档，比如 ML-KEM-1024。系统要设计成能快速换算法，哪种方法出了问题就尽快换掉。CIRG 还建议 NIST 优先标准化更多基于不同数学原理的公钥算法，哪怕效率低一些。\n\nCIRG 的声明标题是“初步评估”，它预计这个攻击近期会被改进，关键要看改进后能不能真正降低攻破现行标准的成本。论文的 Lean 代码能保证证明本身没有漏洞，但 Lean 里的命题是否准确对应论文原意，Anthropic 写明要读者自己判断，目前做过对照的是 AI。Anthropic 官网暂时没有发布对应的博客文章。\n\nCIRG 声明：\nhttps://\ncirg.org/statements/1/\n四篇论文和 Lean 代码：\nhttps://\ngithub.com/anthropics/for\nmal-math/tree/main/lattices\n…",
+    "article_body": "",
+    "quote_text": "今天，我们发布了一组关于格密码学的理论论文——这是一种使用被认为连量子计算机也无法解决的数学难题，通过极其复杂的加密来保护数据的方法。这是我们持续评估模型并使加密安全性更难被攻击的工作的一部分。\n\n这些结果对当今的安全系统没有实际的、现实世界的后果。一篇论文的主要结果是一个算法，理论上，它可以在量子计算机上以渐近更快的方式解决两个“后量子”标准（ML-KEM 和 ML-DSA）背后的某些数学问题，比之前已知的方法更快。但它仅适用于非常大的密钥尺寸（远大于现实中使用的尺寸；密钥尺寸是在保护或验证信息时使用的字符串长度）。\n\n对于现实世界的密钥尺寸，该方法仍然比现有方法慢得多。我们测试了它是否可以扩展到对广泛部署的安全方案构成实际威胁——它不能。我们仍然相信 ML-KEM 和 ML-DSA 是目前可用的最强的公钥算法之一。然而，这些结果降低了我们对结构化格的长期信心，这两种方案都依赖于结构化格；我们将这些结果视为一个有限的信号，表明未来可能发现结构化格的弱点。不过值得注意的是，我们今天发布的另外三篇论文提高了我们对非结构化格的整体信心。\n\n我们与一组外部密码学家和美国政府分享了这些结果，这些结果是使用未发布的 Claude 模型发现的，分享形式为草稿。该小组的声明可在下面的链接中找到。我们现在正在发布最具影响力的完整论文和证明，以便其他人可以测试这项工作、发现其局限性，并用它来指导更强的标准。我们建议继续向后量子密码学过渡，使用混合设置和敏捷系统，以便如果在任何给定方法中发现缺陷，可以快速切换。\n\n该声明可在以下位置找到：\nhttps://\ncirg.org/statements/1/\n\n所有四篇论文均可在以下位置获取：\nhttps://\ngithub.com/anthropics/for\nmal-math/tree/main/lattices\n…",
+    "links": [
+      "https://x.com/dotey",
+      "https://t.co/I6IGt1c5nG",
+      "https://t.co/HmpMHx96H3",
+      "https://github.com/anthropics/formal-math/tree/main/lattices…",
+      "https://x.com/dotey/status/2127549067517370653/photo/1",
+      "https://x.com/dotey/status/2127549067517370653",
+      "https://x.com/dotey/status/2127549067517370653/analytics",
+      "https://x.com/dotey/status/2127549067517370653/quotes",
+      "https://x.com/AnthropicAI/status/2127538548119339339",
+      "https://cirg.org/statements/1/",
+      "https://github.com/anthropics/formal-math/tree/main/lattices"
+    ],
+    "linked": [
+      "https://cirg.org/statements/1/",
+      "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "https://cirg.org/statements/1/"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "anthropics/formal-math",
+      "description": "",
+      "diskUsage": 31702,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "anthropics/formal-math",
+      "primaryLanguage": {
+        "name": "Lean"
+      },
+      "stargazerCount": 1214,
+      "readme_excerpt": "# formal-math\n\nMachine-checked Lean 4 formalizations published by Anthropic. Each subdirectory is a self-contained Lake project with its own toolchain pin, README and build instructions; build from inside the subdirectory. Projects follow the layout of the [Palomar](https://palomar-registry.org/) submission template (`Challenge.lean` / `Solution.lean` / `comparator.json` / `formalization.yaml` at the project root) and are submitted to Palomar with the subdirectory as the selected project; the licence file Palomar reads is this repository's root `LICENSE`.\n\n| Project | Statement | Lean / Mathlib |\n|---|---|---|\n| [`zeta23/`](zeta23/) | More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line (Alpöge–Furman, arXiv:2608.13637) | `leanprover/lean4:v4.33.0-rc2` / Mathlib `v4.33.0-rc2` |\n| [`3sum-apsp/`](3sum-apsp/) | Programs of a word RAM solve 3SUM in O(n^1.9992) steps and the (min,+)-product and APSP in O(n^2.99942) steps, on integers of polynomial size; also bounds for Exact Triangle and Zero-Weight k-Clique, and further results of the paper, item by item (Alman–Vassilevska Williams, arXiv:2610.06783) | `leanprover/lean4:v4.33.1` / Mathlib `v4.33.1` |\n| [`eth/`](eth/) | One deterministic Turing machine counts the satisfying assignments of every k-CNF with m ≥ 2 clauses on n ≥ 4 variables, each of which occurs, in 2^O(min{k^2 n log log n/√log n, km/√log m}) steps, which refutes the Exponential Time Hypothesis (Claude, [paper](eth/paper.pdf) in the folder) | `leanprover/lean4:v4.33.1` / Mathlib `v4.33.1` |\n| [`vp-vnp/`](vp-vnp/) | For every field, circuits for the Hamiltonian cycle polynomial, and for the permanent outside characteristic 2, need more than m^(c (log m)^(1/3)) gates for all large m, also for approximating circuits; so VP ≠ VNP and VNP is not contained in the closure of VP (Claude, [paper](vp-vnp/paper.pdf) in the folder) | `leanprover/lean4:v4.33.1` / Mathlib `0df444a` |\n| [`lattices/`](lattices/) | The main theorems of four papers on lattice problems and lattice-based cryptography, among them galactic quasi-polynomial quantum algorithms for integral and module lattices, stated for programs of a quantum word RAM (Claude, [papers](lattices/papers/) in the folder) | `leanprover/lean4:v4.34.1` / Mathlib `d13f23b7` |\n\n`lattices/` is not submitted to Palomar for now. It has no `formalization.yaml`, and CI verifies it only in a manual run (`workflow_dispatch`, projects = `lattices`), at tool pins of its own ([`.github/pins/lattices.env`](.github/pins/lattices.env)).\n\n## CI\n\nPull requests and pushes to `main` run [`.github/workflows/lean-projects.yml`](.github/workflows/lean-projects.yml) on each project folder whose files changed, and only on those; a change confined to CI configuration or documentation (`.github/`, this README, ...) verifies nothing, except that a change of `.github/pins/<project>.env` verifies that project, and a full run of every project without `MANUAL_ONLY=1` is started manually from the Actions tab (`workflow_dispatch`, projects = `all`). The `verify` job runs on the runner label in the repository/organization variable `LEAN_CI_RUNNER` when it is set (e.g. a GitHub larger runner such as `ubuntu-latest-16-cores`), otherwise on `ubuntu-latest`. Pull-request runs reuse the project's previous Lake build for the same toolchain and manifest (only changed modules are rebuilt); merges to `main` and manual runs build from scratch. A project whose pins file sets `SPLIT_JOBS=1` is verified from scratch by one job for the build and one for each comparator configuration; one that sets `MANUAL_ONLY=1` is verified only by a manual run that names it. A project passes when `lake build` succeeds on its pinned toolchain with no `sorry` outside the trusted comparator statement files (`Challenge.lean`, `Challenge/<Topic>.lean`), and when the [Palomar registry](https://github.com/PalomarRegistry)'s acceptance check — [`leanprover/comparator`](https://github.com/leanprover/comparator) with a toolchain-matched `lean4export`, the independent `nanoda` kernel and the `landrun` sandbox, at the registry's tool pins, or at the project's own pins in `.github/pins/<project>.env` where that file exists — prints `Your solution is okay!` for every comparator configuration the project declares ([`.github/scripts/comparator-check.sh`](.github/scripts/comparator-check.sh); run it locally with `cd <project> && bash ../.github/scripts/comparator-check.sh`).\n\nTo add a project: create a t"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "格密码与数学定理 Lean4 形式化证明仓库",
+    "title_en": "Machine-checked Lean 4 formalizations of lattice cryptography and math theorems",
+    "github_repo_slug": "anthropics/formal-math",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "anthropics/formal-math",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone https://github.com/anthropics/formal-math",
+      "Navigate into the lattices/ project subdirectory",
+      "Run `lake build` using the pinned Lean 4 toolchain (leanprover/lean4:v4.34.1)",
+      "Run `bash ../.github/scripts/comparator-check.sh` inside the subdirectory to verify with leanprover/comparator"
+    ],
+    "verification_goal_en": "Clone anthropics/formal-math, enter the lattices/ subdirectory, execute `lake build` on the pinned Lean 4 toolchain (v4.34.1), and run `../.github/scripts/comparator-check.sh` to verify that the formalizations build without `sorry` outside trusted statement files and pass the comparator check.",
+    "detected_requirements_en": [
+      "Lean 4 toolchain (elan and lake)",
+      "Linux x86_64 environment",
+      "Git"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 30
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3064,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.94,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.13,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.94
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.13
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
