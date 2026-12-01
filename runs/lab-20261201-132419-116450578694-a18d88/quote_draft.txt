@@ -1,0 +1,3 @@
+做术力口 MV 安利这套零依赖技能，单张图就能自动抠图卡点出 1080p 电波片。RTX 5060 1分钟片仅63.8s、0.76s出分镜；不过缺 render.html 得自补，无 GPU 记得切 libx264 防崩。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/12

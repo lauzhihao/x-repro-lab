@@ -297,3 +297,8 @@ size=3177724
 - render_denpa_mv.js 的 pickEncoder() 仅检查 ffmpeg -encoders 文本是否包含 h264_nvenc，未探测实际硬件可用性或驱动 API 版本；在无 GPU 的 Linux 容器或驱动较旧（如 580 系列搭配要求 NVENC 13.1 的最新版 FFmpeg）时，若不手动指定 --encoder libx264 会直接抛出 write EPIPE 崩溃并遗留孤儿 Chrome 进程。
 - render_denpa_mv.js 将 Chrome user-data-dir 固定在工作目录 .chrome_prof 且退出时不清理；跨容器或异常中断后残留的 SingletonLock 会导致 Chrome 立即退出，而脚本过滤了 stderr 且未监听 exit 事件，表现为永久静默挂起。
 - 在受限 PID 上限（256）的容器中，Chrome 157 约占 185 个线程，FFmpeg 默认按宿主机总核数创建线程池会突破上限导致编码器初始化失败，需通过 taskset 限制可见核心数。
+
+### 拟引用推文草稿
+> 做术力口 MV 安利这套零依赖技能，单张图就能自动抠图卡点出 1080p 电波片。RTX 5060 1分钟片仅63.8s、0.76s出分镜；不过缺 render.html 得自补，无 GPU 记得切 libx264 防崩。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/12
