@@ -1,0 +1,239 @@
+{
+  "post": {
+    "url": "https://x.com/Haosen9527/status/2127710927110000743",
+    "author": "Haosen9527",
+    "datetime": "2026-12-01T10:26:30.000Z",
+    "text": "想用 AI 做科普动画，试做前可以先让它交代一件事。\n\n最后拿到的是能点的网页、可直接播放的 MP4，还是一组静态图？要发视频，先试着把 15 秒样片导出来，再决定要不要扩成长片。\n\n我用同一道齿轮题整理了 10 个 Skill 仓库的产物和依赖。",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/Haosen9527",
+      "https://x.com/Haosen9527/status/2127710927110000743",
+      "https://x.com/Haosen9527/status/2127710927110000743/analytics",
+      "https://x.com/Haosen9527/status/2125867746739282363",
+      "https://github.com/wheresryan22/anatomy#examples",
+      "https://github.com/Unclecheng-li/AI-Animation-Skill",
+      "https://github.com/BusyBee3333/animated-explainer-skills"
+    ],
+    "linked": [
+      "https://github.com/wheresryan22/anatomy#examples",
+      "https://github.com/Unclecheng-li/AI-Animation-Skill",
+      "https://github.com/BusyBee3333/animated-explainer-skills"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "wheresryan22/anatomy",
+      "description": "An agent skill for creating detailed, interactive isometric illustrations of real-world machines and complex systems. Generates polished SVGs with optional WebGL shaders and 3D effects.",
+      "diskUsage": 12817,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "wheresryan22/anatomy",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 29969,
+      "readme_excerpt": "<h1 align=\"center\">Anatomy</h1>\n\n<p align=\"center\"><b>A Claude skill that explains an idea by building it as a real, working object.</b><br>Also runs in Antigravity, OpenCode, Codex and MiniMax Code.<br>Crafted, interactive isometric figures with many small precise parts, in SVG, WebGL and 3D.</p>\n\n<p align=\"center\">\n  <a href=\"https://code.claude.com/docs/en/skills\"><img src=\"https://img.shields.io/badge/Claude_Code-skill-1b1b19?style=flat-square&logo=claude&logoColor=white\" alt=\"Claude Code skill\"></a>\n  <a href=\"https://agentskills.io\"><img src=\"https://img.shields.io/badge/Agent_Skills-compatible-1b1b19?style=flat-square\" alt=\"Agent Skills compatible\"></a>\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-1b1b19?style=flat-square\" alt=\"MIT license\"></a>\n  <a href=\"#requirements\"><img src=\"https://img.shields.io/badge/node-%E2%89%A5%2020.10-1b1b19?style=flat-square&logo=nodedotjs&logoColor=white\" alt=\"Node 20.10 or later\"></a>\n  <a href=\"#requirements\"><img src=\"https://img.shields.io/badge/dependencies-0-1b1b19?style=flat-square\" alt=\"No dependencies\"></a>\n  <a href=\"https://github.com/wheresryan22/anatomy/actions/workflows/ci.yml\"><img src=\"https://github.com/wheresryan22/anatomy/actions/workflows/ci.yml/badge.svg\" alt=\"CI\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://skills.wheresryan.sh/anatomy\"><img src=\"https://img.shields.io/badge/Website-skills.wheresryan.sh%2Fanatomy-1b1b19?style=for-the-badge\" alt=\"Website: skills.wheresryan.sh/anatomy\"></a>\n  &nbsp;\n  <a href=\"https://github.com/wheresryan22/anatomy/archive/refs/heads/main.zip\"><img src=\"https://img.shields.io/badge/Download-ZIP-1b1b19?style=for-the-badge&logo=github&logoColor=white\" alt=\"Download ZIP\"></a>\n  &nbsp;\n  <a href=\"#install\"><img src=\"https://img.shields.io/badge/Install-npx_skills_add-d7d7d0?style=for-the-badge&labelColor=1b1b19&logo=npm&logoColor=white\" alt=\"Install with npx\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"#quick-start\">Quick start</a> ·\n  <a href=\"#gallery\">Gallery</a> ·\n  <a href=\"#what-it-makes\">What it makes</a> ·\n  <a href=\"#install\">Install</a> ·\n  <a href=\"#usage\">Usage</a> ·\n  <a href=\"#examples\">Examples</a> ·\n  <a href=\"#how-it-works\">How it works</a> ·\n  <a href=\"#limits\">Limits</a>\n</p>\n\n<p align=\"center\">\n  <img src=\".github/assets/raptor-engine-firing.webp\" width=\"640\" alt=\"An isometric drawing of a Raptor 2 rocket engine hanging in a test stand, firing: a red exhaust plume, drawn by a WebGL shader, pours onto the stand's base plate. The card reads Fig 1, Raptor 2 test stand, Pc 300 bar, 230 tf.\">\n</p>\n\n<p align=\"center\"><sub><code>examples/raptor-engine</code>, light theme, firing. The engine and stand are SVG; the plume is a WebGL shader in the same isometric camera.</sub></p>\n\n---\n\nAsk Claude for a figure that explains a technical idea, and Anatomy has it invent a physical thing whose working *is* the concept. A cache key that skips work when nothing changed becomes a pin-tumbler lock that only turns when every pin matches. One GPU context serving many canvases becomes a gantry plotter whose single print head visits 16 wells.\n\nThen Claude builds that thing out of dozens of small, solid, shaded parts, puts it in a framed card with a title, a hint and a live readout, makes it move calmly under the pointer and the keyboard, and checks its own work by zooming in on every joint. Every number the figure shows comes from the same small model that moves its parts.\n\n## Quick start\n\n```sh\nnpx skills add wheresryan22/anatomy -g\n```\n\nThe CLI asks which agents to set up (Claude Code, Antigravity, OpenCode, Codex, MiniMax Code). To skip the question, add `-a claude-code`, `-a antigravity`, `-a opencode`, `-a codex`, or `-a minimax-code`.\n\nThen, in Claude Code:\n\n```text\n/anatomy explain how a token bucket rate limiter works, interactive\n```\n\nFor Antigravity, OpenCode, Codex, or MiniMax Code, target that agent: `-a antigravity`, `-a opencode`, `-a codex`, or `-a minimax-code`. Antigravity, OpenCode and MiniMax Code take the same `/anatomy` command; in Codex, type `$anatomy`.\n\nThat's it. No API keys and nothing to `npm install`: the kit uses only Node's built-in modules.\n\n## Gallery\n\n<table>\n  <tr>\n    <td width=\"50%\"><img src=\".github/assets/raptor-engine-apart.webp\" alt=\"The Raptor 2 engine taken apart in its test stand: its assemblies, pipes and harness hang apart from each other between the posts of the stand.\"></td>\n    <td width=\"50%\"><img src=\".github/assets/ripple-tank.webp\" alt=\"A school ripple t"
+    },
+    {
+      "slug": "Unclecheng-li/AI-Animation-Skill",
+      "description": "使用 AI 生成 HTML 演示动画的工具集，让视频创作者能够快速将科普文本转换为炫酷的演示动画。",
+      "diskUsage": 390,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "Unclecheng-li/AI-Animation-Skill",
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 635,
+      "readme_excerpt": "<div align=\"center\">\n\n# AI-Animation.skill\n\n> *使用 AI 生成 HTML 演示动画的工具集，让视频创作者能够快速将科普文本转换为炫酷的演示动画。*\n\n[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)\n[![OpenClaw](https://img.shields.io/badge/OpenClaw-Skill-green)](https://openclaw.ai/)\n[![HTML5](https://img.shields.io/badge/HTML5-Demo-orange)](assets/templates/)\n\n<br>\n\n**不是模板合集，是可运行的 AI 动画生成工作流。**\n\n<br>\n\n基于整理好的 Prompt 模板集成的 Skill，\n配合 OpenClaw、Workbuddy、QClaw 等 AI 使用，\n两步自动完成「科普文本 → 炫酷动画」的转换。\n\n[快速开始](#快速开始) · [模板总览](#模板总览) · [效果示例](#效果示例) · [更新日志](CHANGELOG.md)\n\n</div>\n\n---\n\n## 它能做什么\n\n输入一段技术科普文本，AI 自动生成演示动画：\n\n```\n用户输入：OSI 七层模型是什么？(相关科普文档)\n\n模式一（默认）：科普文本 → 生成基础 HTML → Level2 PPT 模板重构 → 炫酷演示文件\n模式二（可选）：已生成的 HTML → Animation 流程图模板重构 → 平面 UI 风格\n```\n\n<img width=\"2560\" height=\"1440\" alt=\"image\" src=\"https://github.com/user-attachments/assets/c09e0f57-7f5a-4014-8809-b5e99d11e9f5\" />\n\n适用于 B 站视频素材、课堂教学、技术分享等场景。\n\n---\n\n## 快速开始\n\n### 安装 (例：Workbuddy)\n\n```\n1. 下载本项目\n2. 将 AI-Animation-Skill 文件夹复制到 ~/.workbuddy/skills/ 目录\n3. 重启 WorkBuddy\n```\n\n### 使用\n\n**模式一（PPT 演示）：**\n1. 在对话中输入科普内容，说「帮我生成PPT」\n2. Skill 自动生成基础 HTML → 选择 Level2 模板重构\n3. 输出炫酷演示文件\n\n**模式二（流程图）：**\n1. 先完成模式一，生成 AI_Animation.html\n2. 说「生成流程图」\n3. Skill 自动选择 Animation 模板重构为平面 UI 风格\n\n---\n\n## 蒸馏了什么\n\n| 类别            | 内容                           |\n| ------------- | ---------------------------- |\n| **PPT Level2 模板** | 26 个高质量 HTML 轮播演示模板（含选择指南 SUMMARY.md） |\n| **PPT 基础模板**  | 4 个可复用的 HTML 轮播演示模板          |\n| **Animation 模板**  | 14 个流程图风格的 HTML 模板（含选择指南 SUMMARY.md） |\n| **工作流**       | 文本 → HTML → Level2 模板重构 → 流程图 的完整链路 |\n\n---\n\n## 项目结构\n\n```\nAI-Animation-Skill/\n├── SKILL.md                              # Skill 主文件（工作流定义）\n├── README.md                             # 本文件\n├── LICENSE                               # MIT 开源协议\n└── assets/\n    └── templates/\n        ├── PPT Template-level2/          # ⭐ PPT 高级模板（优先选用，26 个）\n        │   ├── SUMMARY.md                #   AI 选模板参考文档\n        │   ├── 1.html ~ 9-3.html         #   9 个系列 26 个模板\n        ├── PPT/                          # PPT 基础模板（回退选用，4 个）\n        │   ├── PPT-Generate-1.html\n        │   ├── PPT-Generate-2.html\n        │   ├── PPT-Generate-3.html       #   基础回退推荐\n        │   └── PPT-Generate-4.html\n        └── Animation/                    # 流程图模板（14 个）\n            ├── SUMMARY.md                #   AI 选模板参考文档\n            ├── RNN-2.html ~ RNN-7.html   #   RNN 系列（6 个）\n            ├── LSTM-1.html               #   LSTM 三阶段\n            ├── Comprehension.html         #   架构理解\n            ├── GPU.html                   #   计算硬件\n            ├── word2vec-1.html            #   词向量\n            ├── onehot.html / onehot-drawback.html  # One-hot 编码\n            ├── The fatal flaw of DNN.html #   DNN 缺陷\n            └── Cross-modal disentanglement - 2.html  # 跨模态\n```\n\n---\n\n## 模板总览\n\n### PPT Level2 模板（26 个，优先选用）\n\n> 模型根据科普内容类型自动选择最合适的模板，详见 `SUMMARY.md`\n\n| 系列 | 模板数 | 适用场景 | 亮点 |\n|------|--------|---------|------|\n| **1** | 1 | 概念引入、对比 | VS 对比卡片 + SVG 流程图 |\n| **2** | 1 | 概念定义、层级结构 | 13 种动画，最多元化 |\n| **3** | 3 | 轻量/步骤/极简 | 3-3 仅 331 行最轻量 |\n| **4** | 3 | 案例/实验/代码 | 代码雨动画 |\n| **5** | 4 | 警示/失败/危险 | 5-4 达 15 种动画 + 13 页 |\n| **6** | 4 | 护栏/架构/反馈 | 6-2 红绿 VS 对比（15 种动画） |\n| **7** | 4 | 追踪/上下文/Doom Loop | 7-2 达 17 种动画 |\n| **8** | 3 | 辩论/对比/融合 | 8-3 达 30 组 VS 对比 |\n| **9** | 3 | 总结/共识/精炼 | 9-3 仅 5 页最精炼 |\n\n### PPT 基础模板（4 个，回退选用）\n\n| 模板                 | 特点         | 说明     |\n| ------------------ | ---------- | ------ |\n| PPT-Generate-1     | 简洁风格       | 基础演示   |\n| PPT-Generate-2     | 图表丰富       | 数据类内容  |\n| **PPT-Generate-3** | **视觉效果最佳** | **通用推荐** |\n| PPT-Generate-4     | 布局灵活       | 复杂内容   |\n\n### Animation 流程图模板（14 个）\n\n| 模板        | 特点       | 适用场景     |\n| --------- | -------- | -------- |\n| **RNN-3** | **分层卡片** | **通用推荐（默认）** |\n| RNN-2     | 分步展示     | RNN 原理   |\n| RNN-4     | 标准化流程    | 22 种动画，最密 |\n| RNN-5     | 致命缺陷     | 问题/解决对比  |\n| RNN-6     | 梯度爆炸警示   | explode 动画 |\n| RNN-7     | 双问题对比    | 梯度消失+爆炸  |\n| LSTM-1    | 三阶段门控    | LSTM 展示  |\n| onehot    | 编码介绍     | 离散特征     |\n| onehot-drawback | 编码缺陷 | 稀疏性问题    |\n| word2vec-1 | 语义身份证  | 词向量      |\n| Comprehension | 理解架构 | 认知类      |\n| GPU       | 计算节点     | 硬件展示     |\n| Cross-modal disentanglement - 2 | 跨模态解耦 | 多模态 |\n| The fatal flaw of DNN | DNN 缺陷 | 深度学习问题 |\n\n---\n\n## 效果示例\n\n### PPT 风格（Level2 模板重构后）\n\n<img width=\"2560\" height=\"1440\" alt=\"image\" src=\"https://github.com/user-attachments/assets/e28ccecf-2632-40f3-b239-c0dd7909af97\" />\n<img width=\"2560\" height=\"1440\" alt=\"image\" src=\"https://github.com/user-attachments/assets/9efad557-81e2-49d"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "用于生成交互式等距机械原理插图的 Agent 技能",
+    "title_en": "Interactive isometric illustration agent skill (Anatomy)",
+    "github_repo_slug": "wheresryan22/anatomy",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "wheresryan22/anatomy",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Install the skill via `npx skills add wheresryan22/anatomy -g` (optionally specifying `-a claude-code`, `-a antigravity`, `-a opencode`, `-a codex`, or `-a minimax-code`).",
+      "Run `/anatomy explain how a token bucket rate limiter works, interactive` in a supported agent (or `$anatomy` in Codex)."
+    ],
+    "verification_goal_en": "Install the wheresryan22/anatomy skill, invoke it via a supported frontier CLI agent on a concrete sample task (such as a gear mechanism or token bucket rate limiter), and verify that it produces an interactive isometric SVG/WebGL figure with working pointer/keyboard controls and live readouts.",
+    "detected_requirements_en": [
+      "Node.js >= 20.10",
+      "Supported agent CLI (Claude Code, Antigravity, OpenCode, Codex, or MiniMax Code)"
+    ],
+    "proposed_node": "prompt_cli",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3052,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.83,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.28,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.22,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.1,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.83
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.28
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.22
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.1
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.03
+      }
+    }
+  }
+}

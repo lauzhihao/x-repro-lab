@@ -1,0 +1,62 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个零运行时依赖的 Agent Skill 与等距几何渲染工具包（Anatomy），能指导 AI 编程助手将抽象技术原理转化为具备真实机械结构、几何深度序审计与无头浏览器校验的交互式 SVG/WebGL 单页图解、React 组件及可打印 PDF。",
+  "summary_zh": "实测通过 npx skills add 在 5 秒内完成安装且无需任何第三方 npm 运行时依赖；仓库内置全部 7 个无框架示例在 Node v22.21.1 下重编译与上游逐字节一致，raptor-engine 几何审计耗时 347.77 秒零报错通过，CI 全套 290 项单元测试全部通过。因本机 Claude Code 账号余额返回 403 鉴权错误，自愈切换至官方兼容的 Codex CLI 调用 $anatomy 生成“令牌桶限流器”交互式机械图解，历时 23.2 分钟（100 次命令调用）产出 599 KB 明暗双主题离线 HTML，独立重测通过 80 实体/21 深度状态几何审计（5.70 秒）、零浮空线端检查（line ends: 0），并在无头 Chrome 中验证了突发点击、自动补充及键盘控制与实时读数联动。",
+  "highlights": [
+    "构建与产物零运行时依赖：核心 kit 仅用 Node 内置模块，7 个内置示例在 Node v22.21.1 上重编译均耗时 0.08s–77.38s 且与仓库提交逐字节一致。",
+    "自带工业级自动校验链：built-in --audit 覆盖碰撞穿透与深度序（arcade-cabinet 21.77s、raptor-engine 347.77s 均零故障），scripts/lines.mjs、capture.mjs、drive.mjs 直接捕获浮空线端与交互态截图。",
+    "真实生成效果扎实：Codex 调用 $anatomy 生成的令牌桶机械分发器含 80 个实体与 842 条 SVG 路径，离线 HTML 约 599 KB，支持指针点击、键盘 Space/B、自动回充与 16 秒阶梯折线图且移动端 390px 无横向溢出。"
+  ],
+  "metrics": [
+    {
+      "name": "npx skills add install",
+      "claimed": "~10 MB, 0 npm dependencies",
+      "observed": "5s install, 27M total (173 files, examples=25M), 0 runtime deps",
+      "note": "Project-local install into .claude/skills/anatomy; Codex install took 6s"
+    },
+    {
+      "name": "Example deterministic rebuild",
+      "claimed": "Byte-identical rebuilds on Node 20.19 / 22.11",
+      "observed": "16 builds passed (0.08s-77.38s), git diff empty (byte-identical) on Node 22.21.1",
+      "note": "Dial indicator 0.09s; arcade-cabinet 5.11s; raptor-engine 77.38s"
+    },
+    {
+      "name": "Geometry --audit",
+      "claimed": "audit passed with 0 problems; raptor-engine takes a few minutes",
+      "observed": "arcade-cabinet 21.77s (349 items, 0 problems); raptor-engine 347.77s (478 items, 80 tubes, 1,707,703 overlaps, 0 problems)",
+      "note": "Generated token-bucket audit passed in 5.70s (80 solids, 21 depth states)"
+    },
+    {
+      "name": "Regression unit tests",
+      "claimed": "CI regression suite passes",
+      "observed": "290/290 pass in 51s with temp React/TS/esbuild deps; bare run 264/270 pass (5 React tests need esbuild, 1 timing test flaked)",
+      "note": "Temp test dependencies added 6 packages in 7s and were removed after run"
+    },
+    {
+      "name": "End-to-end $anatomy generation (Token bucket)",
+      "claimed": "Figure tier often finishes in under an hour; produces interactive figure with live readout",
+      "observed": "1392s (23.2 min), 100 command executions, 35,538 output tokens, 599 KB standalone HTML (842 paths, line ends: 0)",
+      "note": "Executed via Codex CLI after Claude Code CLI returned 403 balance error"
+    },
+    {
+      "name": "Headless Chrome interactivity check",
+      "claimed": "Pointer/keyboard controls and live readouts with clean console",
+      "observed": "Burst x12: 8/8 -> 0/8 tokens (08 admitted, 04 rejected); 2.2s refill -> 2/8 tokens; Space/B keys verified; 0 console errors",
+      "note": "Verified at 1440px desktop and 390px mobile widths"
+    }
+  ],
+  "gotchas": [
+    "安装工具链版本要求高于技能本身：anatomy 声明只需 Node >= 20.10，但 npx skills@1.9.1 安装器本身要求 Node >= 22.20.0，且完整复制示例后占用 27 MB（README 标注约 10 MB）。",
+    "生成耗时与 Token 开销较高：由于 SKILL.md 强制多轮选型、几何审计与无头 Chrome 逐项核查，即便是 Figure 级（80 实体）令牌桶图解也耗时 23.2 分钟、执行 100 次命令并消耗约 3.55 万输出 Token。",
+    "仓库本身无 package.json，裸跑 node --test scripts/*.test.mjs 会因缺少 esbuild 导致 5 个 React 测试失败（另有 1 个定时等待测试在并行负载下超时）；需按 CI 脚本临时安装 react/react-dom/typescript/esbuild。",
+    "在 Codex 中运行内置 Chrome 校验脚本会触发沙箱限制，需配合 danger-full-access 模式放行。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "claude -p 调用 /anatomy 时返回退出码 1（API Error: 403 Insufficient account balance）",
+      "fix": "按预案在隔离目录 project-test-codex 中通过 npx skills add wheresryan22/anatomy -a codex -y 安装技能，改用仓库文档明确支持的 Codex CLI（codex exec -s danger-full-access）调用 $anatomy 完成端到端生成。",
+      "outcome": "成功在 1392 秒内生成完整可交互的令牌桶限流器离线页面并通过全部审计与无头浏览器验证。"
+    }
+  ]
+}
