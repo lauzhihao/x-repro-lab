@@ -305,3 +305,8 @@ lake env lean scripts/PrintAxioms.lean > /work/logs/print-axioms.log 2>&1
 - 体量与硬件门槛高：编译完整 Solution 后 .lake 占用 19 GiB、.elan 占用 5.9 GiB，容器 16 GiB 内存上限出现 212 次限流回压；完整跑完全部 3 份 Comparator 配置需 3–4 小时，超出单次 105 分钟评测预算。
 - Lean 4 运行时在受限容器中会按宿主机物理核数（16 核）创建工作线程而忽略 taskset 限制，在 --pids-limit=256 容器内直接编译 Paper 1 会触发 failed to create thread (exit 134)，必须显式限制 Lean 工作线程与导入工作线程数。
 - 在受限网络环境下，comparator-check.sh 安装 landrun 时直接访问默认 Go 代理会超时，需从官方源码压缩包搭配可达 Go 代理镜像完成构建。
+
+### 拟引用推文草稿
+> Anthropic 把四篇格密码论文做成给密码学研究者用的 Lean 4 证明库，385 条定理全编通且无多余公理，不用干啃论文也能用电脑验完。不过很吃配置，占 25G 硬盘和 16G 内存，限进程容器里还得调小线程数。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/10

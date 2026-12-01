@@ -1,0 +1,3 @@
+Anthropic 把四篇格密码论文做成给密码学研究者用的 Lean 4 证明库，385 条定理全编通且无多余公理，不用干啃论文也能用电脑验完。不过很吃配置，占 25G 硬盘和 16G 内存，限进程容器里还得调小线程数。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/10
