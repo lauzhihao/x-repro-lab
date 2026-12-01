@@ -1,0 +1,28 @@
+{
+  "run_id": "lab-20261201-132419-116450578694-a18d88",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "术力口日系电波动态图形MV生成智能体技能",
+  "post_url": "https://x.com/yygqdkqk/status/2127631116450578694",
+  "post_author": "yygqdkqk",
+  "decided_at": "2026-12-01T05:23:46.952Z",
+  "started_at": "2026-12-01T05:24:19.705Z",
+  "deadline_at": "2026-12-01T07:23:46.952Z",
+  "sla_minutes": 120,
+  "pid": 60237,
+  "pgid": 61377,
+  "ego_space_id": null,
+  "screenshots": [
+    "qa_encoded_4.png",
+    "storyboard_16.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 61377,
+  "child_pgid": 61377,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-01T05:45:39.886Z",
+  "elapsed_minutes": 21.9
+}

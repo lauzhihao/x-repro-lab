@@ -1,0 +1,77 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "一套零 npm 依赖的 Agent Skill 与浏览器 Canvas/FFmpeg 渲染管线，帮助创作者将单张萌物角色图编排成 1080p 高密日系电波（Vocaloid Denpa）动态图形 MV，包含音频节拍检测与单刀无痕拼接、角色自动抠图与霓虹反相、6 种动态文字、9 种双缓冲转场及 16 格分镜抽检。",
+  "summary_zh": "在远端 RTX 5060 容器环境中完成了仓库零依赖部署、音频节拍分析与单刀 30ms 等功率拼接、800x800 角色自动抠图及全 14 幕 1080p MV 渲染验证。16 格分镜 0.76s 出图，全长 59.97s（1800 帧 @ 30fps）1080p 成片通过 h264_nvenc 在 63.8s 内渲染完成（28.7 fps，83.54 MB），画面锐利且自适应水印与 CJK 字体正常。但实测发现四个明显工程坑：仓库未附带 render.html 模板及帧流协议文档、无 GPU 或驱动不匹配时 pickEncoder 盲选 h264_nvenc 直接 EPIPE 崩溃、Chrome 残留 SingletonLock 跨容器会导致静默挂起，以及 BPM 搜索实际步长为 0.05 而非宣称的 0.01。",
+  "highlights": [
+    "真正零 npm 依赖：Node 端纯靠原生模块与 FFmpeg CLI 运作，90s 音频 BPM 检测及单刀 30ms 等功率拼接均在 0.36s 内完成，接缝平滑无削波（peak=0.6187，最大采样阶跃 0.0506）。",
+    "浏览器引擎特效完整且高密：外边缘 BFS 抠图完整保留白色躯体，自动霓虹反相、12fps 沸腾线、24 频段频谱、3D 线框隧道、3x3 九宫格、四爪扒黑边 Wink 及自适应水印均在 16 格分镜（0.756s）和解码成品中视觉验证通过。",
+    "吞吐接近实时：经 CPU 亲和性封装并选用适配驱动的 FFmpeg 8.1 后，RTX 5060 上 1800 帧 1080p 渲染仅耗时 63.8s（28.7 fps），CPU libx264 模式在 5 秒片段上亦达到 21.3 fps。"
+  ],
+  "metrics": [
+    {
+      "name": "npm_dependencies",
+      "claimed": "Zero npm install",
+      "observed": "0 package.json / 0 node_modules",
+      "note": "Verified across full repository tree."
+    },
+    {
+      "name": "audio_analyze_and_splice_runtime",
+      "claimed": "Fast local CLI analysis + equal-power splice",
+      "observed": "0.365s (90s full track) / 0.357s (59.97s single-cut splice)",
+      "note": "Outputs 10.58 MB 44.1kHz stereo WAV and 0.98 MB audio_analysis.json (24-band Goertzel + 64-pt waveform)."
+    },
+    {
+      "name": "bpm_detection_precision",
+      "claimed": "0.01 BPM precision",
+      "observed": "0.05 BPM quantization step (158.23 BPM -> 158.20 BPM; 156.00 BPM -> 155.85 BPM)",
+      "note": "Loop in analyze_and_splice_audio.js increments by 0.05 BPM."
+    },
+    {
+      "name": "storyboard_16_render_time",
+      "claimed": "16-panel storyboard QA preview (--keyframes)",
+      "observed": "0.756s (1920x1080 PNG, 1.6 MB)",
+      "note": "Covers all 14 scenes across 59.97s."
+    },
+    {
+      "name": "full_1080p_nvenc_render",
+      "claimed": "1080p MV export with auto-detected h264_nvenc",
+      "observed": "63.8s total (28.7 fps) for 1800 frames / 59.97s -> 83.54 MB MP4",
+      "note": "Verified h264 yuv420p 1920x1080 30fps + AAC 44.1kHz stereo via ffprobe; required FFmpeg n8.1 (NVENC API 13.0) and taskset CPU-affinity wrapper."
+    },
+    {
+      "name": "cpu_libx264_fallback_5s",
+      "claimed": "Cross-platform CPU libx264 fallback",
+      "observed": "8.559s (21.3 fps) for 150 frames / 5.00s -> 3.03 MB MP4",
+      "note": "Requires explicit --encoder libx264 on Linux when FFmpeg binary lists h264_nvenc without usable GPU."
+    }
+  ],
+  "gotchas": [
+    "仓库缺少 render.html / timeline.js 脚手架文件，且 SKILL.md 未说明 render_denpa_mv.js 的 HTTP 通信协议（/save_keyframes、/frames?count=、/done），需阅读源码自行编写前端胶水代码。",
+    "render_denpa_mv.js 的 pickEncoder() 仅检查 ffmpeg -encoders 文本是否包含 h264_nvenc，未探测实际硬件可用性或驱动 API 版本；在无 GPU 的 Linux 容器或驱动较旧（如 580 系列搭配要求 NVENC 13.1 的最新版 FFmpeg）时，若不手动指定 --encoder libx264 会直接抛出 write EPIPE 崩溃并遗留孤儿 Chrome 进程。",
+    "render_denpa_mv.js 将 Chrome user-data-dir 固定在工作目录 .chrome_prof 且退出时不清理；跨容器或异常中断后残留的 SingletonLock 会导致 Chrome 立即退出，而脚本过滤了 stderr 且未监听 exit 事件，表现为永久静默挂起。",
+    "在受限 PID 上限（256）的容器中，Chrome 157 约占 185 个线程，FFmpeg 默认按宿主机总核数创建线程池会突破上限导致编码器初始化失败，需通过 taskset 限制可见核心数。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Container image lacked git, ffmpeg, and xz while running non-root with dropped capabilities.",
+      "fix": "Fetched repository archive via curl and extracted static BtbN FFmpeg/FFprobe builds using Python tarfile+lzma into /work/bin.",
+      "outcome": "Audio CLI and media inspection tools became available inside the disposable sandbox."
+    },
+    {
+      "issue": "FFmpeg master build required NVENC API 13.1 (driver >= 610.00), failing on RTX 5060 host driver exposing NVENC 13.0.",
+      "fix": "Fetched BtbN ffmpeg-n8.1-latest build (n8.1.3) which supports NVENC API 13.0.",
+      "outcome": "h264_nvenc initialized and encoded cleanly on RTX 5060."
+    },
+    {
+      "issue": "Stale .chrome_prof/SingletonLock from container A caused Chrome to exit immediately in container B while render_denpa_mv.js hung silently.",
+      "fix": "Cleared /work/project/.chrome_prof prior to each render_denpa_mv.js invocation.",
+      "outcome": "Headless Chrome launched reliably for all subsequent runs."
+    },
+    {
+      "issue": "Chrome (~185 threads) plus FFmpeg host-scaled thread pools exceeded container pids-limit=256 and aborted encoder initialization.",
+      "fix": "Wrapped chrome and ffmpeg binaries with taskset -c 0-3 wrappers in /work/bin.",
+      "outcome": "Total threads stayed within limit; full 1800-frame NVENC render and 150-frame libx264 render both completed cleanly."
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "post": {
+    "url": "https://x.com/yygqdkqk/status/2127631116450578694",
+    "author": "yygqdkqk",
+    "datetime": "2026-12-01T05:09:22.000Z",
+    "text": "槐诗老师的技能",
+    "article_body": "",
+    "quote_text": "零依赖开源，Antigravity / Claude 代码 / Codex 等直接可用 👇\n我把做《世界崩塌前，先夸我可爱！》那种日系电波 × 术力口高速动态图形（MG）MV的整套 12 轮打磨流程，也开源成保姆级 智能体 技能 了 ⚡\n\n专门针对小白和创作者做了超细心 7 阶段引导，不烧一分钱 AI 视频积分、角色 0 崩坏：\n\n1️⃣ 视觉基因诊断先行：丢一张手绘萌物图，AI 先拆解 4+2 绝对色盘和反差萌人设，再给 3–4 个定制方向，每步只问 2 个简单选择题 2️⃣ 4 道强制审片门禁：先出 4 张核心关键帧定妆 → 音频无痕单刀剪辑确认 → 16 格全片分镜抽检（自检零文字重叠、零遮脸）→ 满意再出 1080p 3️⃣ 高密术力口视听轰炸：60 秒塞满 14 幕独立视觉世界（素描橡皮擦钩子、霓虹反相频谱、3D 线框隧道 5 分身、魔法阵、3×3 九宫格、四爪扒黑边 Wink），配 6 式动态文字 + 9 种双缓冲转场 + 仅 0.2 秒微故障防模糊 4️⃣ 全链路贴心交付：支持无损直出自适应深浅底色水印，出片后还顺手送 3 套平台发布文案\n开箱即用，欢迎自取喔👇",
+    "links": [
+      "https://x.com/yygqdkqk",
+      "https://x.com/yygqdkqk/status/2127631116450578694",
+      "https://x.com/yygqdkqk/status/2127631116450578694/analytics",
+      "https://x.com/ay1285640043181/status/2127255658353607108",
+      "槐诗@ay1285640043181·11月30日回复@ay1285640043181零依赖开源，Antigravity/Claude代码/Codex等直接可用👇https://github.com/xyong934-gif/vocaloid-denpa-mv-skill…",
+      "https://github.com/xyong934-gif/vocaloid-denpa-mv-skill"
+    ],
+    "linked": [
+      "https://github.com/xyong934-gif/vocaloid-denpa-mv-skill"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "xyong934-gif/vocaloid-denpa-mv-skill",
+      "description": "Ultra-thoughtful interactive Agent Skill for creating high-density 1080p Japanese Denpa / Vocaloid kinetic-typography & motion-graphics MVs with 4+2 palette lock, zero-seam audio editing, 6 typography styles & 9 dual-buffer transitions",
+      "diskUsage": 6894,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "xyong934-gif/vocaloid-denpa-mv-skill",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 2,
+      "readme_excerpt": "# ⚡ Vocaloid Denpa MG MV Skill (`vocaloid-denpa-mv`)\n\n一套**超细心、手把手交互引导**的 **Agent Skill**：将粗线条手绘萌物/二次元角色，按照《强风大背头》《Mesmerizer》《Rabbit Hole》级别的**日系电波 Future Bass × 术力口（Vocaloid）高速动态图形（MG）PV** 全流程，从 0 到 1 制作成 **1080p 高密爆款 MV**——**不烧 AI 视频算力积分、角色 0 崩坏、每 3–5 秒换一个视觉世界、零拖沓、零长时间糊屏**！\n\n> An ultra-thoughtful, hand-holding interactive Agent Skill for turning any cute 2D/hand-drawn character into a high-density **1080p Japanese Denpa / Vocaloid Kinetic-Typography & Motion-Graphics MV**: diagnoses your character's Visual DNA first, guides you gently through 7 checkpointed phases (4-color + 2-neon palette lock, 4 hero keyframes approval, beat-locked zero-seam single-cut audio editing, 6 Vocaloid kinetic typography styles, 9 dual-buffer creative transitions, 12fps boiling-line character animation, adaptive watermark & 3 ready-to-post launch captions) — all with zero `npm install`.\n\n![Neon-Invert Chorus Drop](./assets/showcase_neon_drop.png)\n\n---\n\n## ✨ 为什么这套 Skill 特别好用 / Why This Skill Shines\n\n- **超细心保姆级分步引导（绝不一口气甩 20 个问题）**：\n  - 每次只问当前阶段最关键的 2–3 个小问题，每个选项都用大白话写清效果差异与推荐理由；\n  - 凡涉及外部工具（生图、生曲、填词、水印），全部内置**贴心多分支**（Agent 内置工具直出 / 浏览器协助打开已登录 Suno / 一键导出 Midjourney·即梦·Suno 提示词 / 已有素材直通）；\n  - 全流程设置 **4 道强制停顿审片门禁**（创作方向确认 → 4 张核心关键帧定妆 → 音频无痕剪辑确认 → 16 格分镜抽检确认），你点头满意再进入下一步！\n- **沉淀真实 12 轮实战踩坑铁律（绝不犯新手错）**：\n  - **视觉基因先行 + 4+2 绝对色盘**：90% 画面死锁角色原设 4 色，副歌 Drop 瞬间解锁 2 种高潮霓虹反相色（`#00F0FF` 电光青 + `#FF2E88` 荧光品红）与自动反相发光角色精灵；\n  - **单刀无痕踩拍剪音频**：实测精确到 `0.01 BPM` 与小节相位，严禁生硬乱切多刀造成割裂感——60 秒爆款版最多 **1 处等功率交叉淡化（Equal-Power Crossfade）整拍拼接**；\n  - **零长时间模糊铁律**：故障撕裂与 RGB 色散**只允许在刮盘/Drop 瞬间一闪而过（`0.12s–0.22s`）**，全片其余时间手绘黑线与文字 100% 锐利高清；\n  - **14 幕 60 秒零重复高密视觉**：素描本橡皮擦开场钩子 → 爆裂反转 → 扫地机器人巡游 → 哥斯拉吃蛋糕 → 霓虹反相圆形频谱 → 3D 霓虹线框隧道 5 分身 → 旋转魔法阵 → 踢爆规则方块 → 3×3 九宫格波普墙 → 小恶魔拍翅 → 四爪扒开电影黑边 Wink 抛爱心 → CRT 关机收尾！\n- **交付即发布**：支持无损直出**自适应深浅底色的描边水印**（绝不二次压制损画质），出片后顺手附赠 3 套不同平台风格（抖音/小红书、傲娇第一人称、B站术力口向）的发布文案。\n\n| 素描本橡皮擦反差开场 | 锯齿喊叫贴纸爆裂反转 | 四爪扒开黑边 Wink 收尾 |\n| :---: | :---: | :---: |\n| ![Sketchbook Hook](./assets/showcase_sketchbook_hook.png) | ![Pop Starburst](./assets/showcase_pop_burst.png) | ![4th Wall Wink](./assets/showcase_4th_wall_wink.png) |\n\n---\n\n## 📦 安装使用 / Installation\n\n将 `skills/vocaloid-denpa-mv` 复制到你的全局或项目 Agent Skills 目录即可：\n\n- **Antigravity（全局）**：`~/.gemini/config/skills/vocaloid-denpa-mv/`\n- **Antigravity（项目级）**：`<your-project>/.agents/skills/vocaloid-denpa-mv/`\n- **Claude Code**：`~/.claude/skills/vocaloid-denpa-mv/`\n- **Codex**：`~/.codex/skills/vocaloid-denpa-mv/`\n\n安装完成后，把你的角色图发给 AI，并说：\n\n> **“用 `vocaloid-denpa-mv` 帮我用这个角色做一条术力口风格的高燃电波 MV”**\n\nAI 就会先替你拆解角色视觉基因、给出 3–4 个定制方向，再一步步温柔细致地陪你从关键帧、音乐、歌词、转场一路打磨到 1080p 成片！\n\n---\n\n## 🗂️ 仓库结构 / Repository Structure\n\n```text\nvocaloid-denpa-mv-skill/\n├── README.md\n├── LICENSE\n├── assets/\n│   ├── showcase_sketchbook_hook.png           # 素描本橡皮擦委屈反转钩子帧\n│   ├── showcase_pop_burst.png                 # 锯齿漫画喊叫贴纸 + 放射线爆裂帧\n│   ├── showcase_neon_drop.png                 # 副歌 Drop 黑白霓虹反相 + 实时频谱波形帧\n│   └── showcase_4th_wall_wink.png             # 打破第四面墙四爪扒开黑边 Wink 收尾帧\n└── skills/\n    └── vocaloid-denpa-mv/\n        ├── SKILL.md                           # 7 阶段超细心保姆级交互引导流程（含全链路分支与避坑铁律）\n        ├── references/\n        │   ├── creative-blueprint-guide.md    # 视觉基因诊断模板 + 4+2 色盘圣经 + 9 镜出图提示词库 + Suno 配方 + 3 套发布文案模板\n        │   └── kinetic-fx-and-pacing.md       # 60 秒 14 幕高密分镜结构 + 6 种术力口动态文字 + 9 种双缓冲转场 + 单刀无痕音频规范\n        └── scripts/\n            ├── analyze_and_splice_audio.js    # 零依赖 CLI：0.01 精度 BPM 检测 + 24 频段 Goertzel 频谱 + 64 点实时波形 + 整拍等功率无痕音频剪辑\n            ├── denpa_sprite_engine.js         # 浏览器模块：外边缘 BFS 去白底 + 自动霓虹反相精灵 + 12fps 沸腾线/果冻弹性/皇冠/小恶魔翅/Wink/扒框爪\n            ├── vocaloid_mg_engine.js          # 浏览器模块：6 式术力口动态文字 + 9 种双缓冲转场 + 3D 隧道/魔法阵/九宫格 + 0.2s 微故障后处理 + 自适应水印 + CRT 关机\n            └── render_denpa_mv.js             # 跨平台 Headless Chromium + FFmpeg 1080p 渲染器（--keyframes 审片与全片直出）\n```\n\n## 🛠️ 环境依赖 / Prerequisites\n\n- **Node.js**（v18+，零 `npm install`）\n- **FFmpeg**（自动检测 NVIDIA NVENC / Apple VideoToolbox / CPU `libx264`）\n- **Chrome / Chromium**（Headless 渲染 1080p Canvas 帧流）\n\n## 📄 License\n\nMIT\n"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "术力口日系电波动态图形MV生成智能体技能",
+    "title_en": "Vocaloid Denpa Motion-Graphics MV Agent Skill",
+    "github_repo_slug": "xyong934-gif/vocaloid-denpa-mv-skill",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "xyong934-gif/vocaloid-denpa-mv-skill",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the repository xyong934-gif/vocaloid-denpa-mv-skill.",
+      "Copy skills/vocaloid-denpa-mv into the global or project agent skills directory (e.g., ~/.gemini/config/skills/vocaloid-denpa-mv/, <your-project>/.agents/skills/vocaloid-denpa-mv/, ~/.claude/skills/vocaloid-denpa-mv/, or ~/.codex/skills/vocaloid-denpa-mv/).",
+      "Provide a character image to the AI agent and instruct it to create a Vocaloid-style denpa MV using vocaloid-denpa-mv.",
+      "Run scripts/analyze_and_splice_audio.js for BPM detection, 24-band Goertzel spectrum analysis, and beat-locked equal-power crossfade audio splicing.",
+      "Run scripts/render_denpa_mv.js with --keyframes for storyboard review and full-length 1080p rendering via Headless Chromium and FFmpeg."
+    ],
+    "verification_goal_en": "Clone the repository, install the skill, and verify that scripts/analyze_and_splice_audio.js and scripts/render_denpa_mv.js execute locally with Node.js v18+, Headless Chromium, and FFmpeg to process sample audio, generate keyframes, and render a 1080p MV.",
+    "detected_requirements_en": [
+      "Node.js v18+",
+      "FFmpeg",
+      "Chrome or Chromium (Headless)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3177,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.89,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.08,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.09,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.89
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.08
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.09
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.05
+      }
+    }
+  }
+}
