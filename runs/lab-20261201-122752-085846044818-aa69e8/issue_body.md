@@ -340,3 +340,8 @@ claude plugin list
 - 基于 ./template 创建的单技能目录应使用 skills/skill-creator/scripts/quick_validate.py 校验；直接对其运行 claude plugin validate 会因缺少 .claude-plugin/plugin.json 而报错
 - 虽然帖文只提到 template 开头写 name 和 description，但官方 docx/pdf/pptx/xlsx 四个 SKILL.md 实际还包含 license 字段，且内置了大量辅助脚本与参考文档，并非纯单文件说明书
 - 即使使用 claude plugin marketplace add --scope local，卸载插件并删除 .claude 后仍会在全局市场列表中保留缓存条目，需额外执行 claude plugin marketplace remove 才能完全清理
+
+### 拟引用推文草稿
+> Anthropic 这套 Claude Code 技能库，装上就能直接处理四类办公文档，常驻约 759 tokens 省上下文。PDF 填表 0.1 秒搞定，但没配依赖清单，得自装 pypdf，算表格需 LibreOffice。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/11

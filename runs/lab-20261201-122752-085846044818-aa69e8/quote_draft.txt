@@ -1,0 +1,3 @@
+Anthropic 这套 Claude Code 技能库，装上就能直接处理四类办公文档，常驻约 759 tokens 省上下文。PDF 填表 0.1 秒搞定，但没配依赖清单，得自装 pypdf，算表格需 LibreOffice。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/11
