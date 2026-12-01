@@ -1,0 +1,3 @@
+想让 AI 直接出能点的科普交互网页，这个零依赖技能装进 Codex 就能做出 599 KB 离线机械图解。不过安装要 Node 22.20+（占 27 MB），跑一轮防穿模审计花了 23.2 分钟、3.55 万 Token。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/13

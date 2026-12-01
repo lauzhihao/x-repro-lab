@@ -298,3 +298,8 @@ console: clean
 - 生成耗时与 Token 开销较高：由于 SKILL.md 强制多轮选型、几何审计与无头 Chrome 逐项核查，即便是 Figure 级（80 实体）令牌桶图解也耗时 23.2 分钟、执行 100 次命令并消耗约 3.55 万输出 Token。
 - 仓库本身无 package.json，裸跑 node --test scripts/*.test.mjs 会因缺少 esbuild 导致 5 个 React 测试失败（另有 1 个定时等待测试在并行负载下超时）；需按 CI 脚本临时安装 react/react-dom/typescript/esbuild。
 - 在 Codex 中运行内置 Chrome 校验脚本会触发沙箱限制，需配合 danger-full-access 模式放行。
+
+### 拟引用推文草稿
+> 想让 AI 直接出能点的科普交互网页，这个零依赖技能装进 Codex 就能做出 599 KB 离线机械图解。不过安装要 Node 22.20+（占 27 MB），跑一轮防穿模审计花了 23.2 分钟、3.55 万 Token。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/13
