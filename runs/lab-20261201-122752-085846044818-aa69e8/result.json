@@ -1,0 +1,64 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "Anthropic 官方 Agent Skills 示范与参考仓库，提供可直接用于 Claude Code 的文档处理技能套件（docx/pdf/pptx/xlsx）及标准技能模板，帮助开发者快速上手或定制可复用的任务指令包。",
+  "summary_zh": "实测在 2.53 秒内完成仓库克隆（18MB，含 19 个 skill 与 5 个 marketplace 插件），并成功在 Claude Code 中通过 marketplace add（5.32 秒）与 install（0.25 秒）加载 document-skills 套件；pdf 表单检测、提取与回填脚本在 0.08-0.28 秒内精准完成 4 个字段的端到端测试，./template 新建技能亦通过 quick_validate.py 校验。但全仓除两个示例外缺少统一 Python 依赖清单，xlsx 重算依赖外部 LibreOffice，且本地 claude -p 在完成插件加载后因账户余额不足（403）未能完成在线推理调用。",
+  "highlights": [
+    "Claude Code 插件注册与安装极快（marketplace add 5.32s，install 0.25s），document-skills 4 个文档技能常驻仅约 759 tokens",
+    "pdf 技能内置脚本开箱可用：在 4 字段交互式 AcroForm PDF 上检测（0.28s）、提取坐标与选项（0.08s）及回填验证（0.10s）全部一次通过",
+    "docx/pptx/xlsx 内置完整 ISO-IEC29500-4 XSD 校验框架，validate.py（0.37s）能真实捕获 python-docx 默认生成文件中的 OOXML 规范缺陷"
+  ],
+  "metrics": [
+    {
+      "name": "git clone 耗时与磁盘占用",
+      "claimed": "可通过 git clone 获取仓库",
+      "observed": "2.53s 完成克隆，总大小 18MB（commit e4bb5d9，19 个 skill）",
+      "note": "含 docx/pptx/xlsx 各自独立打包的 OOXML XSD schema"
+    },
+    {
+      "name": "Claude Code 市场添加与插件安装耗时",
+      "claimed": "/plugin marketplace add 与 /plugin install 一句安装",
+      "observed": "marketplace add 耗时 5.32s，install document-skills 耗时 0.25s（exit 0）",
+      "note": "测试时使用 --scope local 隔离安装"
+    },
+    {
+      "name": "document-skills 预估上下文 Token 开销",
+      "claimed": "按需动态加载技能",
+      "observed": "常驻 ~759 tok（xlsx ~240 / docx ~210 / pptx ~190 / pdf ~110）；触发时按需加载 ~1.6k-6.8k tok",
+      "note": "由 claude plugin details 直接报告"
+    },
+    {
+      "name": "PDF 表单脚本端到端处理耗时",
+      "claimed": "使用 PDF skill 提取与处理表单字段",
+      "observed": "check 0.28s、extract 0.08s、fill 0.10s，4/4 字段（3 文本框 + 1 复选框）提取与回填均 100% 准确",
+      "note": "在隔离 Python 3.12.12 venv（uv 3.60s 配齐依赖）中运行"
+    },
+    {
+      "name": "四大文档 skill 开源协议核查",
+      "claimed": "docx、pdf、pptx、xlsx 为 Apache 2.0 开源",
+      "observed": "4 个文档 skill 的 LICENSE.txt 均为 Apache License Version 2.0（19 个 skill 中 18 个为 Apache 2.0）",
+      "note": "仓库根目录无 LICENSE 文件，doc-coauthoring 缺少 LICENSE.txt"
+    },
+    {
+      "name": "claude -p 无头加载与在线推理",
+      "claimed": "在 Claude Code 中直接提及即可调用已安装 skill",
+      "observed": "init 事件成功加载全部 4 个 document-skills:* 技能；随后 API 返回 403 Insufficient account balance（1.59s，exit 1）",
+      "note": "本地插件加载机制已验证，但在线 LLM 推理受账户余额限制未完成"
+    }
+  ],
+  "gotchas": [
+    "全仓库及四大文档 skill 均未提供 requirements.txt 或 pyproject.toml（仅 slack-gif-creator 与 mcp-builder/scripts 有），运行 pdf/docx 脚本需自行安装 pypdf、defusedxml、lxml、pyyaml 等包",
+    "xlsx/scripts/recalc.py（以及 pdf/docx 的视觉转换工具）依赖主机安装 LibreOffice（soffice）或 poppler，未安装时 recalc.py 会返回 soffice not found 报错（exit 1）",
+    "spec/agent-skills-spec.md 仓库内目前仅为 3 行外链指针（指向 agentskills.io/specification），无法纯离线查阅完整规范正文",
+    "基于 ./template 创建的单技能目录应使用 skills/skill-creator/scripts/quick_validate.py 校验；直接对其运行 claude plugin validate 会因缺少 .claude-plugin/plugin.json 而报错",
+    "虽然帖文只提到 template 开头写 name 和 description，但官方 docx/pdf/pptx/xlsx 四个 SKILL.md 实际还包含 license 字段，且内置了大量辅助脚本与参考文档，并非纯单文件说明书",
+    "即使使用 claude plugin marketplace add --scope local，卸载插件并删除 .claude 后仍会在全局市场列表中保留缓存条目，需额外执行 claude plugin marketplace remove 才能完全清理"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "卸载 --scope local 插件并删除项目 .claude 目录后，claude plugin marketplace list 仍显示 anthropic-agent-skills",
+      "fix": "执行 claude plugin marketplace remove anthropic-agent-skills 显式移除全局市场条目",
+      "outcome": "成功恢复到实验前基线状态（4 个初始市场、已安装插件列表一致）"
+    }
+  ]
+}
