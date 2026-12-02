@@ -1,0 +1,90 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "HKUDS/DeepTutor 是一款基于多智能体与 RAG 架构的开源个性化 AI 学习平台，支持将 PDF/教材转为结构化知识库、课程大纲与学习路径，并提供分章精讲、自动出题与多轮追问辅导。",
+  "summary_zh": "在隔离容器与纯本地开源模型（Ollama qwen3-vl:4b-instruct + 本地 384 维嵌入微服务）环境下，成功拉取并部署了 DeepTutor v1.7.4 完整模块，将自制 4 章英文语法手册 PDF 导入知识库并启动了 FastAPI 后端。端到端实测验证了知识库混合检索、Mastery Path 与 Book Engine 知识框架提取、中文分章讲解、出题测验、同会话多轮追问，以及中文语言包与 Codex/外部 Agent 接入能力，同时也发现了 4096 上下文窗口截断与小模型 JSON/工具调用敏感等实际注意事项。",
+  "highlights": [
+    "全流程本地零 API Key 跑通：FastAPI 后端冷启动仅需 3.69s（初始 RSS 约 150 MB），PDF 入库与 LlamaIndex+BM25 混合索引构建仅耗时 4.43s。",
+    "知识框架提取精准：Mastery Path 在 33.05s 内从 PDF 提取出与 4 个原文章节对应的中文学习模块并完成覆盖度校验（1/1）；Book Engine 也成功构建含溯源锚点的多章课程骨架。",
+    "中文教学体验与可观测性强：中文分章讲解（48.52s）与同一会话追问（38.43s）均自动命中教材例句并生成结构化回复，且内置 SQLite 级详尽 token 与 TTFT/TPS 统计（40 次调用均值 12.75 tok/s、TTFT 1.64s），并支持 12 种外部 CLI Agent（含 Codex）自动探测。"
+  ],
+  "metrics": [
+    {
+      "name": "GitHub Stars 与版本",
+      "claimed": "6.4 万 Star",
+      "observed": "65,024 Stars（v1.7.4，Apache-2.0）",
+      "note": "通过 gh repo view 实测"
+    },
+    {
+      "name": "Python 全量依赖安装（requirements/full.txt）",
+      "claimed": "安装 Python 依赖配置环境",
+      "observed": "192 个包，总耗时 39m 43.79s（缓存约 967 MB）",
+      "note": "uv pip check 193 个包全部兼容；首次全量下载耗时受容器出口带宽影响较大"
+    },
+    {
+      "name": "PDF 知识库入库与检索",
+      "claimed": "导入 PDF/教材到知识库",
+      "observed": "4.431s 完成 6.3 KB 教材入库（5 个切片，FAISS+BM25）",
+      "note": "英文检索精确命中第 2 章虚拟语气与倒装例句"
+    },
+    {
+      "name": "FastAPI 后端启动与内存",
+      "claimed": "启动本地服务",
+      "observed": "启动 3.69s 就绪，初始 RSS 153,944 KB（约 150 MB）",
+      "note": "运行任务期间内存约 289–312 MB"
+    },
+    {
+      "name": "知识框架提取（Mastery Path / Book Engine）",
+      "claimed": "先把知识框架理出来",
+      "observed": "Mastery Path 33.05s 提取 4 章中文模块；Book 提案 8.76s（骨架同步超 8m 后异步就绪）",
+      "note": "4B 本地模型在 Book 多步大 JSON 骨架生成上较慢"
+    },
+    {
+      "name": "中文分章讲解与多轮追问",
+      "claimed": "一章一章地讲、随时追问、支持中文",
+      "observed": "分章精讲 48.52s（3,391 tokens，8.58 tok/s）；追问 38.43s（664 字符，会话消息数 2->4）",
+      "note": "受 Ollama OpenAI 接口 4096 上下文限制，需约束单轮字数避免触发截断续写循环"
+    },
+    {
+      "name": "自动出题测验（deep_question）",
+      "claimed": "出题考你",
+      "observed": "96.58s 生成 2 道中文题目与解析（completed: 2, failed: 0，9.62 tok/s）",
+      "note": "首次因 4B 模型 JSON 未转义双引号失败（38.39s），调整主题提示后跑通"
+    },
+    {
+      "name": "本地 Ollama 推理汇总指标",
+      "claimed": "支持本地模型后端",
+      "observed": "总计 40 次 LLM 调用（18 次完成），均值 12.75 tok/s，TTFT 1.64s",
+      "note": "宿主机 RTX 5060 仅余 2.3 GB 显存，模型按 CPU/GPU 混合切分运行"
+    }
+  ],
+  "gotchas": [
+    "全量依赖体积庞大：源码安装 requirements/full.txt 拉取 192 个包（约 967 MB 缓存，含 pymupdf、litellm、faiss-cpu、llama-index 与多端 IM SDK），建议纯本地学习场景优先使用 PyPI 模块化安装或按需安装核心模块。",
+    "Ollama OpenAI 兼容接口默认锁定 4096 上下文：实测证明 Ollama 的 /v1/chat/completions 会忽略请求体中的 num_ctx 参数而锁定 4096，而 DeepTutor 元数据按 65536 估算上下文预算并默认设置 8000–12000 输出上限，导致长提示词触发截断续写循环；使用本地 Ollama 时建议选用自带 16K+ 上下文的模型（Modelfile 预设 num_ctx）或调低 agents.yaml 中的输出上限。",
+    "4B 小模型能力边界：在 deep_question 规划阶段容易在 JSON 字符串中输出未转义双引号导致解析失败，且工具调用与原文精确引用稳定性明显弱于大模型；生产或高难度教材学习建议使用更大参数模型或云端模型。",
+    "前端构建依赖 Node 20.9+/22 LTS：Ubuntu 24.04 默认源与部分基础容器自带 Node 18，如需启动 Web UI 需升级 Node 版本，不过中文界面资源包（web/locales/zh/app.json，约 475 KB）在仓库中已完整提供。",
+    "CLI 细节差异：deeptutor 根命令不支持 --version 参数，deeptutor session list 不支持 --format json，需注意对照 --help 使用。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "默认 SSH 连接因本地 ssh-agent 遍历多把密钥触发认证次数超限断连",
+      "fix": "使用单密钥非交互参数显式指定密钥连接目标测试节点",
+      "outcome": "成功建立稳定无密码远程调试通道"
+    },
+    {
+      "issue": "基础容器 local/claude-tokyo:ubuntu24 缺少 git、pip、uv、npm 与 gcc，且 python:3.12-slim 访问 github.com 超时",
+      "fix": "在隔离容器 /work/tools/bin 引导安装静态版 uv 0.13.12，并通过 GitHub archive tarball 拉取源码与安装全量 wheel 依赖",
+      "outcome": "无需修改容器镜像或安装编译链，192 个依赖包及 deeptutor==1.7.4 全部兼容安装完成"
+    },
+    {
+      "issue": "宿主机 Ollama 现有模型不支持 /v1/embeddings，且容器内 fastembed 下载 HuggingFace 模型遭遇网络不可达",
+      "fix": "在独立虚拟环境启动基于 FastAPI 的本地 384 维 n-gram TF-hash 归一化 OpenAI 兼容嵌入微服务，并配合 DeepTutor 自带 BM25 混合检索",
+      "outcome": "成功完成 PDF 向量与关键词混合入库，deeptutor doctor 全项通过"
+    },
+    {
+      "issue": "Ollama /v1/chat/completions 固定 4096 上下文导致不限字数的分章讲解触发截断续写循环，且 Book Engine 同步调用耗时过长",
+      "fix": "将测试拆分为独立的知识框架提取（Mastery Path）与控制字数（500 字内）的分章精讲及追问，并针对 deep_question 去除提示词内易诱发未转义引号的英文符号后重跑",
+      "outcome": "全部核心教学与出题链路均获得完整可复现的执行结果与耗时指标"
+    }
+  ]
+}
