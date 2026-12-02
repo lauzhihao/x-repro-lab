@@ -1,0 +1,60 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "面向社会科学实证研究的 AI Agent 技能路由库与评测基准套件，将 78 个研究合集（1,151 个技能）按研究阶段与计量方法编目，并配套基于真实数据的数值基准（aers-score）与行为评估框架（eval-harness）以供社科研究者及 Claude Code/Codex 智能体作者使用。",
+  "summary_zh": "实测在隔离容器内完成仓库部署与验证：`make quickstart`（41ms）和零依赖安装 `aers-score 2026.9.0`（8.86s）均一次跑通，19 个计量基准任务（352/352 分）及 42 场景 / 217 评分项的 `eval-harness` 门禁全部通过，且负向陷阱测试证实评分器会重算真值并拦截朴素有偏估计。补齐 `69-Paper-WorkFlow` 子模块与 `requirements.txt` 科学计算栈后，`make test`（548 项核心测试 + 50 项 Kaggle 子技能测试）与 `make paper-workflow-check` 均通过。需注意原帖宣称的“23,000+ 技能”源自仓库 2026 年 4 月的旧版外部链接清单，当前 `main` 分支实际内置编目为 78 个合集共 1,151 个技能及 334 个软件工具，且项目本质上是供 AI IDE/CLI 路由调用的技能库与基准测试，并非独立运行的一键顶刊论文生成器。",
+  "highlights": [
+    "核心入门与评测工具链完全基于 Python 标准库（零第三方依赖），`make quickstart` 仅耗时 41ms，`pip install -e . --no-build-isolation` 仅需 8.86s 即可完成 `aers-score 2026.9.0` 安装。",
+    "评测体系扎实防作弊：`aers-score` 覆盖 19 个计量经济学基准任务（总分 352 分，441ms 完成全量打分），在负向测试中将 `rdd-recovery` 的局部估计替换为朴素均值差（5.51 vs 3.0）或将 `lalonde-recovery` 的调整效应替换为朴素效应（-635.0 vs +1548.2）均被 `--strict` 模式精准拦截报错；`eval-harness` 包含 42 个场景 / 217 项指标，并通过 9 组正反样本区分自检。",
+    "全仓库工程质量门禁完整：补齐 `69-Paper-WorkFlow` 子模块与科学计算栈后，`make doctor` 全绿，548 项主单元测试（47.22s）与 `Paper-WorkFlow` 端到端校验（24.53s，含 `did_demo.ipynb` 实跑）均全部通过，路由评估 `tiered hit@3` 达到 100%。"
+  ],
+  "metrics": [
+    {
+      "name": "内嵌技能与合集规模",
+      "claimed": "23,000+ 个专业 Agent 技能（原帖）；78 合集 / 1,151 技能（仓库 README）",
+      "observed": "78 个合集 / 1,151 个已编目技能（磁盘含子目录共 1,258 个 SKILL.md），另附 334 个工具目录",
+      "note": "CHANGELOG.md 明确说明 23,000+ / 119 仓库为 2026-04-11 的外部生态地图，后已重构为经安全扫描的内嵌技能库"
+    },
+    {
+      "name": "基准测试集 (`aers-score` / `make benchmark`)",
+      "claimed": "19 个数值基准任务",
+      "observed": "19/19 任务通过（352/352 分），`aers-score grade` 耗时 441ms，`make benchmark` 耗时 864ms",
+      "note": "含 `rdd-recovery` 与 `lalonde-recovery` 负向陷阱拦截验证（`--strict` 退出码 1）"
+    },
+    {
+      "name": "行为评估框架 (`make eval-harness` / `make eval-smoke`)",
+      "claimed": "42 个行为场景 / 217 项 rubric / 9 组区分度自检",
+      "observed": "42 个场景 / 217 项指标（196 自动 + 21 人工）/ 9 组正反样本自检通过（127ms）",
+      "note": "`make eval-smoke`（91ms）成功按预期检出 `statspai-weak-iv` 失败案例"
+    },
+    {
+      "name": "快速导览与 CLI 安装",
+      "claimed": "`make quickstart` 与 `pip install -e .`",
+      "observed": "`make quickstart` 41ms（退出码 0）；`pip install -e . --no-build-isolation` 8.86s（退出码 0）",
+      "note": "无需第三方依赖即可运行"
+    },
+    {
+      "name": "单元测试与 Paper-WorkFlow 端到端验证",
+      "claimed": "本地完整门禁测试",
+      "observed": "主测试 548/548 通过（47.22s），Kaggle 子测试 50 项通过（49 passed, 1 skipped, 0.016s），`make paper-workflow-check` 通过（24.53s）",
+      "note": "需先初始化 `skills/69-Paper-WorkFlow` 子模块并安装 `requirements.txt` 科学计算栈"
+    }
+  ],
+  "gotchas": [
+    "社媒文案将历史外部生态链接数（23,000+）宣传为直接内置技能数，实际 `catalog/skills.json` 为 78 个合集共 1,151 个技能；且整个仓库是面向 Claude Code / Codex 的技能路由器与评测基准，不直接替代大模型自动生成论文。",
+    "运行完整 `make test` 与 `make validate` 不能仅靠源码压缩包：必须通过 Git 检出并初始化 `skills/69-Paper-WorkFlow` 子模块，且需安装 `requirements.txt`（`numpy>=2.2.6`、`pandas>=3.0.5`、`matplotlib>=3.11.1`、`statsmodels>=0.15.0`、`linearmodels>=7.1`、`python-pptx>=1.0.2`），否则 `make validate` 会报 12 个错误、`make test` 会失败 17 项（8 failures, 9 errors）。",
+    "`make test` 与 `scan-collections.py` 依赖 `git ls-files`；在从压缩包重建本地 Git 索引时，因根 `.gitignore` 忽略了 `CLAUDE.md`，需注意上游已纳入跟踪的 `skills/*/CLAUDE.md` 文件，否则 `test_no_triage_entry_is_stale` 会报错。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "`local/claude-tokyo:ubuntu24` 容器缺少 `git`、`make`、`pip3` 且访问 `github.com:443` 超时（退出码 128），切换 `ubuntu:24.04` 后直接 `git clone` 仍在传输阶段遭遇 TLS EOF / 速率过低中断。",
+      "fix": "在 `/work/.tools` 通过 `micromamba` 自举安装 `git 2.56.1`、`make 4.4.1`、`python 3.12.16`、`pip`、`setuptools`（36s）；容器镜像切换为官方允许镜像 `ubuntu:24.04`（`--user 1000:1000`）；改用 `codeload.github.com` 拉取主分支与 `Paper-WorkFlow` 子模块精确提交压缩包并在本地初始化 Git 索引。",
+      "outcome": "成功解压完整仓库（111M）及子模块，所有目录核查与基准/测试命令均可稳定执行。"
+    },
+    {
+      "issue": "容器内通过 `pip install -r requirements.txt` 访问 PyPI 出现包索引读取超时，触发依赖回溯失败（退出码 1）。",
+      "fix": "改用 `micromamba` 从 `conda-forge` 安装满足 `requirements.txt` 完全相同版本约束的科学计算栈（`numpy 2.5.5`、`pandas 3.1.2`、`matplotlib 3.11.2`、`statsmodels 0.15.0`、`linearmodels 7.1`、`python-pptx 1.0.2`）。",
+      "outcome": "85s 内安装成功（退出码 0），`make doctor` 全部 `[ok]`，`make test` 与 `make paper-workflow-check` 均通过。"
+    }
+  ]
+}

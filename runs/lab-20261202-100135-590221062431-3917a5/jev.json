@@ -1,0 +1,224 @@
+{
+  "post": {
+    "url": "https://x.com/0xGky/status/2127944590221062431",
+    "author": "0xGky",
+    "datetime": "2026-12-02T01:55:00.000Z",
+    "text": "一篇能投顶刊的论文，20 分钟就能攒出来？\n\n这说法放到今天，还真不是空口吹牛。\n\n选题、检索文献、清洗数据、因果识别、稳健性检验、绘制表格、撰写正文，整套流程走一遍，两三个月就过去了，期间还得提防审稿人挑刺、提防期刊抵制 AI，博士生硬生生被卷到了抑郁边缘。\n\n如今斯坦福 REAP 联合 copaper 把这一套开源了：\n23000+ 个专业 Agent 技能，覆盖经济、政治、社会、心理等 8 大社科领域，顶尖研究员的方法论悉数被打包成可直接调用的 Skill，从选题到投稿一气呵成、全程自动。\n🔗\nhttps://\ngithub.com/brycewang-stan\nford/Auto-Empirical-Research-Skills\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/0xGky",
+      "https://t.co/qidaeaTBmv",
+      "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills…",
+      "https://x.com/0xGky/status/2127944590221062431/photo/1",
+      "https://x.com/0xGky/status/2127944590221062431",
+      "https://x.com/0xGky/status/2127944590221062431/analytics",
+      "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills"
+    ],
+    "linked": [
+      "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "brycewang-stanford/Auto-Empirical-Research-Skills",
+      "description": "🔬 A curated collection of 23,000+ agent skills for empirical research across 8 social science disciplines. | 精选 23,000+ AI Agent 技能库，覆盖8大社会科学学科的实证研究。CoPaper.AI 20分钟完成一篇可复现的规范实证论文，并支持用户上传 Skills。-- Maintained by CoPaper.AI from Stanford REAP.",
+      "diskUsage": 74726,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "other",
+        "name": "Other",
+        "nickname": ""
+      },
+      "nameWithOwner": "brycewang-stanford/Auto-Empirical-Research-Skills",
+      "primaryLanguage": {
+        "name": "Stata"
+      },
+      "stargazerCount": 5376,
+      "readme_excerpt": "[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)\n[![GitHub stars](https://img.shields.io/github/stars/brycewang-stanford/Auto-Empirical-Research-Skills?style=social)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills)\n[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)\n[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)\n[![Validate catalog](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/actions/workflows/validate-catalog.yml/badge.svg)](https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills/actions/workflows/validate-catalog.yml)\n[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/brycewang-stanford/Auto-Empirical-Research-Skills/badge)](https://scorecard.dev/viewer/?uri=github.com/brycewang-stanford/Auto-Empirical-Research-Skills)\n[![Security audit: baseline 52/52 CLEAN](https://img.shields.io/badge/security%20audit-baseline%2052%2F52%20CLEAN-brightgreen)](SECURITY-SCAN-REPORT.md)\n[![Rigor coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fbrycewang-stanford%2FAuto-Empirical-Research-Skills%2Fmain%2Fdocs%2Fbadges%2Frigor-coverage.json)](docs/RIGOR_COVERAGE.md)\n[![Powered by StatsPAI](https://img.shields.io/badge/powered%20by-StatsPAI-orange)](https://github.com/brycewang-stanford/StatsPAI)\n\n# Auto-Empirical Research Skills (AERS)\n\n> ## 🔥 力荐 · [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) — Stata 与 R 的 Python 平替，为 AI Agent 而生\n>\n> - 🔁 **Stata / R 平替**：`reghdfe`、`csdid`、`rdrobust`、`synth`、`fixest`、`did` 等常用命令在 Python 中一站式替代，一个 `import statspai as sp` 搞定 DID / RD / IV / SCM / DML / matching\n> - 🤖 **面向 Agent 设计**：结构化结果对象 + 内置 MCP Server，Claude / Codex 等智能体可直接调用、诊断、审计与出表\n> - ⚡ **运行速度更快**：无需启动 Stata / R 会话，免许可证，纯 Python 流水线端到端提速\n> - 🏛️ **同一团队维护**：StatsPAI 与 AERS 由同一团队（Stanford REAP）开发和持续维护，两者深度集成、同步迭代\n>\n> **[github.com/brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** · `pip install statspai` · MIT 开源 · 欢迎 ⭐ Star\n\n<div align=\"center\">\n\n**🌐 语言: [English](README-en.md) | 简体中文（默认） | [繁體中文](README-zh-TW.md) | [日本語](README-ja.md) | [한국어](README-ko.md)**\n\n<br/>\n\n  <table>\n    <tr>\n      <td align=\"center\">\n        <a href=\"https://github.com/brycewang-stanford/StatsPAI\"><img src=\"images/statspai-logo.png\" alt=\"StatsPAI\" width=\"360\" /></a>\n      </td>\n      <td width=\"72\"></td>\n      <td align=\"center\">\n        <img src=\"images/stanford-reap-logo.png\" alt=\"Stanford REAP - Center on China's Economy & Institutions\" width=\"440\" />\n      </td>\n    </tr>\n  </table>\n\n  <br/>\n\n  <strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品<br/>\n  <sub>由斯坦福实证研究方法论团队打造，覆盖从数据清洗到顶刊投稿的完整工作流</sub>\n\n  <br/>\n  <br/>\n\n  <img src=\"images/aers-readme-cover-cn.png\" alt=\"实证研究智能体技能大全封面图\" width=\"100%\" />\n\n  <br/>\n</div>\n\n> ### 🚀 New here? Open the **[Skill Search →](docs/search.html)** to filter all 1,151 skills by method, stage, language, and license. The 5-minute tour (`make quickstart`) prints the same picture in your terminal.\n>\n> ### 🇨🇳 **中文用户从本文件开始**（流水线速览 + 78 行总表），每个合集的完整描述见 [`docs/CONTENT_ZH.md`](docs/CONTENT_ZH.md)。📖 **English readers:** see [`README-en.md`](README-en.md).\n\n---\n\n### 信任面 · Trust surface (rigor stats)\n\n| Rigor lane | Count | Where |\n|---|---|---|\n| Numeric **benchmark tasks** — gold values recomputed from real data each run | **19** | [`benchmark/`](benchmark/) |\n| Behavioral **eval scenarios / rubric items** | **42 / 217** | [`eval-harness/`](eval-harness/) |\n| 其中**已证明能区分对错**的场景（pass/fail 双 fixture 自检） | **9**（全部 6 个 critical 场景在内） | [`eval-harness/fixtures/`](eval-harness/fixtures/) |\n\n> Full trust overview: [`docs/TRUST.md`](docs/TRUST.md) · [`docs/RIGOR_COVERAGE.md`](docs/RIGOR_COVERAGE.md)\n>\n> 🏁 **带上你自己的 agent 来考同一份卷子**：`pip install -e .` 后用 [`aers-score`](aers_score/README.md) 给自己打分，成绩发布在 [`docs/EXTERNAL_SCOREBOARD.md`](docs/EXTERNAL_SCOREBOARD.md)（规则见 [`docs/SCOREBOARD_RULES.md`](docs/SCOREBOARD_RULES.md)）。榜上的数字是**我们用同一套评分器重算**出来的，不是提交者自报的。\n\n---\n\n## ⚡ 安装与使用（30 秒上手）\n\n### 最省事的一招：把 URL 丢给 Agent\n\n**把项目 URL 地址 `https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills` 丢给 Claude Code / Codex，并指定是目录 / 项目 / 全局安装** —— 剩下的让它自己做。例如：\n\n```text\n帮我安装 https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills\n装到「全局」（~/.claude/skills/），我想在所有项目里都能用\n```\n\n把最后一行换成你要的作用域即可：\n\n| 作用域 | 说给 Agent 的话 | 落到哪里 |\n|:--|:--|:--|"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "面向社会科学实证研究的 AI Agent 技能库",
+    "title_en": "Auto-Empirical Research Skills (AERS)",
+    "github_repo_slug": "brycewang-stanford/Auto-Empirical-Research-Skills",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "brycewang-stanford/Auto-Empirical-Research-Skills",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
+      "Run `make quickstart` for the 5-minute tour in the terminal",
+      "Run `pip install -e .` and use `aers-score` to score an agent against the benchmark and eval-harness",
+      "Alternatively, provide the repository URL to Claude Code or Codex to install the skills into ~/.claude/skills/ or a project directory"
+    ],
+    "verification_goal_en": "Clone the repository locally, run `make quickstart`, install the package via `pip install -e .`, and execute `aers-score` against the included `benchmark/` and `eval-harness/` fixtures to verify skill discovery and scoring.",
+    "detected_requirements_en": [
+      "Git",
+      "Python",
+      "Make",
+      "Claude Code or Codex CLI (for agent skill installation and evaluation)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3062,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.84,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.08,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.84
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.08
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.03
+      }
+    }
+  }
+}
