@@ -265,3 +265,8 @@ TRAP_LALONDE_RC=1
 - 社媒文案将历史外部生态链接数（23,000+）宣传为直接内置技能数，实际 `catalog/skills.json` 为 78 个合集共 1,151 个技能；且整个仓库是面向 Claude Code / Codex 的技能路由器与评测基准，不直接替代大模型自动生成论文。
 - 运行完整 `make test` 与 `make validate` 不能仅靠源码压缩包：必须通过 Git 检出并初始化 `skills/69-Paper-WorkFlow` 子模块，且需安装 `requirements.txt`（`numpy>=2.2.6`、`pandas>=3.0.5`、`matplotlib>=3.11.1`、`statsmodels>=0.15.0`、`linearmodels>=7.1`、`python-pptx>=1.0.2`），否则 `make validate` 会报 12 个错误、`make test` 会失败 17 项（8 failures, 9 errors）。
 - `make test` 与 `scan-collections.py` 依赖 `git ls-files`；在从压缩包重建本地 Git 索引时，因根 `.gitignore` 忽略了 `CLAUDE.md`，需注意上游已纳入跟踪的 `skills/*/CLAUDE.md` 文件，否则 `test_no_triage_entry_is_stale` 会报错。
+
+### 拟引用推文草稿
+> 这套工具库很适合装进 Claude Code 或 Codex 辅助社科实证，8 秒多装好零依赖基准就能拦住 AI 糊弄人的朴素估计，19 道计量题 352 分全过。注意现版本内置为 1151 个技能，跑 548 项全量测试得用 git 检出并配齐子模块和科学计算库。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/15
