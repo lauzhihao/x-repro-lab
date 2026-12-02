@@ -1,0 +1,29 @@
+{
+  "run_id": "lab-20261202-151816-816178188375-47c6a3",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "本地多平台内容监控采集与跨平台发布工作台",
+  "post_url": "https://x.com/0xGky/status/2128016816178188375",
+  "post_author": "0xGky",
+  "decided_at": "2026-12-02T07:17:42.320Z",
+  "started_at": "2026-12-02T07:18:16.100Z",
+  "deadline_at": "2026-12-02T09:17:42.320Z",
+  "sla_minutes": 120,
+  "pid": 30248,
+  "pgid": 31172,
+  "ego_space_id": null,
+  "screenshots": [
+    "01_workbench_home.png",
+    "02_panel_secondary.png",
+    "03_panel_settings.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 31172,
+  "child_pgid": 31172,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-02T07:54:08.930Z",
+  "elapsed_minutes": 36.4
+}

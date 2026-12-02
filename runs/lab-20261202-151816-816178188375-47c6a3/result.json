@@ -1,0 +1,66 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "CreatorHub 是一个基于 Python/FastAPI、SQLite 和 Patchright 浏览器自动化的本地多平台内容管理工作台，面向自媒体矩阵与内容搬运运营者，统一管理抖音、小红书、快手、X 等 11 个平台的账号矩阵、内容监控采集、下载、二创与自动评论。",
+  "summary_zh": "在隔离 Ubuntu 24.04 容器中完整走通源码部署、Python 依赖及 Patchright Chromium 安装（自愈 pip 与 PyPI 镜像后耗时 113 秒）、FastAPI 启动（3.05 秒就绪）与 Web 面板无头浏览器渲染（0 前端报错）。后端暴露 355 个路径共 403 个 API 操作并自动初始化 50 张 SQLite 表，矩阵分组与通知渠道 CRUD 落库、密钥脱敏及本机回环 Host 防护均实测通过；不过项目采用自定义 Source-Available 协议限制商业使用，且真实采集、二创与 AI 评论需自备各平台登录态、代理与大模型 API Key。",
+  "highlights": [
+    "一键入口设计完善：creatorhub.py 仅用标准库引导，首次运行自动复制 config.yaml、创建 .venv 并安装 Patchright Chromium（全量安装 113 秒，FastAPI 3045ms 启动就绪）。",
+    "本地工作台功能体量扎实：后端提供 355 条 OpenAPI 路径（403 个操作）与 50 张 SQLite 表，实测 26 个无参核心 GET 接口 1-28ms 返回 200，Chromium 渲染 8429 个 DOM 节点且 0 控制台/页面报错。",
+    "细节安全与工程化到位：LocalAccessMiddleware 拦截非本机 Host 请求（返回 403），通知凭证返回自动脱敏为 ********，并内置脱敏诊断包导出与风控冷却规则面板。"
+  ],
+  "metrics": [
+    {
+      "name": "源码归档下载与解压",
+      "claimed": "git clone 后执行 ./start.sh",
+      "observed": "2344ms（压缩包 5.5MB，解压后 18MB）",
+      "note": "含 330 个 .py 文件（162,348 行）、36 个 .js 文件（41,555 行），但仓库内 test_files 为 0"
+    },
+    {
+      "name": "全量依赖与浏览器安装耗时",
+      "claimed": "首次运行 ./start.sh 自动安装环境与浏览器组件",
+      "observed": "113s（.venv 525MB / 47 个包，ms-playwright 缓存 646MB）",
+      "note": "在容器内补齐 ensurepip 并切换腾讯云 PyPI 镜像后测得"
+    },
+    {
+      "name": "FastAPI 服务冷启动就绪时间",
+      "claimed": "启动后访问 http://[REDACTED_IP]",
+      "observed": "3045ms（/health 返回 200 {\"status\":\"ok\"}）",
+      "note": "uvicorn 进程 RSS 约 154.3 MB，patchright node 驱动约 156.2 MB"
+    },
+    {
+      "name": "API 与数据库初始化规模",
+      "claimed": "本地 SQLite + FastAPI 全平台工作台",
+      "observed": "OpenAPI 355 路径 / 403 操作；SQLite 50 张表；核心 GET 耗时 0.5-27.8ms",
+      "note": "矩阵分组与通知渠道 API CRUD 均已通过 sqlite3 落库复核"
+    },
+    {
+      "name": "Web 面板无头浏览器渲染",
+      "claimed": "在 http://[REDACTED_IP] 打开本地控制台",
+      "observed": "load_ms=2030.9ms，DOM 8429 节点，console_errors=0，page_errors=0",
+      "note": "首次进入会弹出新手向导遮罩，关闭后可正常切换 11 个平台与各功能模块"
+    }
+  ],
+  "gotchas": [
+    "非标准开源协议：根目录 LICENSE 为作者自定义的《源码公开许可协议（Source-Available License）》，仅个人非商业用途免费，企业、工作室、MCN 或盈利运营须事先联系作者取得书面确认，并非帖子所称的传统自由开源。",
+    "精简 Linux 依赖门槛：若系统 Python 缺少 ensurepip（如 Ubuntu 未装 python3.12-venv），./start.sh 会直接失败退出；若系统未安装 npm，安装器会跳过 Node 依赖并提示小红书发布功能暂不可用。",
+    "开箱空状态与外置依赖：本地启动后默认无账号登录态且 AI 文案总开关关闭（ai_api_key_set=false），实际自动采集、搬运与 AI 撰写评论前，仍需用户自行完成各平台本地登录、配置独立代理池及自备 OpenAI 兼容 API Key；且仓库本身无自动化单元测试。",
+    "自动化测试提示：前端首页持续维持后台轮询/流连接，使用 Playwright/Patchright 访问时 wait_until='networkidle' 会超时，需改用 'load' 并关闭首次新手向导遮罩。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "容器镜像缺少 git 命令，无法执行 git clone",
+      "fix": "使用 curl 下载 GitHub main 分支 tar.gz 归档并在容器内用 tar 解压到 /work/creatorhub",
+      "outcome": "2344ms 完成拉取与解压，目录结构完整"
+    },
+    {
+      "issue": "首次运行 ./start.sh install 因容器系统 Python 缺少 ensurepip（未装 python3.12-venv）而退出（退出码 1）",
+      "fix": "使用 python3 -m venv --without-pip .venv 创建虚拟环境，并通过官方 get-pip.py 脚本安装 pip 后重新执行 ./start.sh install",
+      "outcome": "虚拟环境成功初始化并继续进入依赖安装流程"
+    },
+    {
+      "issue": "容器内访问官方 PyPI 下载停滞（0-815 B/s），阿里云 PyPI 镜像下载大文件仅约 22.6 KB/s，导致 47.7 MB 的 patchright wheel 超时阻塞",
+      "fix": "对多镜像测速后将 .venv pip 全局源切换为实测 2.3 MB/s 的腾讯云 PyPI 镜像，清理重建 .venv 后重新计时执行 ./start.sh install",
+      "outcome": "全部 Python 依赖与 Patchright Chromium（v149.0.7827.55）在 113 秒内安装成功"
+    }
+  ]
+}
