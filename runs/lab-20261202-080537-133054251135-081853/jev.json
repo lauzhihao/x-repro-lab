@@ -1,0 +1,222 @@
+{
+  "post": {
+    "url": "https://x.com/0xGky/status/2127913133054251135",
+    "author": "0xGky",
+    "datetime": "2026-12-01T23:50:00.000Z",
+    "text": "为了抹去文章里的机器痕迹，有人啃下了 520 万字语料，最后把它做成了一个开源 Skill。\n\n项目名叫 Lieflat Less AI Tone，作者拆解了 1169 篇文本、划出 100 多项衡量维度，专盯那些一眼能认出的机器写作套路。\n\n像通篇「不是 A，而是 B」的句式、段落排得过分齐整、空泛套话扎堆、转折衔接生硬，这些它都能给你挑出来。\n\n最贴心的一点是，它绝不贸然动手。先出一份检测报告，点明问题出在哪，等你确认后才下笔修改，原文的表达风格尽量替你留着。\n\n常靠 ChatGPT、Claude 写公众号文章、推文或自媒体文案的，建议收进收藏夹。\n\nGitHub：\nhttps://\ngithub.com/larashero3-dot\ncom/lieflat-less-ai-tone\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/0xGky",
+      "https://t.co/hzymLYDDb3",
+      "https://github.com/larashero3-dotcom/lieflat-less-ai-tone…",
+      "https://x.com/0xGky/status/2127913133054251135/photo/1",
+      "https://x.com/0xGky/status/2127913133054251135",
+      "https://x.com/0xGky/status/2127913133054251135/analytics",
+      "https://github.com/larashero3-dotcom/lieflat-less-ai-tone"
+    ],
+    "linked": [
+      "https://github.com/larashero3-dotcom/lieflat-less-ai-tone"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "larashero3-dotcom/lieflat-less-ai-tone",
+      "description": "一个基于 520 万字语料统计的去 AI 味 skill · An AI-tone removal skill grounded in a 5.2-million-character corpus study",
+      "diskUsage": 4682,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "other",
+        "name": "Other",
+        "nickname": ""
+      },
+      "nameWithOwner": "larashero3-dotcom/lieflat-less-ai-tone",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 9464,
+      "readme_excerpt": "# Lieflat Less AI Tone\n\n中文 | [English](README.en.md)\n\n**官网与商业授权：** [lieflat.work · Lieflat Less AI Tone](https://lieflat.work/skills/less-ai-tone/)\n\n![去 AI 味 Skill：约 520 万字、100+ 项指标、约 50 万次模型语义判断](assets/less-ai-tone-hero-zh.png)\n\n**一个基于两轮实测语料（共 1,169 篇、约 520 万汉字、100+ 项指标、约 50 万次模型语义判断）的去 AI 味 skill：先交付有指标、研究参照、原文例句和改法的检测报告，用户回复后再改写和复测。**\n\n这个 skill 用两轮对照研究筛选值得处理的写作特征，再对成稿做有依据的检测和最小改写。\n\n---\n\n## 1 研究问题\n\nAI 在 Coding 能力提升的同时，写作的体感好像并没有同步变好，生成的文字依然读起来很奇怪。\n\n比如不少主力模型智商极高，但写出来的长文我往往要读好几遍，很大的原因是它满篇都在用「不是技术问题，而是认知问题」的对举、密集的破折号和分号，还有完全理解不了的比喻。\n\n为了处理这些问题，常见的做法是给模型列一张禁用词表，或者塞一段「去 AI 味 Prompt」。我也试过很长一段时间，但实操下来有两个明显痛点：\n\n第一是禁用词表管不住真正的 AI 味。很多文章完全避开了「赋能」「闭环」「抓手」，标点也很克制，但读完三段依然一眼就能看出是 AI 写的。\n\n第二是容易乱改、误伤正常表达。把十几条经验规则攒在一起喂给模型直接改稿，模型会非常激进地把文章里原本自然的设问句、「一、二、三」小标题一并删掉，甚至为了迎合「长短句参差」的指令，把顺畅的句子硬生生拆碎。\n\n市面上流传的「AI 味清单」基本来自个案观察和个人语感，从未经过系统检验。我的思路是，从「读着像 AI」这个很难直接验证的主观体验里，找到若干个能客观反映模型写作特征的指标，先量化评测，再顺藤摸瓜地从工程和规则上把问题解决掉。\n\n从源头看，把「去 AI 味」做成一套可靠的 Skill，核心只涉及三个问题：\n\n第一，怎么把脚本数不出来的「AI 味」真正测准？这决定了能不能抓到藏在句子意思和上下文里的深层习惯。\n\n第二，哪些语言特征是真正影响阅读体验的标准？这决定了改写规则往哪里发力。\n\n第三，拿到这些指标后，如何管住模型的手？这决定了改写过程能否在清理套路的同时，不误伤作者原本的正常表达。\n\n这些工作在构建思路上有两个相同的原则：\n\n首先是有效，让每个指标能简洁直接地对应一个可定位的句法或篇章问题，通过指标高低，顺藤摸瓜地在规则上准确动刀。\n\n其次是可靠，让评测与改写前后的变化尽量可以量化，避免凭感觉盲改。\n\n## 2 两轮实验\n\n### 2.1 第一轮实验：629 篇对照文本\n\n语料生成方法：同一批话题，五个模型各写 60 篇，与 329 篇人类作者文章对照。\n\n语料统计：\n\n| 侧 | 篇 | 汉字 | 句 | 段 |\n|---|---|---|---|---|\n| 生成 | 300 | 1,179,105 | 37,642 | 14,549 |\n| 人类 | 329 | 1,647,867 | 57,909 | 31,172 |\n\n模型：claude-opus-4-6、deepseek-v4-pro、gemini-3.1-pro、gpt-5.6-sol、kimi-k3。人类侧分组独立统计，检验组间一致性。\n\n判定标准： 倍率 R = 生成侧频率 ÷ 人类侧频率。R≥2.0 纳入；1.25–2.0 条件纳入（需人类侧组间一致且绝对量足）；0.8–1.25 排除；<0.8 人类更多，反向也不可作为删改依据。另有三项附加条件：组间一致性（极差≤5 倍）、算子可定位性（能指出改哪一句）、改写可操作性（\"补虚词\"无法验收，整项弃用）。\n\n### 2.2 第二轮实验：270 对配对复测\n\n第一轮实验的根本缺陷是语料不配对，第二轮收紧了这一点，选择将人类文章里的数字、事件提炼成任务卡发给 AI，让它在同样的事实约束下写同题文章。\n\n三层测量标准：脚本层，语义层和人工层。脚本层用正则数标点个数、句长、小节数等完全可被量化计算的部分。语义层补充脚本层无法判断的语义理解部分，脚本先抽候选片段，模型对每条做封闭式判断（这是不是密集并列/结论宣告/结构复用），在这里使用 Jev 进行判断，总共判断50 万次。最后是人工测评层面。\n\n一个特征在某一层测量中显著即可成立，不需要三层全通过。\n\n| 层 | 工具 | 测什么 | 规模 |\n|---|---|---|---|\n| 脚本层 | Python 正则 + 统计 | 90 项可计算指标：标点密度、句长分布、词汇多样性（mtld/mattr）、欧化构式、小节几何、段落桥接、正式度波动、四字词、黑名单词 | 540 篇全量，配对 Wilcoxon + Cliff's δ，\\|δ\\|≥0.33 显著 |\n| 语义层 | 结构化判断接口（Jev） | 9 项脚本测不了的语义指标：结论提示冒号、密集并列、序数词小标题、相邻句同构、段首零回指、句间段间衔接、\"这意味着\"复述、概括替代具体信息、拟人化喻体 + 活跃暗喻密度 | **约 50 万次判断**（第二轮 43.1 万 + 增补轮回指/同义重命名约 11 万）、1.92 万次请求、3.54 亿 token，全部落盘可复算 |\n| 人工层 | 逐句标注 + 抽样复核 | 比喻贴切度、判据误判率 | AI 比喻失败模式归纳（硬套宏大意象、直译腔、混合比喻、三连标题） |\n\n## 3 核心结果：最终指标汇总\n\n按证据强度分四层。表中同时列出第一轮对照值和第二轮配对复测结果，并标明所属口径；配对复测的脚本层使用配对 Wilcoxon + Cliff's δ（|δ|≥0.33 为显著门槛），语义层约 50 万次模型判断。\n\nδ 是什么：随机抽一篇 AI 文和一篇人类文对比，「AI 更多」的概率减去「AI 更少」的概率。正数=AI 比人类多，负数=AI 比人类少；绝对值越大差距越大，0.33 以上算显著，0.66 以上算差距很大。\n\n### 3.1 第一层：通用显著 AI 味指标\n\n由脚本层/语义层/人工层共同测出、GPT5.6 和 Opus4.6 同向显著的9条指标如下：\n\n| 特征 | 脚本层证据（GPT δ / Opus δ） | 语义层证据 | 方向 |\n|---|---|---|---|\n| **欧化构式「不是A而是B」** | +0.88 / +0.72（最强纯写作信号） | 密集并列 1.45 倍 | 生成侧多。例：「用户购买的不是模型参数，而是一件每天要戴、需要充电、还会出现在社交场合的物品」「潘宇扬并不是从通用AI退回一个小功能，而是在尝试证明另一种生长顺序」 |\n| **用词不敢重复（mtld/mattr）** | +0.91/+0.55、+0.75/+0.55 | — | 生成侧词汇更多样。例：同一段里「优化／增强／提升／提高」轮着用；「采用兼容体系……站点利用率就可能提升」——人类会反复用同一个词，AI 换着说 |\n| **结构切得太碎** | 小节长度方差 −0.91/−0.75、小标题密度 +0.65/+0.83、每节句数 −0.63/−0.79、小节数 +0.51/+0.70（中位数 AI 7 vs 人类 1） | —（分节是纯结构特征，语义层不测） | 生成侧分节多而短且整齐。实测抽样：AI 文 1.3–1.7 个小标题/千字（3000–6000 字的文章切 5–9 节），人类整篇连写、按自然话题换段 |\n| **句长/节奏太均匀** | 句长方差 −0.88/−0.40、逗号小句长方差 −0.87(GPT) | — | 生成侧落差小。第一轮抽样中 AI 文句长 CV 0.41–0.55、人类 0.67；配对复测的人类参考值为 0.54，两轮口径不可直接混用，也不能据此机械调整句长 |\n| **前置定语长（欧化）** | +0.48 / +0.54 | — | 生成侧名词前修饰长。例：「它还不是一套能够在任何餐桌上完全自动运行的系统」「这种连续数据也解释了为什么团队没有把产品做成一次拍照识别的工具」——中心词前面挂了二十来字的修饰 |\n| **结论提示冒号** | 冒号总密度人类反而多（−0.37/−0.31） | 「结论提示」AI 2.1 倍（「核心是：」「残酷的现实是：」） | 生成侧爱先摆结论。例：「这组数字传递出一个残酷的现实：不管你是街边个体户的夫妻店……三个月是第一道坎，半年是生死线」 |\n| **衔接过度顺滑** | — | AI 明确承接 98.9% vs 人类 95.2%；段间跳转 AI 2.1% vs 人类 7.2% | 生成侧段段紧扣。例：连续多段以「这也解释了为什么……」「从这个角度看……」开头（实测 30 篇里\"这也解释了\"起段 10 次）；人类每 14 段就有一次直接跳到新话题，AI 每 50 段才一次 |\n| **密集并列/枚举** | 顿号 +0.56(GPT)、分号 +0.80(GPT) | AI 7.845 vs 人类 5.398 每千字（1.45 倍） | 生成侧爱排比列举。例：「火锅、快餐、家庭聚餐和独自进食，不同光线、不同穿着、……」一句连排多个场景维度 |\n| **比喻贴切度差** | —（正则只能数比喻标记词，标记词密度人类反而多 2.4 倍） | —（六个大模型两两共识仅 0–40%，最高分段 22 句里 9 句误报——测不出是模型能力缺口，不是信号不存在） | **人工层确证**。失败模式：硬套宏大意象（\"窄门\"\"三根支柱\"）、直译腔（\"钢夹\"）、混合比喻（\"坠崖＋松动地板\"）、三连标题。贴切度只能人审；skill 默认保留原文比喻 |\n\n**一次重要的二次否决**：初次语义测评发现 24.7% 的可比较段落从具体信息变得更概括，曾据此设立改写规则。改用对称口径复查后，向相反方向变化的比例为 26.0%，净差近零；精确数字密度在配对复测中也无差异。因此“概括替代”已从改写规则降为 X 级，不再据此删改。原文事实和限定词仍受信息守恒原则保护。\n\n### 3.2 第二层：不同模型有不同的写作特征\n\n特征本质是高度重复的表层习惯，即标点与句法的使用偏好，包括破折号用多少、句子多长、爱不爱分号等。这类指标，判定证据主要来自脚本验证。主要有以下特征指标：\n\n| 特征 | GPT-5.6 | Claude Opus 4.6 | 含义 |\n|---|---|---|---|\n| 破折号 | −0.54（比人类还少） | **+0.95**（100% 文章使用"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "基于520万字语料的去AI味检测与改写Skill",
+    "title_en": "Lieflat Less AI Tone: Corpus-Grounded AI-Tone Detection and Rewrite Skill",
+    "github_repo_slug": "larashero3-dotcom/lieflat-less-ai-tone",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "larashero3-dotcom/lieflat-less-ai-tone",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the larashero3-dotcom/lieflat-less-ai-tone repository",
+      "Load the skill into an LLM or agent environment",
+      "Run the detection step on a draft text to generate a report containing metrics, research references, original sentence examples, and suggested edits",
+      "Confirm the detection report to trigger minimal rewriting and re-testing while preserving the original style"
+    ],
+    "verification_goal_en": "Clone the repository, load the skill into a frontier LLM CLI, and test its two-stage workflow (generating a metric-based detection report first, then performing minimal rewriting and re-testing upon confirmation) on sample texts.",
+    "detected_requirements_en": [
+      "Python",
+      "Frontier LLM CLI access"
+    ],
+    "proposed_node": "prompt_cli",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3002,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.91,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.96,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.83,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.12,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.09,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.91
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.83
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.12
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.09
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.03
+      }
+    }
+  }
+}

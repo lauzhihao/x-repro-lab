@@ -1,0 +1,55 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "为中文写作者与 AI 编程/写作助手提供基于两轮对照实测指标的“先检测出报告、确认后再最小改写并复测对比”的去 AI 味 Agent Skill 及零依赖 Python 检测工具链。",
+  "summary_zh": "在 macOS 本地完成仓库克隆、全部 5 个纯标准库 Python 脚本复测及前沿 LLM CLI 两阶段端到端实测。官方案例的改前/改后检测 JSON 指标 100% 复现（单次脚本耗时约 0.04s–0.06s）；在 codex CLI 实测中，第一阶段严格守住停止闸门（原稿 SHA-256 零改动，判读 25 条语义候选并纠出 1 处正则误报），用户回复“按建议改”后第二阶段将目标 A+B+F 命中从 23 处降至 1 处（字符相似度 0.8682），同时 100% 保留了 X 级“这意味着”、序数词小标题、设问句与全部技术数字。主要不足在于 report.py 对比表方向箭头存在中英文参数不匹配 Bug 导致全显示为 →，且项目采用 CC BY-NC 4.0 许可、原始 520 万字语料因版权未入库。",
+  "highlights": [
+    "5 个 Python 脚本纯标准库零依赖，在 Python 3.9.6 上运行耗时仅 0.04s–0.06s，官方案例（agent-memory-case）改前与改后检测数值 100% 完全复现",
+    "两阶段停止闸门与最小改动原则在前沿 LLM CLI 实测中严格生效：第一阶段原稿零修改并主动识别出正则误报与“三类数据列四项”的原文矛盾；第二阶段回复“按建议改”后目标 A+B+F 命中由 23 处降至 1 处，字符级 SequenceMatcher 相似度达 0.8682",
+    "防过度改写机制有效：X 级已否决特征（「这意味着」、序数词小标题）、设问句、「银弹」比喻及全部实验数字与专有名词在改写后 100% 保留"
+  ],
+  "metrics": [
+    {
+      "name": "仓库克隆耗时与体积",
+      "claimed": "公开 GitHub Skill 仓库",
+      "observed": "2.424s 完成克隆，总大小 8.1M（commit fe77df0，24 个非 git 文件）",
+      "note": "含两张约 1.5MB 宣传图与完整案例目录"
+    },
+    {
+      "name": "scripts/detect.py 官方案例复现",
+      "claimed": "可复现单篇检测与语义候选抽取",
+      "observed": "耗时 0.044s–0.061s，忽略文件名后改前/改后 JSON 与仓库存档 100% 一致；抽取 85 条语义候选",
+      "note": "对比 examples/agent-memory-case/数据-改前检测.json 与 数据-改后复测.json"
+    },
+    {
+      "name": "scripts/report.py 报告生成",
+      "claimed": "生成 Markdown 与单文件 HTML 前后对比报告",
+      "observed": "Markdown 0.058s (20,882B)、HTML 0.047s (26,528B)，退出码均为 0",
+      "note": "实测发现对比表箭头全显示为 → 的参数名 Bug"
+    },
+    {
+      "name": "端到端第一阶段（仅检测不出改稿）",
+      "claimed": "先出指标/例句/改法报告，等待用户确认",
+      "observed": "codex CLI 耗时 244.56s，原稿 SHA-256 完全未变，判读 25 条语义候选并生成 12,107B 改前报告",
+      "note": "首次尝试 claude CLI 因账户余额 403 错误自愈切换至 codex CLI"
+    },
+    {
+      "name": "端到端第二阶段（按建议改 + 复测）",
+      "claimed": "最小改动清理 AI 味，保留原风格与已否决特征",
+      "observed": "codex CLI 耗时 241.29s；目标 A+B+F 命中从 23 处降至 1 处，SequenceMatcher 相似度 0.8682，X 级与事实数据 100% 保留",
+      "note": "1,254 字符 -> 1,181 字符（1,069 汉字 -> 1,007 汉字）"
+    }
+  ],
+  "gotchas": [
+    "scripts/report.py 存在代码 Bug：METRIC_ROWS 与 STRUCT_ROWS 传入的方向字符串为中文（「低」「越高越参差」「越低越好」），而 arrow() 只判断英文 \"low\"/\"high\"，导致生成的 Markdown/HTML 对比表中所有指标变化列都显示为平箭头 →",
+    "scripts/detect.py 硬性要求文本至少包含 500 个汉字（短文段或纯英文文本会直接报错退出码 1）；此外“过长前置定语”正则可能跨过谓语产生误报（实测第 13 行命中），且把破折号拆为短句后“两句/三句同构”粗筛计数可能上升（27.27 -> 72.73/百段），需依赖语义层复核",
+    "授权协议为 CC BY-NC 4.0，仅允许非商业使用，商业写作、客户交付或产品集成需前往 lieflat.work 购买授权；520 万字原始对照语料因版权未入库，第三方只能用自有语料运行 compare-human-ai.py 等脚本重算"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "本地 claude CLI 执行第一阶段时返回 API Error: 403 Insufficient account balance（exit code 1）",
+      "fix": "按测试预案将 Skill 复制到隔离目录的 .agents/skills/lieflat-less-ai-tone/，改用本地 codex CLI（codex exec 与 codex exec resume）完成两阶段端到端实测",
+      "outcome": "成功完成第一阶段检测闸门验证与第二阶段确认改写及复测对比（两个阶段均 exit code 0）"
+    }
+  ]
+}
