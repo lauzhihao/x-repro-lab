@@ -283,3 +283,8 @@ Host=evil.example.com -> BLOCKED HTTP 403: {"detail":"当前工作台仅供本�
 - 精简 Linux 依赖门槛：若系统 Python 缺少 ensurepip（如 Ubuntu 未装 python3.12-venv），./start.sh 会直接失败退出；若系统未安装 npm，安装器会跳过 Node 依赖并提示小红书发布功能暂不可用。
 - 开箱空状态与外置依赖：本地启动后默认无账号登录态且 AI 文案总开关关闭（ai_api_key_set=false），实际自动采集、搬运与 AI 撰写评论前，仍需用户自行完成各平台本地登录、配置独立代理池及自备 OpenAI 兼容 API Key；且仓库本身无自动化单元测试。
 - 自动化测试提示：前端首页持续维持后台轮询/流连接，使用 Playwright/Patchright 访问时 wait_until='networkidle' 会超时，需改用 'load' 并关闭首次新手向导遮罩。
+
+### 拟引用推文草稿
+> 做多平台矩阵和搬运的可以试试这本地工作台，抖音、小红书等 11 个平台收进同一面板，3 秒就能冷启动拉起 50 张表，不用等半天。不过它只对个人非商用免费（商用需授权），Linux 上记得先装 venv 和 npm，不然会报错或少掉小红书发布。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/16
