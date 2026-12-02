@@ -1,0 +1,3 @@
+港大 DeepTutor 真适合自己啃教材，PDF 塞进去就能理出大纲、分章讲还带出题追问。纯本地 4.4 秒就能把教材切片入库不烧 API 钱，不过 Ollama 默认锁 4096 上下文容易截断，建议预设 16K+ 再用。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/17

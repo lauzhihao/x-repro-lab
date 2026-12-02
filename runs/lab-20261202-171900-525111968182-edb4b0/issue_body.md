@@ -254,3 +254,8 @@ docker ps -a --filter label=xrl.run_id=lab-20261202-171900-525111968182-edb4b0
 - 4B 小模型能力边界：在 deep_question 规划阶段容易在 JSON 字符串中输出未转义双引号导致解析失败，且工具调用与原文精确引用稳定性明显弱于大模型；生产或高难度教材学习建议使用更大参数模型或云端模型。
 - 前端构建依赖 Node 20.9+/22 LTS：Ubuntu 24.04 默认源与部分基础容器自带 Node 18，如需启动 Web UI 需升级 Node 版本，不过中文界面资源包（web/locales/zh/app.json，约 475 KB）在仓库中已完整提供。
 - CLI 细节差异：deeptutor 根命令不支持 --version 参数，deeptutor session list 不支持 --format json，需注意对照 --help 使用。
+
+### 拟引用推文草稿
+> 港大 DeepTutor 真适合自己啃教材，PDF 塞进去就能理出大纲、分章讲还带出题追问。纯本地 4.4 秒就能把教材切片入库不烧 API 钱，不过 Ollama 默认锁 4096 上下文容易截断，建议预设 16K+ 再用。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/17
