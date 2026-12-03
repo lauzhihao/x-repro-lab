@@ -273,3 +273,8 @@ llama_init_from_model: failed to initialize the context: failed to allocate buff
 - 在最小化容器中编译打补丁后的 llama.cpp 需要安装 libnvidia-ml-dev（提供 nvml.h），仅挂载常规 CUDA 编译器目录会因缺少 nvml.h 导致编译中断。
 - 在 1.5B 这类单层算力极轻的小模型上，随着上下文从 8K 增至 256K，Quest+INT8 解码速度仍会从 238.00 tok/s 缓降至 134.33 tok/s（Sphere+WHT4 在 256K 表现更好，为 157.37 tok/s），并非绝对完全不降速；但其显存占用始终严格受控且明显快于未 OOM 前的 Stock 基线。
 - llama-server 启动参数若传入 -c 262144 而加载的模型训练上下文为 32K（如 Qwen2.5-1.5B），服务端会自动将单槽上下文上限截断为 32768；验证超长 256K 推理需配合原生 256K 模型或 llama-bench。
+
+### 拟引用推文草稿
+> 本地跑模型怕长文本爆显存，BasinKV 把 KV 缓存换到内存和硬盘，给 llama.cpp 省显存。5060 上原版 64K 就 OOM，它仅用 1.8G 显存跑通 256K，容器编译需装 libnvidia-ml-dev。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/18
