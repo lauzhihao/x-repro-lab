@@ -1,0 +1,84 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "Cline 是一个采用 Apache-2.0 协议的多端开源编程智能体平台，将同一套支持文件编辑、终端命令执行和工具调用的智能体内核同时提供为 VS Code/JetBrains 插件、桌面应用、CLI 命令行和 TypeScript SDK。",
+  "summary_zh": "实测核验了 cline/cline 仓库结构、Apache-2.0 协议、72,039 star 与 cline.bot 偶发连接重置现象，并完成了 cline@3.0.76 CLI、@cline/sdk@0.2.2 与自建本地 Ollama 推理的端到端测试。未配置 Key 时 Cline CLI 默认快速失败（退出码 1），接入本地 qwen2.5:7b 后，--json 无头只读任务在 39 秒内完成（195 行合法 NDJSON），@cline/sdk 自定义工具调用在 5.33 秒内完成；但在端到端无头代码编辑任务中暴露出 cline auth 对 Ollama 仍强制要求 --apikey、本地 7B 模型易把行号前缀写入编辑器以及 SDK README 与 0.2.2 实际 API 存在命名差异等实战坑点。",
+  "highlights": [
+    "开源客户端与多端架构属实：仓库包含 apps/cli (3.0.76)、apps/vscode (4.1.28)、apps/examples/desktop-app、sdk (@cline/sdk 0.2.2) 及 docs，全部核心包采用 Apache-2.0 许可且明确要求 Node >= 22。",
+    "费用口径与未授权校验一致：默认 cline 提供商在无凭据时立即以退出码 1 报错退出（Unauthorized），不内置免费模型额度；同时可通过 --provider ollama 原生接口（/api/chat 映射 num_ctx）零成本接入本地开源模型。",
+    "CLI 结构化流式输出与 SDK 编程体验流畅：cline --json 在 39 秒内稳定输出 195 行合法 NDJSON（0 解析错误，含完整 token 用量）；@cline/sdk 自定义工具 createTool + Agent 在 5.33 秒内完成 2 轮调用并准确返回 CLINE-42。"
+  ],
+  "metrics": [
+    {
+      "name": "GitHub Stars / Forks / License",
+      "claimed": "71,979 stars / 7,982 forks / Apache-2.0",
+      "observed": "72,039 stars / 8,012 forks / Apache-2.0",
+      "note": "Live GitHub API verified on 2026-12-03"
+    },
+    {
+      "name": "Cline CLI Global Install (`npm i -g cline`)",
+      "claimed": "Installable via npm i -g cline",
+      "observed": "v3.0.76 installed in 204s, 409 MB on disk (310 packages)",
+      "note": "Measured inside local/claude-tokyo:ubuntu24 with Node v22.21.1"
+    },
+    {
+      "name": "Unauthenticated CLI Guard Check",
+      "claimed": "Client is free; runtime requires user API key or local model",
+      "observed": "exit 1 with Unauthorized error on empty --data-dir",
+      "note": "Confirms no bundled free inference quota"
+    },
+    {
+      "name": "Headless CLI NDJSON (`--json --yolo`)",
+      "claimed": "Headless terminal and JSON streaming mode",
+      "observed": "exit 0 in 39s, 195 NDJSON lines (0 invalid), 3 iterations, 8689 in / 369 out tokens",
+      "note": "Read-only verification on calculator.js using local Ollama qwen2.5:7b"
+    },
+    {
+      "name": "Headless CLI File-Edit + Bash (`--yolo -v`)",
+      "claimed": "Edits code and runs bash commands headlessly",
+      "observed": "15 iterations in 241s (timed out at 240s, exit 1); invoked run_commands, read_files, editor",
+      "note": "Local 7B model copied read_files line-number prefixes ('16 | ') into editor new_text causing SyntaxError; focused retry returned empty response in 8s"
+    },
+    {
+      "name": "`@cline/sdk` Install & Custom Tool Run",
+      "claimed": "Programmatic Agent + custom tool SDK via npm install @cline/sdk",
+      "observed": "v0.2.2 installed in 65s; verify-sdk.mjs exit 0 in 5.33s, 2 iterations, 452 in / 54 out tokens",
+      "note": "Custom tool compute_project_tag executed and returned CLINE-42 across 11 streaming event types"
+    },
+    {
+      "name": "Local GPU Inference Footprint (RTX 5060)",
+      "claimed": "Supports local inference model endpoints",
+      "observed": "Ollama 0.40.19 + qwen2.5:7b (q8_0 KV): 4.26s tool probe, 26%/74% CPU/GPU split, 6695/8151 MiB total host VRAM used",
+      "note": "Host GPU had ~5.3 GiB occupied externally, leaving ~2.3 GiB free for container layer offload"
+    }
+  ],
+  "gotchas": [
+    "项目官网 cline.bot 实测确有连接异常：http 访问 8 秒超时，https 返回 308 后触发 Connection reset by peer，安装与集成应以 GitHub 仓库及各子包 README 为准。",
+    "Node.js 版本硬性要求 >= 22：Ubuntu 默认或旧版镜像（如 Node 18）无法满足 @cline/cli@3.0.76 与 @cline/sdk@0.2.2 的 engines.node 约束，且全局安装 Cline CLI 会下载约 409 MB 平台二进制与依赖。",
+    "cline auth 快捷配置与本地 Ollama 的 UX 坑点：执行 `cline auth --provider ollama --modelid ... --baseurl ...` 会报错 `error: auth quick setup requires --apikey <key>`，实际需跳过 auth 直接在每次运行命令中传 `--provider ollama --model <id>`；此外脚本管道中调用 `cline` 时若未关闭标准输入，CLI 会将后续脚本内容当作管道输入吞入。",
+    "本地中小参数模型搭配 Cline 完整系统提示存在明显稳定性门槛：qwen3:4b 在传入 `--thinking none` 时仍被 Ollama 模板触发超长思考链超时；qwen2.5-coder:3b 输出 Markdown JSON 而非结构化工具调用；q4_0 KV 缓存量化会导致 Qwen2.5 输出乱码；即便换用 qwen2.5:7b（q8_0 KV），也因把 read_files 的 `行号 | ` 前缀直接粘贴进 editor 导致语法错误。",
+    "文档与隔离历史细节差异：`sdk/README.md` 示例中的 `onEvent` 与 `result.text` 在实际 `@cline/sdk@0.2.2` 中对应为 `agent.subscribe(...)` 与 `result.outputText`；CLI 传入 `--data-dir` 虽会在 `sessions/` 落盘会话 JSON，但 `cline --data-dir ... history` 仍返回 `No history found.`。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "node:22-slim 容器内 apt-get 因 --cap-drop=ALL 无法写入 /var/cache/apt/archives/partial，且挂载 /work 权限不可写",
+      "fix": "将 apt 缓存和列表目录重定向至 /tmp 可写目录完成基础工具安装，并放开临时工作目录写权限",
+      "outcome": "成功诊断，但随后因直连 GitHub 超时决定切换基础镜像"
+    },
+    {
+      "issue": "node:22-slim 容器内 git clone 与 curl 拉取 GitHub 源码均发生 60 秒超时",
+      "fix": "将一次性容器切换为具备稳定东京出网通道的 local/claude-tokyo:ubuntu24，从 Node.js 官方下载 v22.21.1 二进制压缩包至 /work/node22，并使用 curl --http1.1 --retry 3 拉取源码归档",
+      "outcome": "Node v22.21.1 在 51 秒内就绪，cline/cline 源码在 4 秒内完整下载解压"
+    },
+    {
+      "issue": "local/claude-tokyo:ubuntu24 未预装 zstd，无法直接解压 Ollama 的 .tar.zst 发行包",
+      "fix": "使用 Node 22 内置 zlib.createZstdDecompress() 编写流式解压管道配合系统 tar 完成解压",
+      "outcome": "2.5 GB Ollama 0.40.19 在 7 秒内无损解压并正常启动"
+    },
+    {
+      "issue": "qwen3:4b 与 qwen3-nothink 在 8GB 显存受限下仍触发长思考链超时，qwen2.5-coder:3b 陷入工具格式循环，q4_0 KV 缓存导致 Qwen2.5 输出乱码",
+      "fix": "停止思考模型并拉取非思考工具模型 qwen2.5:7b，同时将 Ollama KV 缓存类型从 q4_0 恢复为 q8_0",
+      "outcome": "qwen2.5:7b 工具调用探针在 4.26 秒内恢复正常结构化输出，--json 与 @cline/sdk 验证全部通过"
+    }
+  ]
+}
