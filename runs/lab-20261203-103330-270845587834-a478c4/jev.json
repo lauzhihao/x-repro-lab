@@ -1,0 +1,227 @@
+{
+  "post": {
+    "url": "https://x.com/PavelAn50487360/status/2128312270845587834",
+    "author": "PavelAn50487360",
+    "datetime": "2026-12-03T02:16:02.000Z",
+    "text": "在本地 AI 部署当中，KV Cache 需要占据大量的显存，还随上下文长度线性增长，是长上下文推理绕不过去的一道坎。开源的 BasinKV 可以把 KV cache 卸载到内存和硬盘，让 llama.cpp、SGLang 和 vLLM V1 跑长上下文不吃显存税。\n\nhttps://\ngithub.com/zellige-ai/bas\ninkv\n…\n\n它是个 drop-in 方案，不用重新训练、不引入新权重，也不改 FlashAttention / FlashInfer 解码算子（在 CUDA graph 里原样运行）。原理是把每个全注意力头限制在一个固定的 GPU 工作集（默认 W=2,048 token），超出的部分稀疏地换出到 RAM/NVMe。\n\n效果嘛，24GB 显卡就能跑 256K 上下文，而且随着上下文变长，解码速度也不会掉。BasinKV 是 Zellige 对 OasisKV「有界显存 + 前瞻预取」架构的独立实现与扩展。",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/PavelAn50487360",
+      "https://t.co/HVApJsNLqv",
+      "https://github.com/zellige-ai/basinkv…",
+      "https://t.co/gEDZy8ro9f",
+      "来自github.com",
+      "https://x.com/PavelAn50487360/status/2128312270845587834",
+      "https://x.com/PavelAn50487360/status/2128312270845587834/analytics",
+      "https://github.com/zellige-ai/basinkv"
+    ],
+    "linked": [
+      "https://github.com/zellige-ai/basinkv",
+      "https://github.com/zellige-ai/basinkv"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "zellige-ai/basinkv",
+      "description": "Bounded-VRAM sparse KV-cache serving for llama.cpp, SGLang, and vLLM V1",
+      "diskUsage": 3179,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "other",
+        "name": "Other",
+        "nickname": ""
+      },
+      "nameWithOwner": "zellige-ai/basinkv",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 122,
+      "readme_excerpt": "# BasinKV\n\n**Sparse KV offloading to host RAM and NVMe for `llama.cpp`, SGLang, and vLLM V1. No retraining, no new weights, and stock FlashAttention / FlashInfer decode kernels inside CUDA graphs.**\n\nLong-context serving hits a memory wall because the KV cache grows linearly with context. BasinKV caps each full-attention head at a fixed GPU working set (`W = 2,048` tokens by default), keeps the full KV history in pinned host RAM or on NVMe, scores evicted blocks on the GPU, and prefetches the blocks it needs over PCIe while earlier layers compute. The resident GPU buffers have static shapes, so the engine's own attention kernels and full-model CUDA graphs run without modification.\n\n**Naming.** BasinKV is [Zellige](https://zellige.ai)'s open-source implementation and extension of the **OasisKV** lookahead-prefetch architecture by Can Xiao, Sukmin Cho, and colleagues ([arXiv:2608.08097](https://arxiv.org/abs/2608.08097), 2026). All measurements here come from our implementations. For v0.1 compatibility, the Python package, CLI flags, config keys, and class names keep the `oasiskv` namespace (`--oasiskv`, `--enable-oasiskv`, `OasisKVConnector`).\n\n| I want to... | Go to |\n|---|---|\n| Check whether my model is supported | [Supported models](#supported-models) and [`docs/SUPPORTED_MODELS.md`](docs/SUPPORTED_MODELS.md) |\n| Copy a working launch command | [Quickstart](#quickstart) |\n| Tune presets or understand a limitation | [`docs/TINKERING_AND_TUNING.md`](docs/TINKERING_AND_TUNING.md) |\n| See measured speedups and VRAM savings | [Benchmarks](#benchmarks) |\n| Install an engine integration in detail | [`integrations/README.md`](integrations/README.md) |\n| Browse every doc, paper, and figure | [`docs/README.md`](docs/README.md) |\n| Work on the code (humans or coding agents) | [`AGENTS.md`](AGENTS.md) |\n\n---\n\n## Which engine should I use?\n\n| Goal | Engine | How it attaches | Starting preset | Guide |\n|---|---|---|---|---|\n| **Local long context (64K to 256K+)** on 24 GB to 80 GB GPUs (`-np 1..256`) | `llama.cpp` | Pinned wiring patch (`ca123ba76`) | `--oasiskv-index quest --oasiskv-alpha 0.25 --oasiskv-kv-quant int8 --oasiskv-cap 8` | [`integrations/llamacpp/`](integrations/llamacpp/README.md) |\n| **Multi-user serving** at high concurrency, optional `NEXTN` MTP and cold sparse prefill | SGLang | Exact-anchor installer `apply_wiring.py` (`a3f0bff5`) | `\"pcie_quant\": \"int8\"`, `\"index_quant\": \"int8\"`, `\"quest_alpha\": 0.25`, `\"transfer_cap_c\": 16` | [`integrations/sglang/`](integrations/sglang/README.md) |\n| **RAM/NVMe prefix caching** on unmodified `vllm serve` | vLLM V1 | Out-of-tree `KVConnectorBase_V1` plugin (Mode 1) | `\"cache_mode\": \"mixed\"`, `\"pcie_quant\": \"int8\"` | [`integrations/vllm/`](integrations/vllm/README.md) |\n\nPrecision in one paragraph: **`int8` host KV with Quest `int8` (`alpha = 0.25`)** is the quality default for sparse decode. It matched uncompressed BF16 runner-up logit margins in our H100 ablation while halving host RAM and PCIe traffic. Switch to **`wht_int4` host KV with `SphereIndex` (`sphere_int4`, `beta = 0.10`)** when host RAM, NVMe, or GPU index VRAM is the bottleneck (`1.97x` smaller host KV, `3.82x` smaller GPU index). SGLang and vLLM also accept lossless BF16 (`\"pcie_quant\": \"none\"`). On pure full-attention models with 32+ layers (`Qwen3-8B`, Llama 3), raise the working set to `4096` tokens. Full tradeoffs: [`docs/TINKERING_AND_TUNING.md`](docs/TINKERING_AND_TUNING.md#3-knobs-tradeoffs--tuning-matrix).\n\n---\n\n## Quickstart\n\n### `llama.cpp` (single user or parallel slots)\n\n```bash\ngit clone https://github.com/ggml-org/llama.cpp.git /tmp/llama.cpp\ngit -C /tmp/llama.cpp checkout ca123ba76311290ec6ab041dd2058fed8d9f03d2\npython3 integrations/llamacpp/apply_llamacpp_wiring.py /tmp/llama.cpp\n\n# CUDA architectures: 80 = A100, 86 = RTX 30xx, 89 = L4 / RTX 4090, 90 = H100, 120 = RTX 5090\ncmake -S /tmp/llama.cpp -B /tmp/llama.cpp/build-cuda \\\n  -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=\"86;89\" -DCMAKE_BUILD_TYPE=Release\ncmake --build /tmp/llama.cpp/build-cuda --target llama-server llama-bench llama-cli -j\n\n# Qwen3.6-35B-A3B (GDN hybrid) at 256K, quality preset\n/tmp/llama.cpp/build-cuda/bin/llama-server \\\n  -m Qwen3.6-35B-A3B-UD-Q4_K_M.gguf -ngl 99 -c 262144 -b 1024 -ub 1024 -fa on -np 1 \\\n  --oasiskv --oasiskv-resident 2048 --oasiskv-cap 8 \\\n  --oasiskv-index quest --oasiskv-alpha 0.25 --oasiskv-kv-quant int8\n```\n\nThe same preset works for the other live-verified GGUF families. Swap the model and context:\n\n`"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "BasinKV：稀疏 KV 缓存卸载至内存和硬盘的推理扩展",
+    "title_en": "BasinKV: Bounded-VRAM sparse KV-cache offloading for llama.cpp, SGLang, and vLLM V1",
+    "github_repo_slug": "zellige-ai/basinkv",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "zellige-ai/basinkv",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone zellige-ai/basinkv and ggml-org/llama.cpp, then checkout llama.cpp commit ca123ba76311290ec6ab041dd2058fed8d9f03d2.",
+      "Run python3 integrations/llamacpp/apply_llamacpp_wiring.py /tmp/llama.cpp to apply the BasinKV wiring patch.",
+      "Build llama-server, llama-bench, and llama-cli with CMake (-DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release).",
+      "Launch llama-server with a GGUF model, -ngl 99, -c 262144, --oasiskv, --oasiskv-resident 2048, --oasiskv-cap 8, --oasiskv-index quest, --oasiskv-alpha 0.25, and --oasiskv-kv-quant int8."
+    ],
+    "verification_goal_en": "Clone zellige-ai/basinkv and llama.cpp, apply the BasinKV wiring patch, compile llama-server and llama-cli with CUDA, and run a local long-context inference test using a small GGUF model that fits within 8GB VRAM with --oasiskv flags enabled.",
+    "detected_requirements_en": [
+      "Python 3",
+      "Git",
+      "CMake",
+      "NVIDIA CUDA toolkit and GPU",
+      "GGUF model weights"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3176,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.95,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.08,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.2,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.08
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.2
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

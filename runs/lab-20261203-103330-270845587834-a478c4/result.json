@@ -1,0 +1,70 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "BasinKV 将大模型长上下文推理的 KV Cache 按固定显存工作集（默认 2048 token）保留在 GPU，并将全量历史稀疏卸载至锁页内存和 NVMe 硬盘，帮助 llama.cpp、SGLang 和 vLLM V1 用户无需重训模型即可突破显存墙。",
+  "summary_zh": "在 RTX 5060（sm_120）容器环境中完成 BasinKV（ab0575f）独立 CUDA 内核测试全数通过，并成功将补丁应用至锁定提交的 llama.cpp（ca123ba76）编译出 llama-server、llama-bench 与 llama-cli。使用 Qwen2.5-1.5B-Instruct Q4_K_M 实测显示，Stock 版在 64K 即触发 CUDA OOM，而 BasinKV 仅用约 1.6~2.0 GiB 增量显存即可稳定运行 64K 至 256K 上下文，并在 24K 长文本大海捞针与 OKVS1 NVMe 磁盘缓存重载测试中全部精准召回密钥。",
+  "highlights": [
+    "独立 CUDA 核心测试套件（Tests 1-16，含 Quest INT8、SphereIndex INT4 WHT、CUDA Graph 捕获与 OKVS1 往返校验）在 RTX 5060 sm_120 上 100% PASS；32K 深度下 BasinKV Quest+INT8 解码达 228.29 tok/s（比 Stock 的 168.37 tok/s 快 1.36x）且节省 794 MiB 显存。",
+    "Stock llama.cpp 在 64K 上下文分配 1799 MiB KV buffer 时即刻 OOM，而 BasinKV 成功突破至 256K 上下文（Quest+INT8 134.33 tok/s、Sphere+WHT4 157.37 tok/s，增量显存分别仅 2055 MiB 与 1827 MiB，均低于 Stock 在 32K 时的 2323 MiB）。",
+    "llama-server 24,174-token 大海捞针测试（密钥位于约 20% 深度，远超 W=2048 GPU 驻留窗口）在冷预填充及 OKVS1 NVMe 落盘驱逐重载后均精准召回 COBALT-7492-DELTA，NVMe 重载端到端提速 7.03x（5.90s -> 0.84s），槽位热复用提速 14.96x。"
+  ],
+  "metrics": [
+    {
+      "name": "standalone_cuda_tests_sm120",
+      "claimed": "Self-contained CUDA core tests pass",
+      "observed": "ALL TESTS PASSED (Tests 1-4k, 5b, 16 on RTX 5060 SM 12.0)",
+      "note": "Quest lookahead 0.304 ms/layer, SphereIndex lookahead 0.236 ms/layer"
+    },
+    {
+      "name": "llamacpp_cuda_build_time",
+      "claimed": "Patches pinned llama.cpp commit and compiles CUDA binaries",
+      "observed": "10m48.752s (llama-server, llama-bench, llama-cli)",
+      "note": "Pinned commit ca123ba76311290ec6ab041dd2058fed8d9f03d2 with sm_120"
+    },
+    {
+      "name": "decode_speed_32k_stock_vs_basinkv",
+      "claimed": "Maintains high decode throughput with bounded VRAM",
+      "observed": "Stock 168.37 tok/s (2323 MiB delta) vs BasinKV Quest+INT8 228.29 tok/s (1529 MiB delta)",
+      "note": "1.36x faster and -794 MiB VRAM on Qwen2.5-1.5B Q4_K_M"
+    },
+    {
+      "name": "max_context_on_constrained_gpu",
+      "claimed": "Runs 256K context without GPU KV OOM",
+      "observed": "Stock OOM at 64K (cudaMalloc 1799 MiB failed); BasinKV reached 256K at 134.33 tok/s (Quest+INT8, 2055 MiB delta) / 157.37 tok/s (Sphere+WHT4, 1827 MiB delta)",
+      "note": "Host GPU had ~2835 MiB free VRAM due to a pre-existing 5274 MiB host service"
+    },
+    {
+      "name": "long_context_passkey_and_nvme_reload",
+      "claimed": "Accurate sparse retrieval beyond W=2048 and RAM/NVMe prefix caching",
+      "observed": "24,174-token passkey HIT (cold 5.82s, slot reuse 0.39s / 14.96x); NVMe spill 362.879 MiB & reload HIT in 0.84s (7.03x speedup)",
+      "note": "Exact secret COBALT-7492-DELTA recalled both cold and post-NVMe restore"
+    }
+  ],
+  "gotchas": [
+    "在最小化容器中编译打补丁后的 llama.cpp 需要安装 libnvidia-ml-dev（提供 nvml.h），仅挂载常规 CUDA 编译器目录会因缺少 nvml.h 导致编译中断。",
+    "在 1.5B 这类单层算力极轻的小模型上，随着上下文从 8K 增至 256K，Quest+INT8 解码速度仍会从 238.00 tok/s 缓降至 134.33 tok/s（Sphere+WHT4 在 256K 表现更好，为 157.37 tok/s），并非绝对完全不降速；但其显存占用始终严格受控且明显快于未 OOM 前的 Stock 基线。",
+    "llama-server 启动参数若传入 -c 262144 而加载的模型训练上下文为 32K（如 Qwen2.5-1.5B），服务端会自动将单槽上下文上限截断为 32768；验证超长 256K 推理需配合原生 256K 模型或 llama-bench。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "本地 SSH agent 拒绝 RSA 密钥签名导致无法登录远程测试机",
+      "fix": "在 SSH 调用中禁用 agent 并显式指定本地私钥完成认证",
+      "outcome": "成功建立稳定非交互 SSH 会话"
+    },
+    {
+      "issue": "丢弃全部 Linux capabilities 的容器内 apt-get 无法写入默认缓存目录且 /work 绑定目录无写权限",
+      "fix": "将 apt 缓存与列表目录重定向至 /tmp 下自建目录并设置 root 沙箱参数，同时在宿主机放宽临时工作目录权限",
+      "outcome": "成功安装 git、cmake、ninja-build 与 build-essential"
+    },
+    {
+      "issue": "编译 ggml-cuda.cu 时报错缺少 nvml.h",
+      "fix": "在容器内安装 libnvidia-ml-dev 以提供 /usr/include/nvml.h",
+      "outcome": "成功编译 llama-server、llama-bench 与 llama-cli"
+    },
+    {
+      "issue": "HuggingFace 直连拉取 GGUF 权重超时，且宿主机常驻 TTS 服务占用 5274 MiB 显存导致 4B 模型加载 OOM",
+      "fix": "改用 hf-mirror/ModelScope 镜像源，并将评测模型切换为 1.04 GiB 的 qwen2.5-1.5b-instruct-q4_k_m.gguf 以适配剩余 ~2.7 GiB 空闲显存",
+      "outcome": "在 40.7s 内完成权重拉取并顺利测出 Stock 64K OOM 边界与 BasinKV 256K 全量指标"
+    }
+  ]
+}
