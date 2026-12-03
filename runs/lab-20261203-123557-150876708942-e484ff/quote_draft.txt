@@ -1,0 +1,3 @@
+想用开源编程助手又不被订阅绑死，Cline 做齐了插件、CLI 和 SDK，接本地模型 5.33 秒就能跑通工具调用。不过得用 Node 22+，配 Ollama 时 auth 会强索 key，7B 模型改代码还易把行号贴进去报错。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/19

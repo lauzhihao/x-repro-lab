@@ -351,3 +351,8 @@ ls: 无法访问 '/tmp/xrl-lab-20261203-123557-150876708942-e484ff': 没有那�
 - cline auth 快捷配置与本地 Ollama 的 UX 坑点：执行 `cline auth --provider ollama --modelid ... --baseurl ...` 会报错 `error: auth quick setup requires --apikey <key>`，实际需跳过 auth 直接在每次运行命令中传 `--provider ollama --model <id>`；此外脚本管道中调用 `cline` 时若未关闭标准输入，CLI 会将后续脚本内容当作管道输入吞入。
 - 本地中小参数模型搭配 Cline 完整系统提示存在明显稳定性门槛：qwen3:4b 在传入 `--thinking none` 时仍被 Ollama 模板触发超长思考链超时；qwen2.5-coder:3b 输出 Markdown JSON 而非结构化工具调用；q4_0 KV 缓存量化会导致 Qwen2.5 输出乱码；即便换用 qwen2.5:7b（q8_0 KV），也因把 read_files 的 `行号 | ` 前缀直接粘贴进 editor 导致语法错误。
 - 文档与隔离历史细节差异：`sdk/README.md` 示例中的 `onEvent` 与 `result.text` 在实际 `@cline/sdk@0.2.2` 中对应为 `agent.subscribe(...)` 与 `result.outputText`；CLI 传入 `--data-dir` 虽会在 `sessions/` 落盘会话 JSON，但 `cline --data-dir ... history` 仍返回 `No history found.`。
+
+### 拟引用推文草稿
+> 想用开源编程助手又不被订阅绑死，Cline 做齐了插件、CLI 和 SDK，接本地模型 5.33 秒就能跑通工具调用。不过得用 Node 22+，配 Ollama 时 auth 会强索 key，7B 模型改代码还易把行号贴进去报错。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/19
