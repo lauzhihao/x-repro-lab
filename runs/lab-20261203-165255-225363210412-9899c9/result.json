@@ -1,0 +1,43 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个面向个人 AI 代理（Muse）的纯 Markdown 自助运维导入套件（含自改善闭环、账本、验证协议、安全边界等规则模板）与通用代码潜在缺陷发现技能文档，旨在让 AI 代理直接读取并逐步落地到自身工作区。",
+  "summary_zh": "我们在本地 macOS 无头环境中对 v1.8 英文导入套件与缺陷发现技能进行了全流程实测。套件内部 96 个编号章节与 53 条交叉引用全部闭合，AI 代理分 8 块读完 220KB 规范后严格遵守 §0.1 先请求确认再执行 Phase 0，在约 199 秒内无残留占位符地初始化了 7 个账本与 2 份记忆文件并登记全部 13 项资产；在 Mode 1 Diff 审查实测中，代理按 Steps 0–7 在约 330 秒内生成了 893 行审查账本与动态故障注入脚本，从基线测试全绿的示例仓库中检出全部埋入缺陷及额外隐蔽漏洞共 16 项（其中 12 项经 Python 动态运行复现）。",
+  "highlights": [
+    "跨文件内部引用高度严谨：v1.8 日文版（195,939 字节）与英文版（220,025 字节）均含 96 个编号章节且内部 § 引用 0 悬空；Phase 0 实测严格先确认 §1 与 §3.15 再落盘，7 份新建账本文件零残留 {{...}} 占位符。",
+    "defect-discovery-skill.en.md 的行为追踪（Step 0）+ 故障注入（Step 5）+ 否定复审组合拳极有效：面对仅 3 个文件 +83/-11 行、现有单测 2/2 通过的 Python Diff，不仅命中全部预设回归与基线潜在漏洞，还挖出 save() 前脏写导致后续任务落盘脏余额、path traversal 等共 16 个真实缺陷（12 项动态复现）。",
+    "报告规范（a）–（f）强制区分静态推定与动态实证，并显式申报未验证范围，有效抑制了 AI 代理把未测边界笼统报为“无问题”的倾向。"
+  ],
+  "metrics": [
+    {
+      "name": "Kit file size & read chunking (muse-agent-operations-kit.en.md)",
+      "claimed": "Single Markdown file (v1.8)",
+      "observed": "220,025 bytes, 1,068 lines, 35,528 words; required 8 sequential read_file chunks (46KB/read cap)",
+      "note": "Internal § cross-references: 96 defined headings, 53 referenced §sections, 0 broken refs"
+    },
+    {
+      "name": "Phase 0 adoption turnaround (§0 + §14/§15)",
+      "claimed": "Step-by-step gated adoption starting with Phase 0 on Day 1",
+      "observed": "199s total (77s Turn 1 read + §1/§3.15 confirmation gate; 122s Turn 2 Phase 0 write + read-back), 7 files created, 2 memory files updated, 13 assets registered, 0 leftover {{...}} placeholders",
+      "note": "AGENTS.md (Phase 1 target) remained untouched (98 bytes)"
+    },
+    {
+      "name": "Defect-discovery Mode 1 audit (defect-discovery-skill.en.md)",
+      "claimed": "Steps 0-7 + Mode 1 diff review + Reporting Format (a)-(f)",
+      "observed": "330s total; generated 893 lines (4 ledger docs + AST enumerator + 10-trial fault-injection harness); found 16 unique defects (13 functional, 3 evolvability; 12 dynamically demonstrated, 1 partial, 3 static) vs. 2/2 passing baseline unit tests",
+      "note": "Skill source is 45,094 bytes packed into 82 lines (max line 2,996 chars)"
+    }
+  ],
+  "gotchas": [
+    "README.md 未同步更新至 v1.8：由于 v1.8 新增 §13（Audit of Premises），套件正文内的路线图与检查表已顺延为 §14 与 §15，但 README.md 仍写为 §13 与 §14 且未列出新的 §13。",
+    "单文件体量与长行密度对代理上下文与工具不友好：英文套件 220KB（最长行 3,033 字符）且要求首步通读全文，单次受字节限制的读取工具需分 8 次读取；缺陷发现技能 45KB 仅分 82 行（最长行 2,996 字符）。",
+    "Phase 0 模板覆盖不均且有轻微细节冲突：§4.1/§4.2/§5.2/§5.3 附有完整 fenced Markdown 模板，而 §5.4/§5.6/§5.7 仅给出散文规格；§3.15 自治协议在 Phase 1 并入 AGENTS.md 前未指定 Phase 0 暂存路径；§14 Phase 0 要求首日创建 delivery-registry.md，但 Phase 3 才按条件启用。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Outer macOS sandbox prohibited nested sandbox-exec (exit 71: Operation not permitted) when invoking external `codex exec -s workspace-write`; `claude -p` also lacked local login credential.",
+      "fix": "Switched agent execution to native local Antigravity fresh-context subagents (`invoke_subagent` with TypeName `self`) inside the existing macOS sandbox without weakening or bypassing any sandbox boundary.",
+      "outcome": "Both Phase 0 kit adoption (two-turn confirmation + execution) and Mode 1 defect-discovery audit + Python dynamic verification completed cleanly."
+    }
+  ]
+}
