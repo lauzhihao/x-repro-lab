@@ -1,0 +1,3 @@
+给个人 AI 代理立规矩的运维手册加排雷包，专治聊完就忘和代码藏雷。拿单测全绿的 Python 改动试了下，330秒动态跑出12个 bug（共16个）；不过220KB文档得读8次挺占上下文，README章节号也没同步v1.8。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/20

@@ -238,3 +238,8 @@ cd sample_repo && python3 code-audit-20261203/enumerate_diff.py | head -n 15 && 
 - README.md 未同步更新至 v1.8：由于 v1.8 新增 §13（Audit of Premises），套件正文内的路线图与检查表已顺延为 §14 与 §15，但 README.md 仍写为 §13 与 §14 且未列出新的 §13。
 - 单文件体量与长行密度对代理上下文与工具不友好：英文套件 220KB（最长行 3,033 字符）且要求首步通读全文，单次受字节限制的读取工具需分 8 次读取；缺陷发现技能 45KB 仅分 82 行（最长行 2,996 字符）。
 - Phase 0 模板覆盖不均且有轻微细节冲突：§4.1/§4.2/§5.2/§5.3 附有完整 fenced Markdown 模板，而 §5.4/§5.6/§5.7 仅给出散文规格；§3.15 自治协议在 Phase 1 并入 AGENTS.md 前未指定 Phase 0 暂存路径；§14 Phase 0 要求首日创建 delivery-registry.md，但 Phase 3 才按条件启用。
+
+### 拟引用推文草稿
+> 给个人 AI 代理立规矩的运维手册加排雷包，专治聊完就忘和代码藏雷。拿单测全绿的 Python 改动试了下，330秒动态跑出12个 bug（共16个）；不过220KB文档得读8次挺占上下文，README章节号也没同步v1.8。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/20
