@@ -1,0 +1,221 @@
+{
+  "post": {
+    "url": "https://x.com/joganicpe/status/2128645060912882020",
+    "author": "joganicpe",
+    "datetime": "2026-12-04T00:18:25.000Z",
+    "text": "同一句需求交给 AI 写两遍，一遍直接跑，一遍先挂上设计规则，并排一看差得像换了个设计师：紫粉渐变、发光球、三张一样的圆角卡片，那股味谁都熟。\n\n刚开源 4 天就冲上 596 星的 mocasus/unprompted 就是那套规则，一行 npx 装进 Claude Code 或 Cursor 即可：\n\n▸ 先定审美坐标：六套成型行业风，说一句用哪套就吐出配套配色，直接转成 Tailwind v4 主题。\n▸ 上线前体检：一条命令扫完全站，25 条规则逐行点出哪儿犯了毛病，附自动修复。\n▸ 无障碍不返工：对比度算解器保住色相算到合规，320px 窄屏表格怎么折也写进了规则。\n\n下次让 AI 搭落地页前先装上它，省掉上线后被一句「一看就是 AI 做的」打回的那轮返工：\n🔗 \nhttps://\ngithub.com/mocasus/unprom\npted\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/joganicpe",
+      "https://t.co/u02ikmfMn0",
+      "https://github.com/mocasus/unprompted…",
+      "https://x.com/joganicpe/status/2128645060912882020/photo/1",
+      "https://x.com/joganicpe/status/2128645060912882020",
+      "https://x.com/joganicpe/status/2128645060912882020/analytics",
+      "https://github.com/mocasus/unprompted"
+    ],
+    "linked": [
+      "https://github.com/mocasus/unprompted"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "mocasus/unprompted",
+      "description": "Art-directed web design engine & anti-slop filter for AI coding agents: 6 WCAG archetypes, Tailwind v4 & shadcn exporters, 25-rule CLI gate + auto-fixer, and 5-tool MCP server.",
+      "diskUsage": 40404,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "mocasus/unprompted",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 597,
+      "readme_excerpt": "<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://github.com/mocasus/unprompted/raw/main/assets/banner-dark.png\">\n    <source media=\"(prefers-color-scheme: light)\" srcset=\"https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png\">\n    <img src=\"https://github.com/mocasus/unprompted/raw/main/assets/banner-light.png\" alt=\"/unprompted\" width=\"100%\" />\n  </picture>\n</p>\n\n<div align=\"center\">\n\n# Art-Directed Web Design & Anti-Slop Suite for AI Agents\n\n<code>npx github:mocasus/unprompted</code>\n\n[Live Studio](https://mocasus.github.io/unprompted/) · [What is /unprompted?](#what-is-unprompted) · [Before & After](#before-and-after) · [X-Ray Anatomy](#x-ray-anatomy) · [6 Archetypes](#six-built-in-design-archetypes) · [CLI & MCP Gates](#automated-cli-ci--mcp-gates) · [Install](#install) · [Guide](GUIDE.md) · [Bahasa Indonesia](README.id.md)\n\n[![Stars](https://img.shields.io/github/stars/mocasus/unprompted?style=flat-square&color=1C1917&label=stars)](https://github.com/mocasus/unprompted/stargazers)\n[![Live Studio](https://img.shields.io/badge/studio-live_playground-A83E1F?style=flat-square)](https://mocasus.github.io/unprompted/)\n[![Release](https://img.shields.io/github/v/release/mocasus/unprompted?style=flat-square&color=1C1917&label=release)](https://github.com/mocasus/unprompted/releases)\n[![CI](https://img.shields.io/github/actions/workflow/status/mocasus/unprompted/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mocasus/unprompted/actions/workflows/ci.yml)\n[![Node.js](https://img.shields.io/badge/Node.js-20%2B-14533D?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)\n[![AgentSkills](https://img.shields.io/badge/spec-agentskills.io-1C1917?style=flat-square)](https://agentskills.io)\n[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-1D4ED8?style=flat-square)](package.json)\n[![MIT license](https://img.shields.io/badge/license-MIT-57534E?style=flat-square)](LICENSE)\n\n</div>\n\n---\n\n## What is `/unprompted`?\n\nLeft unguided, almost every AI coding agent converges on the same statistical average: indigo-to-pink neon gradients, glowing blur orbs, four-point sparkle badges, three identical `rounded-2xl` shadow cards, low-contrast grey forms, clipped mobile tables, and comments that narrate every line of code.\n\n**`/unprompted` is both a ruthless anti-slop filter and an active art-directed web design engine for AI coding agents.** It unites three layers that keep AI output unmistakably human-directed:\n\n1. **40 Anti-Slop Craft Rules (7 Progressive Skills)** — Strips out first-generation neon SaaS templates and second-generation LLM clichés across UI, copywriting, accessibility, mobile reflow, SVGs/charts, and source code, closing substantive turns with a mandatory `UNPROMPTED DELIVERY GATE`.\n2. **Flexible Visual Direction (`DESIGN.md` + 6 Archetypes + Tailwind v4 / shadcn Exporters)** — Bring your own project `DESIGN.md`, extract one from an existing webpage, or scaffold any of **six WCAG-verified industry archetypes** (`atelier`, `ledger`, `press`, `instrument`, `nordic`, `brutalist`) directly into CSS custom properties, **Tailwind CSS v4 `@theme`**, or **shadcn/ui** theme tokens.\n3. **Deterministic Verification & Auto-Fix Gates** — Zero-dependency Node.js tools (`slop-audit` 25-rule scanner, deterministic `unprompted fix` auto-fixer, hue-preserving WCAG 2.2 `contrast-check` solver, Git pre-commit hook, composite GitHub Action, and a 5-tool Stdio MCP server).\n\n---\n\n## Before and after\n\nEvery pair below runs the exact same prompt twice—once without guidance, and once with `/unprompted` active. Explore all states interactively in the **[Live Showcase](https://mocasus.github.io/unprompted/)**.\n\n### UI\n\nWith `unprompted-ui` + `unprompted-direction`.\n\n| **Before: without `/unprompted`** | **After: `/unprompted` + `DESIGN.md`** |\n|:--|:--|\n| <a href=\"assets/compare/ui/without.webp\"><img src=\"assets/compare/ui/without.webp\" alt=\"Before: unguided AI hero with purple-to-pink neon gradient text, glowing orbs, fake 0.0001ms terminal benchmarks, and three identical stat cards\" width=\"100%\"></a> | <a href=\"assets/compare/ui/with-all.webp\"><img src=\"assets/compare/ui/with-all.webp\" alt=\"After: twilight mountain oil-painting hero, crisp optical sans display type, calm frosted command bar, and honest subtitle\" width=\"100%\"></a> |\n| Unguided LLM output: dark slate soup, purple-to-pink neon gradients, floating glow blobs, fake `0.0001ms` termina"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "面向AI编程代理的网页设计与反套路规则引擎",
+    "title_en": "Art-directed web design engine and anti-slop CLI/MCP suite for AI coding agents",
+    "github_repo_slug": "mocasus/unprompted",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "mocasus/unprompted",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Run npx github:mocasus/unprompted or clone https://github.com/mocasus/unprompted",
+      "Scaffold one of the 6 WCAG-verified archetypes (atelier, ledger, press, instrument, nordic, brutalist) into CSS custom properties, Tailwind CSS v4 @theme, or shadcn/ui theme tokens",
+      "Run slop-audit (25-rule scanner), unprompted fix (deterministic auto-fixer), and contrast-check (WCAG 2.2 solver) on target web files",
+      "Optionally start the 5-tool Stdio MCP server"
+    ],
+    "verification_goal_en": "Clone mocasus/unprompted, execute the Node.js CLI tools (slop-audit, unprompted fix, contrast-check) and archetype exporters against sample web/Tailwind v4 files, and verify the 5-tool Stdio MCP server responds to tool calls.",
+    "detected_requirements_en": [
+      "Node.js 20+"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 15
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3062,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.99,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.91,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.99
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.91
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

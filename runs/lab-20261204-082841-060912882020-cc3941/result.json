@@ -1,0 +1,60 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个面向 AI 编程代理的零依赖设计规范与代码质检套件，通过行业预设主题、25 条反 AI 套路规则扫描、自动修复及 MCP 工具减少 AI 生成页面的廉价感与无障碍返工。",
+  "summary_zh": "在 Node.js v22.23.5 隔离容器中实测了 mocasus/unprompted v3.2.0：项目完全零第三方依赖，13 项内置测试耗时 105ms 全部通过，6 套主题导出 CSS/Tailwind v4/shadcn 均通过 WCAG 2.2 校验，25 条规则扫描、确定性修复与 5 工具 Stdio MCP 服务均可正常工作。但实测发现 `npx` 或软链接调用所有 bin 入口会因未使用 `fs.realpathSync` 而静默退出（且 `npx github:...` 依赖 `git`），需通过 `node` 直接执行入口脚本。",
+  "highlights": [
+    "运行时与开发期均零 npm 依赖，13 项完整自检套件仅需 105ms 即可在 Node.js v22.23.5 上全量通过。",
+    "6 套行业主题（atelier/ledger/press/instrument/nordic/brutalist）均可一键导出 CSS 变量、Tailwind v4 `@theme` 和 shadcn/ui 变量，且全部 7 组配色对通过 WCAG 2.2 校验（5.18:1 至 18.44:1）。",
+    "对比度算解器能保持色相将低对比颜色精确调整至 AA/AAA 阈值，5 工具 Stdio MCP 服务（audit/contrast/validate_design/init_design/fix）JSON-RPC 2.0 响应完整稳定。"
+  ],
+  "metrics": [
+    {
+      "name": "npm runtime dependencies",
+      "claimed": "0 dependencies",
+      "observed": "0 dependencies (package.json has no dependencies/devDependencies)",
+      "note": "Verified in unprompted-ai@3.2.0"
+    },
+    {
+      "name": "slop-audit rule count",
+      "claimed": "25-rule scanner",
+      "observed": "25 unique SLOP-* rule IDs",
+      "note": "Counted directly in skills/unprompted/scripts/slop-audit.mjs"
+    },
+    {
+      "name": "Built-in test suite",
+      "claimed": "All verification tests pass on Node 20+",
+      "observed": "13/13 passed in 105ms on Node v22.23.5",
+      "note": "Executed via npm test"
+    },
+    {
+      "name": "Archetype exporters & WCAG validation",
+      "claimed": "6 WCAG-verified archetypes into CSS, Tailwind v4 @theme, and shadcn/ui",
+      "observed": "6/6 archetypes exported all 3 formats and passed validate-design (5.18:1 to 18.44:1)",
+      "note": "Tested atelier, ledger, press, instrument, nordic, brutalist"
+    },
+    {
+      "name": "Stdio MCP server tools",
+      "claimed": "5-tool Stdio MCP server",
+      "observed": "5 tools listed and called cleanly over JSON-RPC 2.0 (7/7 messages succeeded, exit 0)",
+      "note": "unprompted_audit, unprompted_contrast, unprompted_validate_design, unprompted_init_design, unprompted_fix"
+    }
+  ],
+  "gotchas": [
+    "v3.2.0 的 5 个 CLI/MCP 入口脚本均使用 `path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))` 判断直接执行而未解析软链接（缺少 `fs.realpathSync`），导致通过 `npx`、`npm link` 或 `node_modules/.bin/*` 软链接运行会直接静默退出 0 且无任何输出；必须用 `node cli/index.mjs` 等直接路径执行。",
+    "按照帖子说明直接运行 `npx github:mocasus/unprompted` 时，npm 会调用系统 `git`，在精简容器（如 `node:22-slim`）未安装 `git` 时会报 `ENOENT: spawn git` 退出码 254。",
+    "`unprompted fix` 仅确定性修复 6 类安全模式（横幅注释、装饰 emoji、`h-screen`、`outline-none`、`transition-all`、`hover:scale-105`），不会自动重写紫粉渐变、发光球或三连卡片等布局与视觉缺陷，修复后仍需代理按 `audit` 提示重构。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "SSH 默认尝试 1Password Agent Socket 导致沙箱内认证失败（Too many authentication failures）",
+      "fix": "在 SSH 命令中添加 `-o BatchMode=yes -o IdentityAgent=none` 直接使用本地密钥连接",
+      "outcome": "成功连接 ubuntu-rtx5060 并调度 Docker 容器"
+    },
+    {
+      "issue": "local/claude-tokyo:ubuntu24 仅含 Node v18.19.1（低于要求的 20+），而 node:22-slim 无 git 且 --cap-drop=ALL 下 apt-get 因权限受限无法安装 git",
+      "fix": "改用官方 node:22-slim（v22.23.5）并以 `--user $(id -u):$(id -g)` 启动，通过 Node.js 内置 fetch 下载 GitHub main.tar.gz 并用系统 tar 解压",
+      "outcome": "成功拉取并运行完整仓库、测试套件及全部 CLI/MCP 功能"
+    }
+  ]
+}
