@@ -301,3 +301,8 @@ time codex exec --ephemeral --json -s read-only \
 - 纯提示词反推 Skill，不含内置生图执行器：仓库不提供图像生成脚本或 API 包装器，端到端生图效果需自行将输出的提示词送入 FLUX.2、SDXL 或 GPT Image 等外部工具验证。
 - 完整仓库浅克隆约 59.82 MiB（185 个对象），绝大部分体积来自 gallery/cases/ 下的 17 组对比图片；若仅需安装 Skill 本体，只需 SKILL.md、agents/openai.yaml 和 references/。
 - 本地环境中 Claude Code CLI（2.1.335）处于未登录状态，因此本轮多模态实测仅在已登录的 Codex CLI（0.171.0）上完成。
+
+### 拟引用推文草稿
+> 给 Codex 挂上这技能，见好图不用干憋词，丢进去就能拆出复刻或换画风的双语 Prompt。主文件才 35 行几乎不占上下文，7 轮跑下来连 FLUX.2 省负面词、SDXL 补词都能适配，不过它只出词不生图，近 60MB 仓库多是例图。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/23

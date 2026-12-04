@@ -1,0 +1,3 @@
+给 Codex 挂上这技能，见好图不用干憋词，丢进去就能拆出复刻或换画风的双语 Prompt。主文件才 35 行几乎不占上下文，7 轮跑下来连 FLUX.2 省负面词、SDXL 补词都能适配，不过它只出词不生图，近 60MB 仓库多是例图。
+
+实测记录：https://github.com/lauzhihao/x-repro-lab/issues/23
