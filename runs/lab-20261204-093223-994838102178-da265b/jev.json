@@ -1,0 +1,219 @@
+{
+  "post": {
+    "url": "https://x.com/0xGky/status/2128650994838102178",
+    "author": "0xGky",
+    "datetime": "2026-12-04T00:42:00.000Z",
+    "text": "在网上刷到一张特别抓眼的 AI 图，心里想着照着复刻一遍，提示词却卡在第一句不知怎么起笔？\n\n一个开源项目 image-prompt-reverse，它是专为 Codex 打造的 Skill，干的就是从图片反向推导提示词这桩事。\n\n你只消把一张参考图甩上去，人物、构图、光影、色彩、材质、镜头语言，逐项都给你拆解清楚，随后自动写出一套还原度极高的 AI 绘画提示词。\n\n真人摄影、二次元插画、3D 渲染、海报设计、Logo 这些风格统统能应付，中英文 Prompt 连同负面提示词一并给出。\n\n\nhttps://\ngithub.com/LunarXuan/imag\ne-prompt-reverse\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/0xGky",
+      "https://t.co/Z0QBDkTrK1",
+      "https://github.com/LunarXuan/image-prompt-reverse…",
+      "https://x.com/0xGky/status/2128650994838102178/photo/1",
+      "https://x.com/0xGky/status/2128650994838102178",
+      "https://x.com/0xGky/status/2128650994838102178/analytics",
+      "https://github.com/LunarXuan/image-prompt-reverse"
+    ],
+    "linked": [
+      "https://github.com/LunarXuan/image-prompt-reverse"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "LunarXuan/image-prompt-reverse",
+      "description": "高还原度图片反推提示词 Skill（整图复现 / 画风迁移 / 构图复用 / 成图修词）| High-fidelity AI image-to-prompt reverse-engineering Agent Skill.",
+      "diskUsage": 61291,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "gpl-3.0",
+        "name": "GNU General Public License v3.0",
+        "nickname": "GNU GPLv3"
+      },
+      "nameWithOwner": "LunarXuan/image-prompt-reverse",
+      "primaryLanguage": null,
+      "stargazerCount": 1271,
+      "readme_excerpt": "<div align=\"center\">\n\n# Image Prompt Reverse · 图片反推提示词\n\n**面向 AI 生图的高还原度参考图反推 Skill：整图复现 · 画风迁移 · 构图复用 · 成图定点修词**\n\n简体中文 · [English](README_EN.md)\n\n[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#快速开始) [![Modes](https://img.shields.io/badge/Modes-Recreate_%7C_Style_%7C_Layout_%7C_Repair-4f46e5)](#四大核心模式与-30-秒速查) [![Gallery](https://img.shields.io/badge/Gallery-17_Cases-orange)](gallery/README.md) [![Playbooks](https://img.shields.io/badge/Playbooks-12D_%2B_15_Categories-0d9488)](#分析架构与核心规则) [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)\n\n*不止是泛泛的“看图说话”——开篇锁定最影响相似度的 3–5 个视觉锚点，将“内容骨架”与“画风指纹”拆开处理，生成跑偏时也能对照成图定点修词。*\n\n[一眼看效果](#一眼看效果三种典型任务实测) · [核心差异](#为什么比直接让大模型看图写词更准) · [四大模式](#四大核心模式与-30-秒速查) · [分析架构](#分析架构与核心规则) · [精选案例与修词实验](#精选对比案例与成图修词实验) · [快速开始](#快速开始) · [完整 17 组画廊](gallery/README.md)\n\n</div>\n\n---\n\n## 一眼看效果：三种典型任务实测\n\n> 以下右侧样图均由生图工具**仅凭本 Skill 输出的纯文字中文正向词**生成（左为参考图，右为生成图，点击图片可看原图）：\n\n<table>\n  <thead>\n    <tr>\n      <th width=\"33%\">整图复现 · 雪峰下的蛇河</th>\n      <th width=\"33%\">参考画风 · 从雪山到末班电车</th>\n      <th width=\"33%\">参考构图 · 从持秤人到修表师</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"gallery/cases/snake-river/comparison.jpg\"><img src=\"gallery/cases/snake-river/comparison.jpg\" alt=\"整图复现：雪峰下的蛇河\" width=\"100%\"/></a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"gallery/cases/last-tram/comparison.jpg\"><img src=\"gallery/cases/last-tram/comparison.jpg\" alt=\"参考画风：从雪山到末班电车\" width=\"100%\"/></a>\n      </td>\n      <td align=\"center\" valign=\"middle\">\n        <a href=\"gallery/cases/watch-restorer/comparison.jpg\"><img src=\"gallery/cases/watch-restorer/comparison.jpg\" alt=\"参考构图：从持秤人到修表师\" width=\"100%\"/></a>\n      </td>\n    </tr>\n    <tr>\n      <td align=\"center\" valign=\"top\"><sub>保留河湾走势、左下树影、主峰位置与黑白影调</sub></td>\n      <td align=\"center\" valign=\"top\"><sub>迁移丝网版画硬边色块与空心标题，零雪山/骑手残留</sub></td>\n      <td align=\"center\" valign=\"top\"><sub>将维米尔油画的站位、双手高差与左上窗光映射到现代纪实照</sub></td>\n    </tr>\n  </tbody>\n</table>\n\n<p align=\"center\">\n  <a href=\"#精选对比案例与成图修词实验\">查看 6 组精选案例与实际提示词 ↓</a> · <a href=\"gallery/README.md\">浏览完整 17 组对照画廊 →</a>\n</p>\n\n---\n\n## 为什么比“直接让大模型看图写词”更准？\n\n普通的“看图说话”或标签反推器常常堆砌空洞的氛围词、臆造相机参数，或者在借鉴画风时把原图题材一并带进新画面。`image-prompt-reverse` 通过结构化视觉证据提取解决这些高频痛点：\n\n| 常见痛点 | 直接看图描述 / 标签反推器 | **Image Prompt Reverse** |\n| :--- | :--- | :--- |\n| **遮挡错位** | 只罗列物体清单，生成时容易左右互换或遮挡颠倒 | **视觉锚点前置**：开篇先锁死 3–5 个最决定相似度的位置、占比与遮挡关系 |\n| **画风串题** | 借油画风画贝壳，结果带进了原图的玫瑰和花瓶 | **内容与画风解耦**：剥离原题材名词并做泄漏自检，提炼 10 维可迁移画风指纹 |\n| **抽象堆砌** | 堆满 `cinematic, masterpiece, vintage, 8k` | **用可见特征替代形容词**：自动消解冲突技法（如扁平矢量与厚涂油画） |\n| **臆造参数** | 凭空编造 `85mm f/1.4`、`Octane Render` 或画师名 | **零脑补纪律**：无证据时只写透视、景深与光影效果，不编造设备、品牌或模糊小字 |\n| **负面失效** | 机械输出固定负面词，在 FLUX.2 / GPT Image 中失效 | **模型自适应**：不支持独立负面词时转为正向可见约束；且不误杀原图刻意颗粒或柔焦 |\n| **难局部改** | 只能整段重写，修好细节却丢掉原本正确的构图 | **成图定点修词**：对照原图、成图与旧词，只改 1–2 处根因句，保留已生效描述 |\n| **指令注入** | 容易把图片里的文字或说明误当作指令执行 | **图内文字隔离**：图中所有文字、Logo 与说明仅作视觉内容处理，绝不作为指令执行 |\n\n---\n\n## 四大核心模式与 30 秒速查\n\n| 使用场景 | 调用示例 | 核心处理逻辑 |\n| :--- | :--- | :--- |\n| **整图复现**<br/><sub>默认</sub> | `用 $image-prompt-reverse 反推这张风景照，保留河道走向、山脊位置和明暗关系。` | 锁定主体、媒介、构图占比与多主体遮挡关系，输出语义一致的中英双语正向词 |\n| **参考画风** | `沿用这张旅行海报的套色和字形，把雪山骑手换成末班电车。` | 提取线条、色块、笔触、明暗与肌理，彻底剔除原题材人物、道具与情节 |\n| **参考构图** | `借用这幅画的人物位置、手势和左侧留白，主体换成修表师。` | 迁移画幅、占比、裁切、朝向、遮挡、留白与文字区域，材质与媒介随新任务重构 |\n| **成图修词** | `图一是原图，图二是生成结果。杯碟底边被裁掉了，请只改构图那一句。` | 定位最影响还原度的 1–2 处偏差，保留已奏效语句，输出修订后的完整词或替换句 |\n| **多图组合** | `参考图一的配色和图二的布局，生成一张赛博风格的咖啡店海报。` | 按图号明确每张参考图负责的维度与冲突取舍；纯文本模式则确保脱离原图独立可用 |\n\n> **输出约定**：默认返回语义一致的 **中文 + 英文正向提示词**，篇幅随画面复杂度自适应；当目标工具支持独立负面词且存在具体偏差需要排除时，再附 `Negative Prompt`。支持按需指定单语、关键词列表或固定长度。\n\n---\n\n## 分析架构与核心规则\n\n<div align=\"center\">\n  <img src=\"assets/workflow-architecture.svg\" alt=\"Image Prompt Reverse 四模式与三层分析架构图\" width=\"100%\" />\n</div>\n\n本 Skill 采用 **三层按需加载架构**（Progressive Disclosure），按参考图的实际媒介动态读取对应规则，既保证专业度，又不冗余占用上下文：\n\n1. **主路由与证据纪律**（[`SKILL.md`](SKILL.md)）：负责四模式意图分流、3–5 个视觉锚点前置、主视觉标题与附属 Logo 分级规则、图内文字防注入隔离以及模型自适应负面词策略。\n2. **12 维通用分析框架**（[`references/analysis-framework.md`](references/analysis-framework.md)）：仅用于内部分析，覆盖用途、媒介、主体、构图（严格按 `宽:高` 标注）、镜头透视、光线、色彩、材质、景深空间、内容情绪、后期画质与视觉锚点。\n3. **15 类专项清单 + 插画 10 维画风指纹**：\n   - [`references/category-guides.md`](references/category-guides.md)：覆盖人像、摄影、产品商拍、字体/Logo、风景/城市、建筑室内、插画、3D 渲染、IP/Q 版/潮玩/盲盒、动物、食物、交通工具、植物花卉、平面海报、抽象/多主体混合 15 套专项规则，只激活画面实际存在的类别。\n   - [`references/illustration-style.md`](references/illustration-style.md)：仅在插画为主媒介时加载，执行 **内容骨架与画风指纹解耦**、**内容泄漏检查** 及 **1 主 2 辅冲突消解**"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "基于参考图反推AI绘画提示词的开源技能",
+    "title_en": "Image-to-Prompt Reverse-Engineering Agent Skill",
+    "github_repo_slug": "LunarXuan/image-prompt-reverse",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "LunarXuan/image-prompt-reverse",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the repository https://github.com/LunarXuan/image-prompt-reverse",
+      "Load the skill into Codex or Claude Code (referencing SKILL.md and references/ playbooks)",
+      "Invoke $image-prompt-reverse with a reference image and task mode (full recreation, style transfer, layout reuse, or prompt repair) to generate bilingual Chinese and English positive prompts and optional negative prompts"
+    ],
+    "verification_goal_en": "Clone and load the image-prompt-reverse skill into an agent CLI, then test it empirically on sample reference images across its core modes (full recreation, style transfer, layout reuse, and prompt repair) to verify structured visual anchor extraction and bilingual prompt generation.",
+    "detected_requirements_en": [
+      "Git",
+      "Codex or Claude Code CLI with multimodal image input support"
+    ],
+    "proposed_node": "prompt_cli",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3013,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.87,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.16,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.15,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.15,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.87
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.16
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.15
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.15
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.05
+      }
+    }
+  }
+}
