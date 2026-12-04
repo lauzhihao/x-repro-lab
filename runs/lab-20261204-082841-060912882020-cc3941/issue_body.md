@@ -282,3 +282,8 @@ id=7 isError=false len=292 preview={ "changed": true, "changesCount": 1, "applie
 - v3.2.0 的 5 个 CLI/MCP 入口脚本均使用 `path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))` 判断直接执行而未解析软链接（缺少 `fs.realpathSync`），导致通过 `npx`、`npm link` 或 `node_modules/.bin/*` 软链接运行会直接静默退出 0 且无任何输出；必须用 `node cli/index.mjs` 等直接路径执行。
 - 按照帖子说明直接运行 `npx github:mocasus/unprompted` 时，npm 会调用系统 `git`，在精简容器（如 `node:22-slim`）未安装 `git` 时会报 `ENOENT: spawn git` 退出码 254。
 - `unprompted fix` 仅确定性修复 6 类安全模式（横幅注释、装饰 emoji、`h-screen`、`outline-none`、`transition-all`、`hover:scale-105`），不会自动重写紫粉渐变、发光球或三连卡片等布局与视觉缺陷，修复后仍需代理按 `audit` 提示重构。
+
+### 拟引用推文草稿
+> 写前端前给 AI 编程代理挂上这套规则真能少返工，零依赖装起来毫无负担，6 套主题过 WCAG 校验配 25 条扫描直接治好廉价 AI 味。不过 v3.2.0 用 npx 软链接会静默退出，得改用 node 直接跑入口脚本。
+> 
+> 实测记录：https://github.com/lauzhihao/x-repro-lab/issues/22
