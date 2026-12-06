@@ -34,8 +34,8 @@ export function draftQuote({ post = {}, factCard = {}, resultData = {}, issueUrl
 
   const zh = isChineseDominant(post, factCard);
   const langInstruction = zh
-    ? '原帖是中文，请用自然地道的中文口语写 1–2 句（65–115 字，确保加上文末记录链接后总长仍在 X 280 权重字符以内），就像你亲手用完后在 X 上热情安利给同行的口吻。'
-    : 'Original post is English: write 1–2 crisp, natural English sentences (100–190 characters) as a developer casually sharing a genuinely useful open-source repo you just ran with your followers.';
+    ? '原帖是中文，请用自然地道的中文口语写 1–2 句（75–125 字，加上结尾引导语后仍在 X 280 权重字符以内），就像你亲手用完后在 X 上热情安利给同行的口吻。'
+    : 'Original post is English: write 1–2 crisp, natural English sentences (110–210 characters) as a developer casually sharing a genuinely useful open-source repo you just ran with your followers.';
 
   const prompt = [
     '你是一个喜欢折腾并测评开源 GitHub 项目的开发者博主。你刚刚亲自把下面这个开源项目拉进本地/远程沙箱容器部署跑通，现在想转引（Quote Tweet）原作者的推文，用肯定、赞叹、同频安利的语气分享给你的粉丝。',
@@ -48,7 +48,7 @@ export function draftQuote({ post = {}, factCard = {}, resultData = {}, issueUrl
     '- 严禁编造数据：所有数字、功能、版本差异只能来自下方 REAL_RESULT，不能胡编没测过的指标。',
     '- 严禁查岗/打假/质检腔：绝对不要出现“实测可复现、经核实、确有其事、确有引用、符合预期、verified reproducible、confirmed”这类居高临下核查别人真假的词。',
     '- 严禁 AI 套话：不用“赋能、闭环、底层逻辑、省心、暗礁、生产管线、第一道坎、往往、太真实了”。',
-    '- 正文不要带 #标签，不要自己写 URL（代码会在结尾自动附带 Issue 实测记录链接），不要加引号或任何额外解释，直接输出正文。',
+    '- 正文不要带 #标签，不要放任何 URL 链接（实测记录链接会在自动发布的自回复评论区发出），不要加引号或任何额外解释，直接输出正文。',
     '',
     'ORIGINAL_POST:',
     JSON.stringify({
@@ -86,10 +86,10 @@ export function draftQuote({ post = {}, factCard = {}, resultData = {}, issueUrl
   let body = runModel(prompt);
   if (!body) throw new Error('quote_drafter produced empty output');
 
-  const footer = issueUrl ? (zh ? `\n\n实测记录：${issueUrl}` : `\n\nFull hands-on test log: ${issueUrl}`) : '';
+  const footer = issueUrl ? (zh ? '\n\n完整实测数据和踩坑记录放评论区。' : '\n\nFull hands-on test log & gotchas in the reply below.') : '';
   let fullDraft = `${body}${footer}`;
   if (xWeightedLength(fullDraft) > 280) {
-    const shortenPrompt = `${prompt}\n\n【字数超限重试】：你上一版正文长度导致加上链接后超过 X 平台 280 权重字符上限。请把正文精简到 ${zh ? '100 字以内（约 200 权重字符内）' : '180 字符以内'}，同时保留核心定位、1–2 个关键实测数字和真实避坑点。\n上一版：\n${body}`;
+    const shortenPrompt = `${prompt}\n\n【字数超限重试】：你上一版正文长度导致加上引导语后超过 X 平台 280 权重字符上限。请把正文精简到 ${zh ? '100 字以内（约 200 权重字符内）' : '180 字符以内'}，同时保留核心定位、1–2 个关键实测数字和真实避坑点。\n上一版：\n${body}`;
     const shorter = runModel(shortenPrompt);
     if (shorter) {
       body = shorter;

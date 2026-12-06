@@ -138,6 +138,10 @@ export async function enqueueLabQuote({ meta, jevData, issueUrl = '', quoteDraft
   const plannedAtIso = new Date(chosen.ms).toISOString();
   const authorHandle = String(jevData?.post?.author || meta?.post_author || '').replace(/^@/, '').trim();
   const id = `${chosen.date.slice(5).replace('-', '')}-L${shanghaiHmsCompact(chosen.ms)}-${randomUUID().slice(0, 6)}`;
+  const zhQuote = (text.match(/[\u4e00-\u9fff]/g) || []).length >= 4;
+  const followupReplyText = issueUrl
+    ? (zhQuote ? `完整实测命令、指标和踩坑记录：${issueUrl}` : `Full hands-on commands, metrics & gotchas: ${issueUrl}`)
+    : '';
 
   const lockMod = await import(pathToFileURL(path.join(xopsRoot, 'tools/queue_lock.mjs')).href);
   const entry = {
@@ -146,6 +150,7 @@ export async function enqueueLabQuote({ meta, jevData, issueUrl = '', quoteDraft
     lab_run_id: meta?.run_id || '',
     lab_issue_url: issueUrl,
     text,
+    followup_reply_text: followupReplyText,
     media: '',
     reply_to: '',
     quote_of: postUrl,
