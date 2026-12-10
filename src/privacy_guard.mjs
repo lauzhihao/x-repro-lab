@@ -30,7 +30,7 @@ const TOKEN_PATTERNS = [
   /\bAIza[0-9A-Za-z\-_]{25,}\b/g,
   /\bAKIA[0-9A-Z]{16}\b/g,
   /\bxox[bpas]-[0-9A-Za-z-]{10,}\b/g,
-  /(Authorization\s*:\s*Bearer\s+)[A-Za-z0-9._~+/=-]+/gi,
+  /(Authorization[^\S\n]*:[^\S\n]*Bearer[^\S\n]+)(?!\[REDACTED)(?:\\"(?:[^"\\\r\n]|\\.)*\\"|"(?:[A-Za-z0-9._~+/=:$<>-]+)"|'[^'\r\n"\\]*'|`[A-Za-z0-9._~+/=:$<>-]+`|<[^>\r\n"\\]+>|\$\{[^}\r\n"\\]+\}|\[[^\]\r\n"\\]+\]|\{[^}\r\n"\\]+\}|\([A-Za-z0-9._~+/=:$<>-]+\)|[^\s"'\\`<>()[\]{},;]+)?/gi,
   /(\bBearer\s+)[A-Za-z0-9._~+/=-]{16,}/g,
   /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----/g,
 ];
@@ -188,8 +188,13 @@ export function auditTexts(namedTexts) {
   }
 }
 
-export function auditGitStaged(repoDir = LAB_ROOT) {
-  const out = execFileSync('git', ['-C', repoDir, 'diff', '--cached', '--name-only'], { encoding: 'utf8' }).trim();
+export function auditGitStaged(repoDir = LAB_ROOT, pathSpec = null) {
+  const diffArgs = ['-C', repoDir, 'diff', '--cached', '--name-only'];
+  if (pathSpec) {
+    const specs = Array.isArray(pathSpec) ? pathSpec : [pathSpec];
+    diffArgs.push('--', ...specs);
+  }
+  const out = execFileSync('git', diffArgs, { encoding: 'utf8' }).trim();
   if (!out) return [];
   const files = out.split('\n').filter(Boolean);
   const runAndDocTexts = {};

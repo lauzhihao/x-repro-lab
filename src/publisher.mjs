@@ -180,13 +180,29 @@ export async function publishRun(runDir, { dry = false } = {}) {
   }
 
   const env = proxyEnv();
-  execFileSync('git', ['-C', LAB_ROOT, 'add', '--', `runs/${meta.run_id}`], { encoding: 'utf8' });
-  auditGitStaged(LAB_ROOT);
+  const runRel = `runs/${meta.run_id}`;
+  // Clear any stale staged paths under runs/ from prior failed runs so one failure never blocks subsequent runs
+  try {
+    execFileSync('git', ['-C', LAB_ROOT, 'reset', 'HEAD', '--', 'runs/'], { encoding: 'utf8', stdio: 'pipe' });
+  } catch {}
+  try {
+    execFileSync('git', ['-C', LAB_ROOT, 'add', '--', runRel], { encoding: 'utf8' });
+    auditGitStaged(LAB_ROOT, runRel);
 
-  const staged = execFileSync('git', ['-C', LAB_ROOT, 'diff', '--cached', '--name-only'], { encoding: 'utf8' }).trim();
-  if (staged) {
-    execFileSync('git', ['-C', LAB_ROOT, '-c', 'commit.gpgsign=false', 'commit', '-m', `lab: record ${meta.run_id} (${vLabel})`], { encoding: 'utf8' });
-    execFileSync('git', ['-C', LAB_ROOT, 'push', 'origin', 'HEAD:main'], { encoding: 'utf8', env, timeout: 60000 });
+    const staged = execFileSync('git', ['-C', LAB_ROOT, 'diff', '--cached', '--name-only', '--', runRel], { encoding: 'utf8' }).trim();
+    if (staged) {
+      execFileSync(
+        'git',
+        ['-C', LAB_ROOT, '-c', 'commit.gpgsign=false', 'commit', '--only', '-m', `lab: record ${meta.run_id} (${vLabel})`, '--', runRel],
+        { encoding: 'utf8' }
+      );
+      execFileSync('git', ['-C', LAB_ROOT, 'push', 'origin', 'HEAD:main'], { encoding: 'utf8', env, timeout: 60000 });
+    }
+  } catch (gitErr) {
+    try {
+      execFileSync('git', ['-C', LAB_ROOT, 'reset', 'HEAD', '--', runRel], { encoding: 'utf8', stdio: 'pipe' });
+    } catch {}
+    throw gitErr;
   }
 
   ensureLabels(repo, labels, env);
