@@ -1,0 +1,32 @@
+{
+  "run_id": "lab-20261210-133419-544782061884-d1db2c",
+  "status": "completed",
+  "node": "prompt_cli",
+  "title": "立体纸雕风格互动网页与动画生成 Agent 技能包",
+  "post_url": "https://x.com/dotey/status/2130896544782061884",
+  "post_author": "dotey",
+  "decided_at": "2026-12-10T05:33:42.244Z",
+  "started_at": "2026-12-10T05:34:19.005Z",
+  "deadline_at": "2026-12-10T07:33:42.244Z",
+  "sla_minutes": 120,
+  "pid": 64232,
+  "pgid": 65920,
+  "ego_space_id": null,
+  "screenshots": [
+    "demo-harbour-ab-sheet.png",
+    "demo-harbour-dusk.png",
+    "demo-harbour-midrise.png",
+    "demo-harbour-overview.png",
+    "demo-harbour-reel-frame.png",
+    "template-3d-overview.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 65920,
+  "child_pgid": 65920,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-10T05:47:55.856Z",
+  "elapsed_minutes": 14.2
+}

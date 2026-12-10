@@ -1,0 +1,226 @@
+{
+  "post": {
+    "url": "https://x.com/dotey/status/2130896544782061884",
+    "author": "dotey",
+    "datetime": "2026-12-10T05:25:01.000Z",
+    "text": "papercraft 是 AI 云平台 \nhttp://\nfal.ai 的创意工程师 Shikhar（\n@xikhar\n）开源的一个 Agent 技能包，从他之前火出圈的网页游戏 papertrails 提炼而来。\n\n把它装进 Claude Code、Cursor 或 Codex 等编程工具后，只要提一句需求，AI 就能做出儿童立体书风格的互动网页、小游戏和每秒 60 帧的短视频。\n\n这个很牛的是不需要用 AI 生图和视频模型，卡纸纹理、折痕回弹和翻书音效全靠代码当场算出来。这避开了两个常见痛点：既不像视频大模型那样没法点击试玩、转个镜头就变脸，也不像让 AI 从零写 3D 代码那样满屏廉价塑料感。\n\n它把卡纸拼插、哑光纸面、微距虚化和弹簧折痕写成现成的“木偶戏台”，AI 只写一页剧本，定好摆哪些纸片、第几秒翻开哪座塔。同一份剧本在浏览器打开就能当游戏玩，放到后台又能像拍定格动画一样先录色卡校色、再逐帧导出不掉帧也不偏色的视频。\n\n验收时先拿传统图像脚本查单张纸片的过曝、留白和颗粒度，数学指标过关后才拼对比图让 AI 微调。\n\n命令行运行 npx skills add xikhar/papercraft 就能装好，接着直接告诉编程 Agent 你想要的场景、交互方式或横竖屏尺寸就行。\n\n它放弃了大而全，只聚焦立体纸雕这一种画风，适合做风格统一的产品短片、互动贺卡或网页小游戏。遇到纯代码难画的复杂图案，也可以调用内置脚本，把生图素材自动抠成能折叠的立体纸片。\n\n项目地址：\nhttps://\ngithub.com/xikhar/papercr\naft\n…",
+    "article_body": "",
+    "quote_text": "纸上奥德赛\n\nOpus 5.5 + three.js + 纸模 + fal\n\n看到这个技能在 GitHub 上获得 3000 颗星，真是太棒了！\n\n试试：npx skills add xikhar/papercraft",
+    "links": [
+      "https://x.com/dotey",
+      "https://t.co/EAieJOqmut",
+      "https://x.com/xikhar",
+      "https://t.co/pJqIteUhYj",
+      "https://github.com/xikhar/papercraft…",
+      "https://x.com/dotey/status/2130896544782061884",
+      "https://x.com/dotey/status/2130896544782061884/analytics",
+      "https://x.com/xikhar/status/2129317488941048166",
+      "https://fal.ai/",
+      "https://github.com/xikhar/papercraft"
+    ],
+    "linked": [
+      "https://fal.ai/",
+      "https://github.com/xikhar/papercraft"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "xikhar/papercraft",
+      "description": "Agent skill to build games, interactive scenes, web pages and animations in a handcrafted pop-up papercraft style",
+      "diskUsage": 5860,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "xikhar/papercraft",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 4050,
+      "readme_excerpt": "# papercraft\n\nAn agent skill for building games, interactive scenes, web pages, animations and videos in one handcrafted\n**pop-up papercraft style**, for any subject: printed cardstock pieces with thin cut edges that fold up on hinges from\na printed ground, soft layered shadows coloured by the world, a tilt-shift macro lens looking down into the world,\ncalm hinge motion and soft paper sounds.\n\nIt teaches the method and carries the hard-won numbers from a shipped three.js pop-up game: what makes a frame read as\na photographed paper model (matte paper, every print a small layered paper collage with contrasting accents, a thin\ndark cut edge with a pale highlight on the lit side, soft shadows tinted by the world, a dense world of chunky pieces,\na tilt-shift macro lens), how to build any piece from a set of structure types you can extend (slotted crosses,\nlayered flats, folded boxes and prisms, domes, printed water, and built decks, bridges and stairs for anything walked\non), how paper moves, lives and sounds, how to build a character whose cards never cut into each other, and a\nmeasure-and-critique loop.\n\nYour prompt and your references decide the world: its palette, ground, buildings, creatures and weather. References\nare one way to set the direction: a shot of a paper model can be the look target itself, while photos, sketches or a\nmoodboard give the theme and the designs, which the agent rebuilds in paper. It uses an image generator only when\nyou ask it to, and everything can be made in code. A gallery of five worlds from the source game, each with the\nprompt that made it, shows the quality bar, and sixteen more frames (a reef, a station deck, a rainy city, an\ninterior, a page UI, a figure sheet, ...) show how far the style reaches; none of it is content to copy. The agent designs and writes its\nown subject's pieces; the bundled code is plumbing (paper, cards, the layered print, hinges, light, lens, walking,\nlife) plus worked examples from one countryside world.\n\nThe same world renders in any frame: a 16:9 film, a 9:16 Reel, a square or 4:5 post, a 4K master, an ultrawide still\nor a phone page. The lens keeps to the frame's short side, a vertical frame comes closer and keeps the subject clear\nof the platform's captions, and prints and blur follow the resolution. `capture.py` renders stills and MP4 clips at\nthe standard sizes (`--size reel`, `square`, `4k`, ...).\n\n## Install\n\n```bash\nnpx skills add xikhar/papercraft\n```\n\nOr copy `skills/papercraft/` into your agent's skills folder. Works with any agent that supports\n[Agent Skills](https://agentskills.io) (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, ...). Then just ask for\nsomething paper:\n\n- \"make our bakery landing page feel like a pop-up storybook\"\n- \"a small three.js scene of a harbour town that folds up out of the ground\"\n- \"a dome on Mars as a paper diorama, with a rover that pops up\"\n- \"a 20-second paper diorama animation of a city waking up, rendered to mp4\"\n- \"a night market on stilts over a lagoon, in the colours of the photos I attached\"\n- \"a forest shrine from this moodboard; generate a few concept frames first and let me pick one\"\n- \"an 8-second vertical Reel of a paper lighthouse town waking up at dawn\"\n\n## What is inside\n\n```\nskills/papercraft/\n|-- SKILL.md                 the material model, direction from references, the paper spec, routing, workflow, checks\n|-- references/              loaded on demand: gallery, structures (the structure types), look, palettes,\n|                            mechanisms, motion, worlds, procedural art, formats (sizes, safe areas, export),\n|                            image-gen (optional references), sound, paper UI, three.js, 2D web, engines, process\n|-- assets/\n|   |-- lib/                 the plumbing, import as is:\n|   |                        paperkit-2d.js (paper sheets, cut outlines, ngon/roundedRect/cloud, outline validation,\n|   |                        layered print, drawing-to-cut, 2D decks)\n|   |                        paperkit-3d.js (paper material, cards with thickness, laminated imageCard cutouts,\n|   |                        extrudedLayerStack reliefs, hinges, the cross family, fan pairs, box folds, prism folds\n|   |                        on any plan, platforms, PCSS soft shadows, macro lens)\n|   |                        paper-motion.js (latched paper spring, wind sway, fixed clock, walk field, glideSchedule,\n|   |                        polarCameraPos, checkContinuity with cuts and loop seams)\n|   |"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "立体纸雕风格互动网页与动画生成 Agent 技能包",
+    "title_en": "Pop-up papercraft style agent skill for interactive scenes and animations",
+    "github_repo_slug": "xikhar/papercraft",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "xikhar/papercraft",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Run `npx skills add xikhar/papercraft` or copy `skills/papercraft/` into the agent's skills folder",
+      "Prompt an Agent Skills-compatible coding agent (such as Claude Code, Codex, Cursor, Gemini CLI, or OpenCode) to build a pop-up papercraft scene, web page, or animation",
+      "Run `capture.py` with size options (such as `--size reel`, `square`, or `4k`) to render stills and MP4 clips"
+    ],
+    "verification_goal_en": "Install the xikhar/papercraft skill into a local coding agent, prompt it to generate a sample pop-up papercraft three.js scene or web page using the bundled paperkit-2d.js, paperkit-3d.js, and paper-motion.js libraries, and verify that the generated scene renders and exports stills or MP4 clips via capture.py.",
+    "detected_requirements_en": [
+      "Node.js and npx (for `npx skills add xikhar/papercraft`)",
+      "Agent Skills-compatible coding agent (e.g., Gemini CLI, Codex, Claude Code, Cursor, or OpenCode)",
+      "Python (for `capture.py` still and MP4 rendering)"
+    ],
+    "proposed_node": "prompt_cli",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3100,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.87,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.1,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.87
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.1
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
