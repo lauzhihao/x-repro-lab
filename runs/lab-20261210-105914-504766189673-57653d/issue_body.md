@@ -238,3 +238,8 @@ pyttsx3 init failed: RuntimeError: This means you probably do not have eSpeak or
 - 克隆必须加 --recursive：前端界面位于 Open-LLM-VTuber-Web 子模块中，不递归初始化会导致访问根路径返回 404。
 - uv.lock 默认绑定 CUDA PyTorch 与海外 PyPI 源：即便仅使用 CPU 版 SenseVoice 识别与本地 Ollama，默认 uv sync 仍会下载数 GB 的 nvidia-*-cu12 依赖包。
 - 小细节与浏览器权限弹窗：GET /live2d-models/info 仅扫描二级目录模型，漏掉自带的三级目录 mao_pro/runtime/；另外 Web UI 加载后会立即请求浏览器麦克风权限弹窗，无头自动化环境需预设媒体权限或模拟设备流。
+
+### 拟引用推文草稿
+> 想在本地养个带Live2D表情的语音AI伴侣又不想对话上云，这项目真对味。配本地模型聊中文约1.6秒开口，离线识别才0.1秒，日常很跟手；不过拉代码得加 --recursive 才不会404，默认语音需联网且MCP会报错，想纯离线得关掉并换本地语音。
+> 
+> 完整实测数据和踩坑记录放评论区。
