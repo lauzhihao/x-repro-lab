@@ -1,0 +1,67 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "Open-LLM-VTuber 是一个开源跨平台语音交互 AI 伴侣项目，支持接入本地 Ollama 或云端大模型、多种本地/云端语音识别与合成引擎以及 Live2D 虚拟形象对话。",
+  "summary_zh": "我们在 Ubuntu RTX 5060 隔离容器中实测克隆并部署了 Open-LLM-VTuber v1.2.1（含前端子模块）与容器内独立 Ollama（qwen2.5:1.5b），验证了 HTTP/Live2D 资源加载、自动下载 SenseVoice 离线语音识别（中文 107ms / 英文 83ms）以及中文、日文全链路 WebSocket 语音对话（首包音频分别 1.596s 与 1.968s）。项目核心本地推理与离线 ASR 确实可跑通，但开箱默认配置并非完全离线（默认 TTS 为联网的 edge_tts，默认开启的 MCP 联网工具在当前依赖下会初始化报错，且前端必须用 --recursive 递归克隆子模块）。",
+  "highlights": [
+    "首次运行无需预先配置：run_server.py 会自动从 config_templates/conf.default.yaml 复制生成 conf.yaml，并自动下载解压 999 MB SenseVoice 多语种离线 ASR 模型，热启动仅需 3s（RSS 约 575 MB）。",
+    "本地对话与离线识别响应迅速：容器内 Ollama 运行 qwen2.5:1.5b（27%/73% CPU/GPU 切分）热身推理达 87.96 tokens/s；SenseVoice CPU 离线识别中文 0.107s（完全准确）、英文 0.083s；中文与日文 /client-ws 语音对话首包音频延迟分别为 1.596s 与 1.968s。",
+    "WebSocket 与状态配置清晰：/client-ws 初始化即下发 Live2D 模型路径与 8 种表情映射（neutral/anger/disgust/fear/joy/smirk/sadness/surprise），并支持 TTS->WAV->ASR 全链路测试接口。"
+  ],
+  "metrics": [
+    {
+      "name": "依赖安装耗时与虚拟环境体积",
+      "claimed": "uv sync 一键安装",
+      "observed": "CPU PyTorch + 阿里云镜像 50s 完成 131 个包安装，.venv 占 1.3 GB",
+      "note": "原锁文件默认拉取约 3.5 GB CUDA 版 torch 与 nvidia 依赖；改用 CPU torch 显著减小体积与网络阻塞"
+    },
+    {
+      "name": "冷启动与热启动耗时",
+      "claimed": "自动下载初始化后快速启动",
+      "observed": "冷启动 89s（含 22s 下载 999 MB SenseVoice 模型）；热启动 3s，内存 RSS 575 MB",
+      "note": "models/ 目录解压后占用 1.1 GB（下载压缩包会自动清理）"
+    },
+    {
+      "name": "本地 Ollama 推理速度 (qwen2.5:1.5b)",
+      "claimed": "支持 Ollama 本地运行",
+      "observed": "拉取 986 MB 用时 24s；热身生成 87.96 tokens/s（58 tokens / 0.659s）",
+      "note": "宿主机剩余 1876 MiB 显存下以 27%/73% CPU/GPU 混合运行，冷加载耗时 23.46s"
+    },
+    {
+      "name": "离线语音识别延迟 (sherpa_onnx_asr SenseVoice CPU)",
+      "claimed": "支持完全离线语音识别",
+      "observed": "中文 0.107s（准确识别）；英文 0.083s",
+      "note": "16kHz 单声道 PCM WAV 输入，POST /asr 返回 200"
+    },
+    {
+      "name": "WebSocket 语音对话首包与总耗时 (/client-ws)",
+      "claimed": "实时中/日文语音交互",
+      "observed": "中文首包音频 1.596s / 总耗时 2.607s（8 段共 1,756,000 B）；日文首包 1.968s / 总耗时 2.599s（2 段共 110,680 B）",
+      "note": "使用本地 qwen2.5:1.5b + 默认 edge_tts，并回传 frontend-playback-complete"
+    }
+  ],
+  "gotchas": [
+    "开箱默认并不完全离线：conf.default.yaml 默认 tts_model 为需联网的 edge_tts，且默认开启 use_mcpp: True（含 DuckDuckGo 搜索 MCP）；若需纯离线，需手动切换为 sherpa_onnx_tts / piper_tts 并自备 VITS/ONNX 语音模型（pyttsx3 在无 espeak 的 Linux 环境会报 RuntimeError，piper-tts 默认未装入依赖）。",
+    "默认 MCP 工具初始化报错：开启 use_mcpp: True 时，当前安装到的 mcp 2.3.0 会因 timedelta 与 float 相加触发 TypeError 导致 time 与 ddg-search 两个 MCP 服务全部连接失败，需在 conf.yaml 中将 use_mcpp 设为 False。",
+    "克隆必须加 --recursive：前端界面位于 Open-LLM-VTuber-Web 子模块中，不递归初始化会导致访问根路径返回 404。",
+    "uv.lock 默认绑定 CUDA PyTorch 与海外 PyPI 源：即便仅使用 CPU 版 SenseVoice 识别与本地 Ollama，默认 uv sync 仍会下载数 GB 的 nvidia-*-cu12 依赖包。",
+    "小细节与浏览器权限弹窗：GET /live2d-models/info 仅扫描二级目录模型，漏掉自带的三级目录 mao_pro/runtime/；另外 Web UI 加载后会立即请求浏览器麦克风权限弹窗，无头自动化环境需预设媒体权限或模拟设备流。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "容器内未预装 git/ffmpeg/zstd，且 micromamba 官方短链返回 Internal Server Error 兼容器缺少 bzip2 解压工具",
+      "fix": "改从 GitHub Releases 直接下载 micromamba 静态二进制文件，并通过 conda-forge 安装 git、ffmpeg 与 zstd",
+      "outcome": "成功建立完整用户态工具链，后续克隆与 WAV 转码正常运行"
+    },
+    {
+      "issue": "默认 uv sync --frozen --no-dev 从 files.pythonhosted.org 拉取 CUDA 版 torch 及 nvidia 依赖时网络限速停滞在约 35 KB/s",
+      "fix": "改用 PyTorch 官方 CPU wheel 源安装 torch==2.15.0+cpu（31.2 MB/s），再经阿里云 PyPI 镜像安装其余 121 个包",
+      "outcome": "50 秒完成全部 131 个 Python 包安装，虚拟环境体积控制在 1.3 GB"
+    },
+    {
+      "issue": "默认配置 use_mcpp: True 在启动阶段因 mcp==2.3.0 内部 TypeError 导致 MCP 工具加载全部失败",
+      "fix": "将 conf.yaml 中的 use_mcpp 修改为 False 并重启服务",
+      "outcome": "消除启动报错，热启动耗时稳定在 3 秒且对话链路正常"
+    }
+  ]
+}
