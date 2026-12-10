@@ -208,3 +208,8 @@ $VENV_PY -I -B "$PC_DIR/skills/papercraft/scripts/capture.py" "$DEMO" --size 108
 - harness.js 的 createHarness({ flapVoicing }) 期望传入从 lib/paper-sound.js 导入的 FLAP_PRESETS.warm 对象，若按常规习惯传入字符串 'warm'，在普通抓图时不会暴露，但在 capture.py --audio 离线混音阶段会抛出 TypeError: Cannot read properties of undefined (reading 'map')。
 - measure.py 默认假设左 1/3 光源侧更暖（warmthLR >= -0.1），对于左侧大面积分布冷色调海水或雪地的构图会报轻微 WARN，需结合场景实际与 key-only 视图判断。
 - 模板 index.html 默认从 jsDelivr CDN 加载 three@0.187.0，完全离线环境下需将 three.module.js 本地化到 importmap 中。
+
+### 拟引用推文草稿
+> 给编程工具装上它，不用生图就能纯代码写出立体纸雕互动网页！13.19 秒装好，导出 60 帧带纸声视频仅 6.39 秒。记得备好 Chrome 和 playwright，音效别传字符串得传 FLAP_PRESETS.warm 对象，不然混音报错。
+> 
+> 完整实测数据和踩坑记录放评论区。
