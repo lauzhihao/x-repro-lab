@@ -1,0 +1,66 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个面向 Claude Code、Codex、Cursor、OpenClaw 等兼容运行时设计的整本电子书并行翻译 Agent Skill，通过 Calibre 与 Pandoc 将 PDF/DOCX/EPUB/Markdown 切片并由多路并发子智能体翻译，最终合并为多格式译本与双语对照网页。",
+  "summary_zh": "在远端受限 Ubuntu 24.04 容器（Python 3.12.3 + Pandoc 3.14 + Calibre 9.20.0）与本地 8 并发子智能体配合下完整跑通 deusyu/translate-book：779 项单元测试 0 失败（跳过 9 项可选依赖测试），官方基线 sleepy-hollow.epub 经 0.838 秒切片为 21 个分片，分 3 批（8+8+5 并发，累计 167 秒）完成翻译并将术语库从 8 条自动归并扩充至 44 条（成功合并 Headless Horseman 与 Galloping Hessian 等跨分片别名），在 2.075 秒内生成了 81,510B 的 output.md、带浮动目录的 book.html（97,486B）、145 组双语对照的 book_bilingual.html（207,477B）与 book.epub（47,002B）。同时验证了 SHA-256 篡改拦截、基于术语修改的选择性重译、PDF/Markdown 输入以及 Shell 注入文件名免疫；主要限制在于最小化无头 Linux 容器缺少 libEGL.so.1 时，Calibre 的 DOCX 输入/输出与 PDF 输出均因 PyQt6 导入失败而受阻，并导致用户导出别名文件跳过生成。",
+  "highlights": [
+    "8 并发子智能体批处理与跨批次术语自进化机制实测可靠：21 个分片 3 批（52s + 74s + 41s）共计 167 秒译完，merge_meta.py 将术语表从 8 条扩充至 44 条并准确合并 Galloping Hessian/Headless Horseman、Brom Bones/Bones、Katrina Van Tassel/Katrina 等跨分片别名。",
+    "完整性与安全性设计扎实：manifest.json SHA-256 篡改校验在源码改动 1 字节后立即拦截合并并删除过期 output.md；修改单个术语仅精准触发含该术语分片的选择性重译；含 $(touch PWNED2) 的恶意 Markdown 文件名完全不会触发 Shell 命令执行。",
+    "工程化质量与可观测性高：仓库自带 779 项单元测试（全量 0 失败），双语对照页 book_bilingual.html 可基于段落标记实现 145 组精准并排排版，且格式损坏的元文件会被非阻塞隔离而不拖垮整批流程。"
+  ],
+  "metrics": [
+    {
+      "name": "unit_tests",
+      "claimed": "Comprehensive CI unit test suite",
+      "observed": "779 passed (0 failed, 9 skipped for optional zsh/python-markdown/bs4/Python 3.14+)",
+      "note": "Total elapsed 217.689s (3m37.851s) in Python 3.12.3 container"
+    },
+    {
+      "name": "preprocess_epub_to_chunks",
+      "claimed": "Calibre ebook-convert + Pandoc chunk splitting",
+      "observed": "0.838s -> 21 chunks + manifest.json + images/000000.jpg",
+      "note": "sleepy-hollow.epub (280,926B HTMLZ), bilingual=true"
+    },
+    {
+      "name": "parallel_subagent_translation",
+      "claimed": "8 concurrent subagents per batch",
+      "observed": "167s wall-clock total across 3 batches (52s for 8, 74s for 8, 41s for 5)",
+      "note": "21/21 chunks translated and recorded via run_state.py"
+    },
+    {
+      "name": "glossary_enrichment",
+      "claimed": "Cross-batch meta-merge and alias unification",
+      "observed": "8 initial terms -> 44 canonical terms; 5 malformed metas quarantined non-blockingly",
+      "note": "Primary baseline assertion passed: Headless Horseman unified under Galloping Hessian"
+    },
+    {
+      "name": "merge_and_build",
+      "claimed": "HTML, DOCX, EPUB, PDF, and optional bilingual HTML",
+      "observed": "2.075s (exit 3): output.md 81,510B, book.html 97,486B, book_bilingual.html 207,477B (145 pairs), book.epub 47,002B; .docx & .pdf FAILED",
+      "note": "Calibre 9.20.0 PyQt6 failed on missing libEGL.so.1 in minimal headless container"
+    }
+  ],
+  "gotchas": [
+    "无头最小化 Linux 容器若缺少 libEGL.so.1（Mesa/OpenGL 依赖），不仅 PDF 输出会因 PyQt6.QtWebEngineCore 失败，连带 DOCX 输入与 DOCX 输出也会因 Calibre 导入 PyQt6.QtGui（QColor）而失败，且任一格式失败会导致 merge_and_build.py 退出码为 3 并跳过生成用户友好名称副本（如 睡谷传奇.epub）。",
+    "子智能体元文件（.meta.json）校验对字段名非常严格：若提示词未附完整 alias_hypotheses / new_entities 字段结构示例，子智能体可能输出不合规键名并被 merge_meta.py 隔离（Batch 1–2 共隔离 5 个；Batch 3 给出完整示例后 0 个隔离）。",
+    "后期批次（如 Batch 3）新发现并合入 glossary.json 的术语（如 Katrina、New York、Brouwer）会使 run_state.py status 在全书首轮译完后将早期受影响分片标记为待选择性重译（本轮 9 个），需要额外一轮选择性重译或人工微调才能实现全书 100% 新词回溯对齐。",
+    "对于使用内嵌 SVG（data:image/svg+xml）包裹封面图片的 EPUB（如 sleepy-hollow.epub），Calibre 重建输出 EPUB 时仅保留 238B 的 data-url-image.svg 而未自动嵌入原 244KB JPG 封面，需在请求 JSON 中显式指定 cover 路径。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "最小化 Ubuntu 24.04 容器（非 root）缺少 git、pandoc、ebook-convert 与 xz 命令。",
+      "fix": "通过 curl 拉取仓库源码包、Pandoc 3.14 静态包，以及使用 Python tarfile (r:xz) 解压 Calibre 9.20.0 至 /work/.local。",
+      "outcome": "成功在纯无特权用户空间凑齐 Python 3.12.3、Pandoc 3.14 与 Calibre 9.20.0。"
+    },
+    {
+      "issue": "从 GitHub Releases 拉取 Calibre 9.20.0 时发生 curl (56) 接收断流。",
+      "fix": "切换至 Calibre 官方直链 download.calibre-ebook.com 并启用限速保护重试下载。",
+      "outcome": "约 22 秒稳定完成 237 MB 下载并验证 ebook-convert --version 正常。"
+    },
+    {
+      "issue": "Shell 注入安全测试首次构造文件名时包含路径分隔符 '/' 导致 Linux 内核按子目录解析失败。",
+      "fix": "改用合法 POSIX 文件名 'book $(touch PWNED2).md' 并以 JSON 请求文件传入 convert.py。",
+      "outcome": "成功完成 Markdown 导入与切片（exit 0），且 PWNED2 文件未生成，证明路径隔离有效。"
+    }
+  ]
+}
