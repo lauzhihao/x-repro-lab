@@ -293,3 +293,8 @@ rm -rf /tmp/xrl-lab-20261211-145857-800479437195-43ae0d
 - 频繁在 Shell 中直接运行 `npx -y @sylphx/anymd` 每次会引入约 1.95–6.18 秒的 Node/npm 包装开销，日常 CLI 使用建议全局安装或直接使用 pip/二进制；MCP 场景仅在客户端启动常驻进程时触发一次该开销。
 - 开箱默认不包含 OCR 权重与音视频工具：系统未安装 tesseract 时扫描页 PDF 与图片仅输出占位提示或基础尺寸元信息，本地 doc-VLM OCR 需显式执行 `anymd setup ocr` 下载约 2 GB 模型，且每次转换 PDF/图片时即使未安装 tesseract 也会向 stderr 打印 OCR 提示。
 - 部分复杂 HTML 表格（如官方基准中的 BLS Quick Facts 页面）左侧标签列可能解析为空单元格；另外 MCP 工具 `inspect` 的 `sources` 参数要求对象数组（含 path 字段）而非 `search` 所用的字符串数组，且 `cite_check` 与视频帧提取属于需 $29 一次性授权的 Pro 功能。
+
+### 拟引用推文草稿
+> 做 Agent 被 PDF、Office 坑过的快试试 anymd，免 Key 本地直转 Markdown 还能接 MCP。14 份文档批转才 0.15 秒、仅占 33 MB 内存，完全不卡；别用 npx（慢 2–6 秒），换原生版才 5 毫秒，扫图需另配 OCR。
+> 
+> 完整实测数据和踩坑记录放评论区。
