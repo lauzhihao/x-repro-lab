@@ -1,0 +1,222 @@
+{
+  "post": {
+    "url": "https://x.com/0xGky/status/2131169087267172372",
+    "author": "0xGky",
+    "datetime": "2026-12-10T23:28:00.000Z",
+    "text": "一百天，一百个项目，一个不落：ESP32、ESP8266、树莓派 Pico 全系列都铺到了；每做一项，代码、电路图和详细说明都跟着备齐。从最简单的传感器读数起步，一路做到一块能看的 Web 仪表盘，嵌入式开发常见的几个方向，基本都走了一遭。\n\n几个看点：\n1️⃣ 底座是 MicroPython，会 Python 就能直接上手，C 语言那套折腾全免了；\n2️⃣ 主流传感器过得差不多了：DHT11、PIR、超声波、气体模块；\n3️⃣ 核心概念一环扣一环：ADC、PWM、Wi-Fi、WebSocket、蓝牙全都带到；\n4️⃣ 场景挑的都是真好使的：Web 服务器、Blynk IoT、Telegram 通知都有现成的路子；\n5️⃣ Wokwi 仿真也支持，硬件还没买，浏览器里先过一遍没毛病。\n\nAdafruit、\nhttp://\nHackster.io，加上墨尔本 MicroPython 社区，都点过名推荐。\n🔗\nhttps://\ngithub.com/kritishmohapat\nra/100_Days_100_IoT_Projects\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/0xGky",
+      "https://t.co/c1eEtoTljF",
+      "https://t.co/q8ojZe0Xfe",
+      "https://github.com/kritishmohapatra/100_Days_100_IoT_Projects…",
+      "https://x.com/0xGky/status/2131169087267172372/photo/1",
+      "https://x.com/0xGky/status/2131169087267172372",
+      "https://x.com/0xGky/status/2131169087267172372/analytics",
+      "https://www.hackster.io/",
+      "https://github.com/kritishmohapatra/100_Days_100_IoT_Projects"
+    ],
+    "linked": [
+      "https://www.hackster.io/",
+      "https://github.com/kritishmohapatra/100_Days_100_IoT_Projects"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "kritishmohapatra/100_Days_100_IoT_Projects",
+      "description": "A 100-day challenge exploring IoT and embedded systems using ESP32, ESP8266, and Raspberry Pi Pico with MicroPython. Each day covers a new sensor or module with complete code, circuit diagram, and explanation.",
+      "diskUsage": 112068,
+      "isArchived": false,
+      "licenseInfo": null,
+      "nameWithOwner": "kritishmohapatra/100_Days_100_IoT_Projects",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 1688,
+      "readme_excerpt": "\n<p align=\"center\">\n  <img src=\"https://upload.wikimedia.org/wikipedia/commons/a/a7/MicroPython_new_logo.svg\" width=\"40\" style=\"filter: invert(100%);\" alt=\"White MicroPython Logo\"/>\n  <img src=\"https://upload.wikimedia.org/wikipedia/commons/4/4e/Micropython-logo.svg\" width=\"50\"/>\n  <img src=\"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg\" width=\"50\"/>\n  <img src=\"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg\" width=\"50\"/>\n  <img src=\"https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg\" width=\"50\"/>\n</p>\n\n\n# 100 Days 100 IoT Projects \n\nWelcome to my **100 Days 100 IoT Projects** repository!  \nThis repo showcases my journey of learning and implementing **IoT & Embedded Systems projects** using **ESP32, Raspberry Pi Pico**, and **MicroPython**.  \n\nEach project is designed to teach a specific concept, sensor, or IoT technique — from basic analog/digital readings to web-based dashboards.\n\n\n[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/kritish)\n---\n![MicroPython](https://img.shields.io/badge/MicroPython-000000?style=for-the-badge&logo=micropython&logoColor=white)\n![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)\n![ESP8266](https://img.shields.io/badge/ESP8266-000000?style=for-the-badge)\n![Raspberry Pi Pico](https://img.shields.io/badge/Raspberry%20Pi%20Pico-A22846?style=for-the-badge&logo=raspberrypi&logoColor=white)\n![GitHub stars](https://img.shields.io/github/stars/kritishmohapatra/100_Days_100_IoT_Projects?style=for-the-badge)\n![GitHub forks](https://img.shields.io/github/forks/kritishmohapatra/100_Days_100_IoT_Projects?style=for-the-badge)\n![GitHub issues](https://img.shields.io/github/issues/kritishmohapatra/100_Days_100_IoT_Projects?style=for-the-badge)\n\n\n![100 Days 100 IoT Projects Banner](IMAGES/banner.png)\n\n##  Recognition & Features \n[![Featured on Adafruit](https://img.shields.io/badge/Featured%20on-Adafruit%20Newsletter-000000?style=for-the-badge&logo=adafruit&logoColor=white)](https://blog.adafruit.com/2026/01/27/icymi-python-on-microcontrollers-newsletter-circuitpython2026-results-pico%E2%9A%A1flash-storage-shortages-spread-and-more-circuitpython-python-micropython-thepsf-raspberry_pi/)\n\n\n[![Featured on Hackster.io](https://img.shields.io/badge/Featured%20on-Hackster.io-2E9BE6?style=for-the-badge&logo=hackster&logoColor=white)](https://www.hackster.io/kritishmohapatra06norisk/100-days-100-iot-projects-with-micropython-7e3065)\n\n[![Featured at Melbourne MicroPython Meetup](https://img.shields.io/badge/Featured%20at-Melbourne%20MicroPython%20Meetup-FF6B35?style=for-the-badge&logo=python&logoColor=white)](https://melbournemicropythonmeetup.github.io/February-2026-Meetup/)\n\n[![Awesome](https://awesome.re/badge.svg)](https://github.com/phodal/awesome-iot)\n\n## Technologies, Boards & Tools Used\n\n###  Hardware\n- ESP32, ESP8266 (NodeMCU)\n- Raspberry Pi Pico / Pico W / Pico 2 W\n- XIAO ESP32-S3\n- Arduino (UNO / Nano)\n\n###  Programming & Platforms\n- MicroPython\n- Python (Tkinter, CustomTkinter, Matplotlib)\n- Arduino + Python (Serial, PyFirmata)\n\n###  Sensors & Modules\n- LDR, Potentiometer, DHT11\n- PIR, IR, Ultrasonic (HC-SR04)\n- Gas Sensors (MQ-4, MQ-7, MQ-135)\n- RTC (DS3231), TM1637, OLED, LCD\n- Relay, Servo, Touch Sensor\n\n###  Concepts Covered\n- ADC, PWM, GPIO\n- Wi-Fi, Web Server, WebSocket\n- Bluetooth, Blynk IoT\n- Data logging & visualization\n- Simulation-based testing\n\n\n---\n\n##  Project List\n| Day | Project | Board / Sensor | Description |\n|-----|----------|----------------|-------------|\n| 1 | [Auto Night Light](Auto_Night_Light_using_LDR_(ESP32_+_MicroPython)/README.md) | ESP32 + LDR | Automatic LED turns ON/OFF based on ambient light |\n| 2 | [Dimmer LED using Potentiometer](Dimmer_LED_using_Potentiometer_(MicroPython)/README.md) | ESP32 + Potentiometer | LED brightness controlled via potentiometer using ADC + PWM |\n| 3 | [DHT11 Temperature & Humidity Web Server](DHT11_Web_Server_using_ESP32_&_MicroPython/README.md) | ESP32 + DHT11 | Reads temperature & humidity and displays on a live web page |\n| 4 | [1-Digit Seven Segment Display](Single_Digit_Seven_Segment_Display_with_Raspberry_Pi-Pico_(MicroPython)/README.md) | Raspberry Pi Pico + 7-Segment | Displays numeric output using GPIO control |\n| 5 | [Mini Weather Station (DHT11 + LCD)](DHT11_LCD_Displa"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "基于MicroPython的100天物联网与嵌入式项目合集",
+    "title_en": "100 Days 100 IoT Projects with MicroPython",
+    "github_repo_slug": "kritishmohapatra/100_Days_100_IoT_Projects",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "kritishmohapatra/100_Days_100_IoT_Projects",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the kritishmohapatra/100_Days_100_IoT_Projects repository",
+      "Select a project directory from the 100-day project list (e.g., Auto_Night_Light_using_LDR_(ESP32_+_MicroPython))",
+      "Review the project README, circuit diagram, and MicroPython code",
+      "Run the MicroPython code on supported hardware (ESP32, ESP8266, Raspberry Pi Pico) or test via Wokwi simulation"
+    ],
+    "verification_goal_en": "Clone the repository locally, verify directory structure and README/circuit documentation presence, and run Python syntax checks on the MicroPython and Python scripts.",
+    "detected_requirements_en": [
+      "Git",
+      "Python 3 / MicroPython",
+      "ESP32, ESP8266, or Raspberry Pi Pico hardware (or Wokwi simulator for browser-based simulation)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 15
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3092,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.96,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.96,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.8,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.08,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.22,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.22,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.8
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.08
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.22
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.22
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

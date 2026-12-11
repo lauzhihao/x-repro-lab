@@ -1,0 +1,67 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个基于 MicroPython（辅以少量桌面 Python 伴侣脚本）的 100 天物联网与嵌入式实战合集，涵盖 ESP32、ESP8266 和树莓派 Pico 的传感器读取、网络通信与 Web 控制项目，帮助会 Python 的初学者零 C 语言门槛快速上手硬件开发。",
+  "summary_zh": "经完整拉取（111MB 压缩包 / 127MB 解压，耗时 13.02 秒）与静态及仿真运行实测，仓库确实完整兑现了 Day 1 至 Day 100 的全部项目索引与 100/100 有效根目录链接，98 个目录内置代码（共 170 个 .py 文件，0 个 .ino）、88 个附带本地电路图、14 个外链 Wokwi 在线仿真且抽检全部 HTTP 200。全量 Python 3.12 语法检查通过率达 99.41%（169/170），在硬件仿真垫片下 9/10 代表性项目可正常执行，包括实测 localhost HTTP 200（14.11 ms）与 RFC 6455 WebSocket 101 握手控制；但存在 1 处 ESP-NOW 十六进制转义语法错误、6 个项目未随目录打包外部传感器驱动以及部分脚本硬编码 Wi-Fi 凭据等可改进细节。",
+  "highlights": [
+    "目录与文档兑现度极高：Day 1–Day 100 全部 100 个项目目录与 README.md 索引无缺号、无断链（100/100），且每个子目录均独立附带 README.md 与 LICENSE。",
+    "高语法健康度与真实网络协议实现：169/170 个 .py 脚本通过 Python 3.12 ast/py_compile 检查（99.41%）；在仿真垫片下 Day 3 DHT11 Web Server 实测 14.11 ms 返回完整 1,758 字节 HTML（HTTP 200），Pico W WebSocket 项目实测完成 101 握手并响应掩码 ON/OFF 帧控制 GPIO。",
+    "常用驱动打包较友好：多数进阶项目已在 Main Files 中随附 BlynkLib.py、umqttsimple.py、hcsr04.py 或 mfrc522.py，降低初学者找库成本；5/5 抽检 Wokwi 在线仿真链接均可访问（HTTP 200）。"
+  ],
+  "metrics": [
+    {
+      "name": "仓库拉取与解压耗时 / 体积",
+      "claimed": "完整公开仓库可克隆",
+      "observed": "13.02 秒（13,023 ms），tarball 111MB / 解压后 127MB（104 个顶层条目）",
+      "note": "容器内缺少 git，改用 curl 下载 HEAD tarball 并解压"
+    },
+    {
+      "name": "项目数量与根目录索引完整性",
+      "claimed": "100 天 100 个物联网项目",
+      "observed": "100 个项目目录，Day 1–100 无缺号，根 README 链接 100/100 有效",
+      "note": "其中 2 个目录（microclawup、micropidash）为外链独立仓库的介绍页"
+    },
+    {
+      "name": "代码、电路图与 Wokwi 仿真覆盖",
+      "claimed": "代码、电路图和详细说明齐全并支持 Wokwi 仿真",
+      "observed": "100/100 含 README 与 LICENSE；98/100 含代码（170 个 .py，0 个 .ino）；88/100 含本地电路图；14/100 外链 Wokwi（5/5 抽检 HTTP 200）",
+      "note": "仓库内不含本地 diagram.json 或 wokwi.toml，Wokwi 工程托管在 wokwi.com"
+    },
+    {
+      "name": "全量 Python 语法通过率",
+      "claimed": "可直接上手运行的 MicroPython 项目",
+      "observed": "169 / 170（99.41%）通过 Python 3.12 ast.parse 与 py_compile",
+      "note": "唯一失败为 ESP8266 ESP-NOW sender.py 第 22 行 MAC 字节串无效 \\x 转义"
+    },
+    {
+      "name": "代表性项目硬件仿真与回环网络测试",
+      "claimed": "覆盖传感器、ADC/PWM、Web 服务器、WebSocket、BLE、Telegram 等场景",
+      "observed": "9 / 10 脚本正常跑通（耗时 0.13 ms – 14.11 ms）；DHT11 Web Server 实测 HTTP 200（14.11 ms）；Pico W WebSocket 实测 101 握手与 GPIO 切换",
+      "note": "1 个 Blynk+BMP180 项目因 BlynkLib.py 依赖 MicroPython 内置 const 及缺少 bmp180.py 在 CPython 垫片下报错"
+    }
+  ],
+  "gotchas": [
+    "ESP8266_LED_CONTROL_BY_PUSH_BUTTON_ESP_NOW/Main Files/sender.py 第 22 行存在真实的 SyntaxError（peer 字节串使用了单十六进制位 \\xf 和 \\xc），运行前需补全为两位十六进制或按实际接收端 MAC 修改；另有 4 个 RFID 项目的 mfrc522.py 存在 assert(...) 元组恒真警告。",
+    "并非 100 个项目全部包含本地代码与本地电路图：有 2 个目录仅作独立仓库（microclawup、micropidash）的说明跳转，12 个目录没有本地图片文件；Wokwi 仿真仅覆盖 14 个项目且均以外链形式存在（仓库内无 diagram.json / wokwi.toml）。",
+    "有 6 个项目导入了未随目录打包的第三方 MicroPython 驱动：5 个 OLED 项目需要自行安装 ssd1306.py，1 个气压监测项目需要 bmp180.py。",
+    "代码健壮性与凭据卫生存在小瑕疵：47 个配置 Wi-Fi 的脚本中有 33 个保留了非占位符 SSID，使用前必须手动替换为个人网络配置；此外 ESP32_IR_Sensor_Telegram_Alert 的主循环 sleep 误写在触发分支内，空闲时会持续空转占用 CPU。",
+    "部分网络脚本直接利用了 MicroPython 允许 socket.send(str) 发送字符串的特性，若要在桌面 CPython 环境中做本地单元测试需先将响应字符串编码为 bytes。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "本地 SSH agent 拒绝私钥签名（agent refused operation）导致远程节点连接失败",
+      "fix": "在 SSH 命令中添加 -o IdentityAgent=none -o IdentitiesOnly=yes -i ~/.ssh/id_rsa 绕过 agent 直连私钥",
+      "outcome": "成功建立至目标测试节点的免密 SSH 会话"
+    },
+    {
+      "issue": "local/claude-tokyo:ubuntu24 容器镜像内未安装 git 命令",
+      "fix": "改用容器内预装的 curl 拉取 GitHub HEAD.tar.gz 源码包并通过 tar 解压到工作目录",
+      "outcome": "13.02 秒内完整获取 111MB 源码归档并完成全部文件审计"
+    },
+    {
+      "issue": "MicroPython Web/WebSocket 脚本调用 socket.send(str) 在 CPython 3.12 仿真测试中阻塞/抛出 TypeError",
+      "fix": "在测试垫片 PatchedSocket.send/sendall 与 accept 包装器中按 MicroPython 语义自动将 str 进行 UTF-8 编码",
+      "outcome": "成功在本地回环端口完成 Day 3 HTTP 200 与 Pico W WebSocket 101 实测"
+    }
+  ]
+}
