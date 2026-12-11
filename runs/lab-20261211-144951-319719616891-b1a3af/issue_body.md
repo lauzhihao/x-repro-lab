@@ -310,3 +310,8 @@ No exact match for "how do commercial banks report deposits and borrowings" (14 
 - cite_check（PDF 引用定位核验）与 video_timeline / render_frame（精确视频帧提取）属于一次性 $29 的 anymd Pro 功能，免费核心版调用会返回提示引导升级
 - 复杂多栏税表（如 IRS form-w4.pdf）偶见跨行左栏标题被拆成多行表格单元格；epub-markitdown.epub 的 YAML frontmatter 中 chapters 字段重复输出了一次
 - MCP 的 inspect 工具入参 sources 需传入 {"path": "..."} 或 {"url": "..."} 对象数组，传裸字符串或 {"source": "..."} 会触发参数校验错误
+
+### 拟引用推文草稿
+> 给用 AI 读本地文件的兄弟安利 anymd，本地 Rust 工具把 PDF/Office 转成干净 Markdown，治好格式乱码和隐私外泄。批量转 14 份文档只要 205.2 毫秒几乎秒开，但高频用别走 npx（多 6.5 秒开销，原生仅 2 毫秒），扫描件 OCR 需另下约 2 GB 模型。
+> 
+> 完整实测数据和踩坑记录放评论区。
