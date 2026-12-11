@@ -1,0 +1,60 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "基于 Rust 原生实现的本地多格式文件转 Markdown CLI 与 MCP 服务器，无需 API Key 即可将 PDF、Office、EPUB、HTML/网页、图片及音视频元数据快速转换为面向 AI Agent 的结构化 Markdown 并支持跨文件检索。",
+  "summary_zh": "我们在隔离的 Ubuntu 24.04 x86_64 容器中实测了 SylphxAI/anymd v8.5.19 的 npx、本地 npm、PyPI wheel 及原生二进制运行表现。官方 14 份基准文档（共 1.07 MB）单次批量转换仅耗时 0.150 秒、峰值常驻内存约 33.2 MB，无边框 PDF 表格与多栏学术论文均能保持准确阅读顺序；本地 MCP stdio 服务可在无 API Key 下完整运行 outline、read、search 与 inspect（structure），并严格执行目录访问白名单隔离。",
+  "highlights": [
+    "官方 bench/files 全部 14 份文档（1.07 MB，含金融报表、无边框发票、学术论文、W4/W9 表单、Word、Excel、CSV、EPUB、HTML）单次 CLI 批量转换耗时仅 0.150 s（输出 257,972 字符，约 64.5k tokens），逐个进程串行调用总耗时 0.186 s，峰值 RSS 仅 33,964 KB。",
+    "原生 27 MB Rust 二进制冷启动仅 2.77–3.08 ms，PyPI Python 封装 anymd.convert() 转换 sample.pdf 耗时 5.09 ms，且支持按 token 预算分页（--max-tokens 与 cursor）、树/JSON 大纲及 BM25 跨文件检索。",
+    "无需 API Key 即可运行本地 MCP stdio 服务器（支持显式 mcp 子命令或管道 stdin 自动进入服务模式），initialize 握手耗时 3.06 ms，--allow-dir 路径沙箱对越权读取返回 -32602 明确拒绝。"
+  ],
+  "metrics": [
+    {
+      "name": "cli_batch_14_docs_single_call",
+      "claimed": "38 docs in 11.5 s (native Rust parallel conversion)",
+      "observed": "0.150 s for 14 official bench/files docs (1.07 MB, 257,972 chars)",
+      "note": "Invoking the installed 27 MB native Rust binary directly inside the 8-vCPU container"
+    },
+    {
+      "name": "cli_batch_14_docs_sequential_and_rss",
+      "claimed": "Fast low-overhead local binary",
+      "observed": "0.186 s total across 14 separate process invocations, peak RSS 33,964 KB (~33.2 MB)",
+      "note": "14/14 succeeded with exit code 0"
+    },
+    {
+      "name": "startup_npx_vs_native_binary",
+      "claimed": "Run via npx -y @sylphx/anymd or installed binary",
+      "observed": "npx -y --version took 5.314 s (cold) / 6.176 s (warm); npx -y single PDF took 1.950 s vs 5.56 ms native binary (2.77–3.08 ms --version)",
+      "note": "npx adds ~1.9–6.1 s Node/registry wrapper latency per CLI invocation"
+    },
+    {
+      "name": "mcp_stdio_handshake_and_tools",
+      "claimed": "Local MCP server on stdio without API key exposing outline, read, search, inspect",
+      "observed": "initialize 3.06 ms (native) / 1.520 s (bare npx piped stdin); tools/list 0.71 ms (4 tools); read 2.54 ms; outline 19.73 ms; search literal 84.22 ms / BM25 18.06 ms; inspect structure 16.05 ms",
+      "note": "Verified JSON-RPC 2.0 over stdio plus --allow-dir confinement (-32602 rejection)"
+    },
+    {
+      "name": "python_wheel_api_convert",
+      "claimed": "pip install anymd provides CLI and Python API",
+      "observed": "anymd-8.5.19 manylinux x86_64 wheel is 12.07 MB; anymd.convert(sample.pdf) took 5.09 ms",
+      "note": "Exposes convert, Document, exceptions, plus langchain and llamaindex modules"
+    }
+  ],
+  "gotchas": [
+    "频繁在 Shell 中直接运行 `npx -y @sylphx/anymd` 每次会引入约 1.95–6.18 秒的 Node/npm 包装开销，日常 CLI 使用建议全局安装或直接使用 pip/二进制；MCP 场景仅在客户端启动常驻进程时触发一次该开销。",
+    "开箱默认不包含 OCR 权重与音视频工具：系统未安装 tesseract 时扫描页 PDF 与图片仅输出占位提示或基础尺寸元信息，本地 doc-VLM OCR 需显式执行 `anymd setup ocr` 下载约 2 GB 模型，且每次转换 PDF/图片时即使未安装 tesseract 也会向 stderr 打印 OCR 提示。",
+    "部分复杂 HTML 表格（如官方基准中的 BLS Quick Facts 页面）左侧标签列可能解析为空单元格；另外 MCP 工具 `inspect` 的 `sources` 参数要求对象数组（含 path 字段）而非 `search` 所用的字符串数组，且 `cite_check` 与视频帧提取属于需 $29 一次性授权的 Pro 功能。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "预置容器 local/claude-tokyo:ubuntu24 未安装 git、npm 与 npx，且节点内置 Node 为 v18.19.1",
+      "fix": "通过 GitHub API 与归档压缩包拉取 SylphxAI/anymd 主分支源码及基准测试样本，并从官方源下载 Node v22.14.0 Linux x64 运行时解压到临时目录 /work/node22",
+      "outcome": "成功获取全部官方测试样本并正常执行 npx、npm install 与原生 Rust 二进制测试"
+    },
+    {
+      "issue": "容器 Python 3.12 缺少 ensurepip，且直接执行 get-pip.py 安装 pip 时超时阻塞超过 120 秒",
+      "fix": "终止阻塞进程并改用 curl 查询 PyPI JSON API，直接下载官方 anymd-8.5.19 manylinux x86_64 wheel 并解压测试",
+      "outcome": "成功验证 PyPI 分发包内容、内置 27.6 MB 二进制及 anymd.convert() Python 接口"
+    }
+  ]
+}
