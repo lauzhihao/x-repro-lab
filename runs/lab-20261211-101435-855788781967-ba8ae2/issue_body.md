@@ -306,3 +306,8 @@ ssh ubuntu-rtx5060 "docker rm -f xrl-lab-20261211-101435-855788781967-ba8ae2 2>/
 - 子智能体元文件（.meta.json）校验对字段名非常严格：若提示词未附完整 alias_hypotheses / new_entities 字段结构示例，子智能体可能输出不合规键名并被 merge_meta.py 隔离（Batch 1–2 共隔离 5 个；Batch 3 给出完整示例后 0 个隔离）。
 - 后期批次（如 Batch 3）新发现并合入 glossary.json 的术语（如 Katrina、New York、Brouwer）会使 run_state.py status 在全书首轮译完后将早期受影响分片标记为待选择性重译（本轮 9 个），需要额外一轮选择性重译或人工微调才能实现全书 100% 新词回溯对齐。
 - 对于使用内嵌 SVG（data:image/svg+xml）包裹封面图片的 EPUB（如 sleepy-hollow.epub），Calibre 重建输出 EPUB 时仅保留 238B 的 data-url-image.svg 而未自动嵌入原 244KB JPG 封面，需在请求 JSON 中显式指定 cover 路径。
+
+### 拟引用推文草稿
+> 给 Claude Code 装上它就能并发译整本外文书：21 段 8 并发 167 秒译完，术语库自动扩到 44 条不串名。不过无头 Linux 缺 libEGL.so.1 会卡住 DOCX/PDF，出 EPUB 和网页稳。
+> 
+> 完整实测数据和踩坑记录放评论区。
