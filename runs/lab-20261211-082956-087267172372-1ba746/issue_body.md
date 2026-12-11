@@ -177,3 +177,8 @@ remaining_containers:
 - 有 6 个项目导入了未随目录打包的第三方 MicroPython 驱动：5 个 OLED 项目需要自行安装 ssd1306.py，1 个气压监测项目需要 bmp180.py。
 - 代码健壮性与凭据卫生存在小瑕疵：47 个配置 Wi-Fi 的脚本中有 33 个保留了非占位符 SSID，使用前必须手动替换为个人网络配置；此外 ESP32_IR_Sensor_Telegram_Alert 的主循环 sleep 误写在触发分支内，空闲时会持续空转占用 CPU。
 - 部分网络脚本直接利用了 MicroPython 允许 socket.send(str) 发送字符串的特性，若要在桌面 CPython 环境中做本地单元测试需先将响应字符串编码为 bytes。
+
+### 拟引用推文草稿
+> 会 Python 想玩硬件的新手拿来就能练，不用啃 C 语言。100 天目录无缺号、169/170 脚本语法能过，WebSocket 控制也通；但 Wokwi 仅外链 14 个，6 个缺驱动，ESP-NOW 发送端有语法错，33 个得改 Wi-Fi。
+> 
+> 完整实测数据和踩坑记录放评论区。
