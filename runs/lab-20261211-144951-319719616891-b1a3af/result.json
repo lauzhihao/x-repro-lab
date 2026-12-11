@@ -1,0 +1,63 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "anymd 是一个纯本地运行的 Rust MCP 服务器与命令行工具，无需 API Key 即可将 PDF、Word、Excel、PPT、EPUB、网页及媒体字幕等多格式文件快速转为结构化 Markdown 并支持跨文件检索。",
+  "summary_zh": "在隔离的 Linux x64 容器中实测通过 npx 与 pip 两种方式成功安装并运行 anymd 8.5.19，完成对官方 14 份基准文档、在线 URL 与 stdio MCP 协议的端到端验证。原生 Rust 二进制批量转换 14 份多格式文件仅耗时 205.2 ms（平均约 14.7 ms/份），表格对齐、页码锚点、Token 预算与 cursor 分页、BM25 跨文件搜索及目录白名单均工作稳定；但图像/扫描件 OCR、音视频深度解析与引用核验依赖额外本地模型或 Pro 授权。",
+  "highlights": [
+    "27 MB 原生 Rust 二进制单次启动仅 2 ms，批量转换 14 份涵盖 PDF/DOCX/XLSX/EPUB/HTML/CSV 的官方基准文档总耗时 205.2 ms（14/14 成功，产出 255,637 字节 Markdown）",
+    "密集金融报表（22 页 fed-h8.pdf，82.5 ms）与无边框稀疏表格（invoice-borderless.pdf，5.6 ms）均能准确还原为 Markdown 管道表格，并附带 <!-- page N --> 页码锚点",
+    "MCP stdio 服务开箱可用，完整支持 outline、read（含 max_tokens 预算截断、cursor 分页续读与文件夹读取）、search（字面匹配与 BM25 降级检索）及 --allow-dir 路径隔离",
+    "anymd setup --client=cursor,claude-code,codex 一次命令即可为三大主流客户端生成标准 MCP 配置文件，且无需任何云端 API Key"
+  ],
+  "metrics": [
+    {
+      "name": "npx cold start (--version)",
+      "claimed": "One-command npx install and run",
+      "observed": "13.5 s (13535 ms) -> anymd 8.5.19",
+      "note": "Includes downloading @sylphx/anymd and native Linux x64 binary"
+    },
+    {
+      "name": "npx warm start vs native binary",
+      "claimed": "Fast Rust CLI",
+      "observed": "npx warm: 6508 ms; direct native binary: 2 ms; pip wheel install: 68.4 s",
+      "note": "npx wrapper adds ~6.5 s Node startup overhead per CLI invocation"
+    },
+    {
+      "name": "14-file multi-format batch conversion",
+      "claimed": "11.5 s for 38 benchmark docs (fast local conversion)",
+      "observed": "205.2 ms total for all 14 files in bench/files (14/14 ok, 255637 bytes)",
+      "note": "Includes 5 PDFs (up to 22 pages), 3 DOCX, 2 CSV, 2 XLSX, 1 EPUB, 1 HTML"
+    },
+    {
+      "name": "Single-file latency breakdown",
+      "claimed": "Clean Markdown for PDF/Office/EPUB/HTML/URL",
+      "observed": "paper-ulam.pdf: 53.4 ms; fed-h8.pdf: 82.5 ms; docx-hhs: 7.8 ms; slides.pptx: 3.0 ms; sheet-ers.xlsx: 4.4 ms; epub: 6.3 ms; https://example.com: 955.2 ms",
+      "note": "Measured locally via native anymd 8.5.19 binary inside container"
+    },
+    {
+      "name": "Token budget & MCP stdio suite",
+      "claimed": "Token budget control, cursor pagination, folder read, cross-file search, --allow-dir",
+      "observed": "max_tokens=1500 stopped at page 1 (2873 bytes) with cursor \"2\"; cursor continuation returned page 2 (3122 bytes); search found 10 literal hits & BM25 ranked fallback; --allow-dir returned -32602 outside boundary",
+      "note": "Verified over JSON-RPC 2.0 stdio against anymd mcp"
+    }
+  ],
+  "gotchas": [
+    "通过 npx -y @sylphx/anymd 直接作为命令行工具反复调用时每次有约 6.5 s 热启动包装开销（原生二进制仅 2 ms），高频 CLI 使用建议用 pip install anymd 或直接调用原生二进制",
+    "基础安装开箱不含扫描件/图片 OCR 与音视频流解析能力：OCR 需本机已装 tesseract 或执行 anymd setup ocr 下载约 2 GB 本地 doc-VLM 权重；音视频时长/内嵌字幕提取依赖系统 ffprobe/ffmpeg，本地语音转写需额外下载约 2.2 GB Qwen3-ASR 模型（但同目录 .srt 外挂字幕可无依赖直接提取）",
+    "cite_check（PDF 引用定位核验）与 video_timeline / render_frame（精确视频帧提取）属于一次性 $29 的 anymd Pro 功能，免费核心版调用会返回提示引导升级",
+    "复杂多栏税表（如 IRS form-w4.pdf）偶见跨行左栏标题被拆成多行表格单元格；epub-markitdown.epub 的 YAML frontmatter 中 chapters 字段重复输出了一次",
+    "MCP 的 inspect 工具入参 sources 需传入 {\"path\": \"...\"} 或 {\"url\": \"...\"} 对象数组，传裸字符串或 {\"source\": \"...\"} 会触发参数校验错误"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "local/claude-tokyo:ubuntu24 镜像内置 node v18.19.1 与 python3 3.12.3，但缺少 npm/npx 与 git",
+      "fix": "改用白名单镜像 node:22-slim 运行 npx 安装、setup 与 CLI 测试，并用 local/claude-tokyo:ubuntu24 中的 curl + tar 下载 GitHub main 分支归档替代 git clone",
+      "outcome": "成功完成 npx 冷/热启动、setup 配置生成及官方测试语料全量拉取"
+    },
+    {
+      "issue": "node:22-slim 与 python:3.12-slim 容器以 root 身份在挂载目录产生缓存文件，导致远端宿主机普通用户 rm -rf 报权限不足",
+      "fix": "使用同一挂载卷启动一次性 node:22-slim 容器从内部清理root属主子目录后，再删除宿主机临时目录",
+      "outcome": "远端临时目录与残留容器已全部清理干净"
+    }
+  ]
+}
