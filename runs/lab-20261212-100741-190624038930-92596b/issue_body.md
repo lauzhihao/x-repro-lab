@@ -248,3 +248,8 @@ CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
 - 默认并发 sweep-export 会自动启用多 worker（8 核容器下为 7 workers），内存峰值会升至 ~112 MiB；若需严格限制在 60 MiB 以内需显式传入 --workers 1。
 - zword-mcp 在 --tools compact 模式下仅暴露 22 个核心工具，诸如 diff_binaries 等扩展工具需通过 discover_tools / invoke_tool 间接调用，或启动时指定 --tools all；此外 CLI 子命令 zword inspect 不支持 --store 参数。
 - 当被调函数缺少显式原型时，反编译调用点可能保守推断出多余的寄存器参数（如 calc_checksum(rsi, v2, v1, rdi, v2)），但 Zword 会在输出中显式标注 /* arguments inferred */ 提示调用方。
+
+### 拟引用推文草稿
+> 给 AI 看二进制最怕又慢又吃内存，Zword 7.80s 反编译 2.1 万函数零失败，单核仅占 59.29 MiB。编译需 rustup 装 1.98+，限 60 MiB 内记得加 --workers 1。
+> 
+> 完整实测数据和踩坑记录放评论区。
