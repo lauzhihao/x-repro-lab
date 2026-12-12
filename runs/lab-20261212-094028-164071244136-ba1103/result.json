@@ -1,0 +1,72 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "这是一个面向 Claude Code、Codex、Cursor 等 Agent 的 MIT 开源技能包，不依赖生图模型即可纯靠代码生成立体书纸艺风格的 Three.js 三维场景、Canvas 2D 网页、交互小游戏及带程序化配乐的 MP4 视频。",
+  "summary_zh": "实测通过 npx skills add xikhar/papercraft 可一键将技能完整安装到本地 Agent 目录；自带秋天村庄 3D/2D 模板、WASD 行走控制、9:16 竖屏 MP4 与音频导出在本地无头 Chrome 下全部跑通，官方 17 项单元测试、28 项抠图测试与 34 项端到端浏览器测试均 100% 通过。进一步使用 Codex CLI 真实调用已安装技能从零生成火星穹顶与漫游车立体书场景，首次运行即零报错成功渲染（build 687 ms，112 个部件），measure.py 给出 17/20 项达标。",
+  "highlights": [
+    "官方测试与本地渲染全绿：tests/unit.mjs 17/17（0.46s）、tests/cutouts.py 28/28（12.20s）、tests/browser.py 34/34（276.77s）全部零报错通过。",
+    "自带 3D 模板开箱表现扎实：1600x900 构建耗时 5119 ms（425 个部件、1005 次程序化贴图绘制、363 张立起纸片），WASD 移动实测可用，9:16 Reel（1080x1920）90 帧 MP4 通过 WebCodecs 9.62s 编码并混入 48kHz 程序化纸声。",
+    "真实 Agent CLI 单轮生成即可运行：Codex CLI 耗时 320.75s（98,787 tokens）纯代码生成 423 行火星穹顶与六轮漫游车场景，capture.py 首次即以 687 ms 构建并零报错输出 100 张立起纸片。"
+  ],
+  "metrics": [
+    {
+      "name": "GitHub Stars & License",
+      "claimed": "MIT 开源，4400 多星",
+      "observed": "4429 stars, MIT License (commit 30e9aaf, v0.7.0)",
+      "note": "Verified via gh repo view"
+    },
+    {
+      "name": "npx skills add Install",
+      "claimed": "npx skills add xikhar/papercraft 一行装好",
+      "observed": "rc=0 in 194.22s (66 files, 6.3 MB copied to .claude/skills/papercraft)",
+      "note": "Tested project-scoped with --agent claude-code -y --copy"
+    },
+    {
+      "name": "Unit & Cutout Test Suites",
+      "claimed": "node tests/unit.mjs & python tests/cutouts.py",
+      "observed": "unit.mjs 17/17 PASS (0.46s); cutouts.py 28/28 PASS (12.20s)",
+      "note": "Executed on local Node v22.21.1 and Python 3.12 venv"
+    },
+    {
+      "name": "Browser End-to-End Test Suite",
+      "claimed": "tests/browser.py (~3 min)",
+      "observed": "34/34 checks PASS in 276.77s",
+      "note": "Covers 3D day/dusk/night look gates, 9:16 Reel, 2D template, WebCodecs vs PNG colour accuracy, film H.mixMood, and -16.0 LUFS audio mix"
+    },
+    {
+      "name": "3D Countryside Template (1600x900 & WASD)",
+      "claimed": "自带秋天村子模板可跑并用 WASD 走动",
+      "observed": "build 5119 ms, 425 pieces, 1005 prints, 363 standing cards; measure.py 20/20 PASS; KeyW+KeyD moved hero to [20.19, 0, -4.13]",
+      "note": "Zero page errors and zero hero card clipping"
+    },
+    {
+      "name": "9:16 Reel MP4 + Audio Capture",
+      "claimed": "capture.py --size reel 导出竖屏 MP4 与声音",
+      "observed": "1080x1920, 90 frames encoded via WebCodecs in 9.62s (9 fps), 6.07 MB H.264 + 48kHz stereo AAC (3.00s)",
+      "note": "Paper sound peak -37.5 dBFS, 86.9% energy below 1.5 kHz"
+    },
+    {
+      "name": "Agent CLI Generated Mars Diorama",
+      "claimed": "Agent 调用 skill 纯代码生成定制立体书场景",
+      "observed": "Codex CLI 320.75s (98,787 tokens) -> 423-line scene.js; capture.py build 687 ms, 112 pieces, 100 standing cards; measure.py 17 PASS, 3 WARN",
+      "note": "3 warnings reflect open Martian desert ground (barePct 72.4%, printDetail 0.055, localContrast 0.070) in single-shot generation"
+    }
+  ],
+  "gotchas": [
+    "HTML 模板与生成场景的 importmap 默认从 jsdelivr CDN 加载 three@0.187.0，纯离线浏览器环境无法直接运行，需提前本地化 Three.js。",
+    "仅在网页中预览无需 Python，但若要使用 capture.py / measure.py 截图、录制 MP4 与质量检查，需额外安装 Python 3 + Playwright + Chrome + numpy + Pillow + ffmpeg。",
+    "Agent 单轮生成（未跑 measure-and-critique 迭代）在空旷题材（如火星荒漠）下容易出现 barePct 偏高（72.4% vs 门限 <=58%），需按技能文档提示补充前景/中景碎石与细节纹理。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Default PyPI download of playwright==1.66.0 stalled at ~6-20 KB/s (7.94/46.59 MiB after ~4 min)",
+      "fix": "Cancelled stalled install and re-ran uv pip install against public Tsinghua PyPI mirror (https://pypi.tuna.tsinghua.edu.cn/simple)",
+      "outcome": "Resolved: installed playwright, numpy, pillow, and greenlet in 1.19s"
+    },
+    {
+      "issue": "claude -p failed with rc=1 (API Error: 403 Insufficient account balance)",
+      "fix": "Installed the cloned papercraft skill for Codex (--agent codex) and invoked codex exec --ephemeral --sandbox workspace-write",
+      "outcome": "Resolved: Codex CLI completed in 320.75s and generated a valid, error-free Mars dome diorama"
+    }
+  ]
+}
