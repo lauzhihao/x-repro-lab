@@ -1,0 +1,71 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_zh": "基于 Rust 编写的高速低内存二进制逆向工程与全量反编译引擎，为安全研究者与 AI Agent 提供面向二进制/固件/压缩包的类型化 C 伪代码生成、调用链分析、版本对比与原生 MCP 服务。",
+  "summary_zh": "在隔离的 Ubuntu 24.04 容器中从源码成功编译 zword 与 zword-mcp（Rust 1.98.1，耗时 3m26s），实测对 tar、bash、git、python3.12 共 21,063 个 stripped ELF x64 函数全量反编译仅用 7.80 秒且 0 失败；单核模式处理 12,252 函数的 python3.12 峰值内存为 59.29 MiB，默认 7 并发 worker 下耗时 3.33 秒（峰值 111.79 MiB）。输出明确区分 complete/partial 状态、inferred 推断标注与逐行机器码字节溯源，提取的 C 伪代码经 gcc -O2 无改写编译并 100% 通过输入一致性验证，stdio 与本地回环 Streamable HTTP 两种 MCP 传输及路径沙箱均工作正常。",
+  "highlights": [
+    "全量反编译速度与零失败率兑现宣称：默认 7 worker 下对 tar/bash/git/python3.12 共 21,063 个 stripped 函数全量反编译合计 7.80s、0 失败，其中 python3.12（12,252 函数）仅耗时 3.33s；单函数冷查询（find-function）仅 0.01s、峰值 23.13 MiB。",
+    "内存占用与可验证伪代码质量优异：--workers 1 运行 python3.12 峰值 RSS 为 59.29 MiB（符合 <60MB 宣称）；能自动恢复结构体偏移（如 struct s_12d0_1）且无 DAT_ 占位符，关键函数反编译结果可直接经 gcc -O2 重编译并通过 4/4 校验和与 21/21 分支测试。",
+    "原生 MCP 与安全隔离设计完善：zword-mcp 同时支持 stdio 与本地回环 Streamable HTTP（强制 Bearer 鉴权与 --import-root 路径越权拦截），compact 模式通过 22 个核心工具加 discover_tools/invoke_tool 按需扩展（实测成功执行 diff_binaries 识别 2 个变更函数）。"
+  ],
+  "metrics": [
+    {
+      "name": "全量反编译总速度（4 个 stripped ELF x64 样本，7 workers）",
+      "claimed": "18s 反编译 34,063 个函数（32 核环境，5 样本）",
+      "observed": "7.80s 反编译 21,063 个函数，0 失败（8 核容器）",
+      "note": "含 tar (1,043 函数 / 0.35s)、bash (2,800 / 1.03s)、git (4,968 / 3.09s)、python3.12 (12,252 / 3.33s)"
+    },
+    {
+      "name": "python3.12 (12,252 函数) 单样本反编译速度",
+      "claimed": "6.71s（README 基准表，32 核）",
+      "observed": "3.33s（7 workers）/ 19.89s（--workers 1）",
+      "note": "本地 Ubuntu 24.04 容器实测 stripped /usr/bin/python3.12，complete 11,113、partial 1,139、failed 0"
+    },
+    {
+      "name": "峰值内存占用（Peak RSS）",
+      "claimed": "< 60MB（单核基准）/ <= 76 MiB（0.2.1 单核）",
+      "observed": "59.29 MiB（--workers 1 跑 python3.12）；61.55–111.79 MiB（7 workers 并发）",
+      "note": "多核并发以少量内存换取数倍加速；单核模式下实测严格控制在 60 MiB 以内"
+    },
+    {
+      "name": "单次查询延迟（find-function / decompile）",
+      "claimed": "约 0.1s 返回首条答案",
+      "observed": "0.01s（tar 冷库 find-function 与热库 decompile --text）",
+      "note": "冷查询峰值 RSS 23.13 MiB，且自动从 __libc_start_main 推断出 stripped tar 的 main 函数"
+    },
+    {
+      "name": "反编译伪代码重编译执行一致率",
+      "claimed": "可重编译并与原二进制执行对照验证",
+      "observed": "25/25 全部通过（calc_checksum 4/4，dispatch_cmd 21/21）",
+      "note": "使用 gcc -O2 -Wall -Wextra 编译未修改逻辑体的反编译输出，0 警告 0 误差"
+    }
+  ],
+  "gotchas": [
+    "Cargo.toml 使用 Rust 2024 edition 并要求 rustc >= 1.98（rust-toolchain.toml 锁定 1.98.1），Ubuntu 24.04 默认 apt 中的 rustc 版本过低，必须通过 rustup 安装；完整 release 编译耗时约 3m26s 且峰值构建内存达 6.39 GiB。",
+    "默认并发 sweep-export 会自动启用多 worker（8 核容器下为 7 workers），内存峰值会升至 ~112 MiB；若需严格限制在 60 MiB 以内需显式传入 --workers 1。",
+    "zword-mcp 在 --tools compact 模式下仅暴露 22 个核心工具，诸如 diff_binaries 等扩展工具需通过 discover_tools / invoke_tool 间接调用，或启动时指定 --tools all；此外 CLI 子命令 zword inspect 不支持 --store 参数。",
+    "当被调函数缺少显式原型时，反编译调用点可能保守推断出多余的寄存器参数（如 calc_checksum(rsi, v2, v1, rdi, v2)），但 Zword 会在输出中显式标注 /* arguments inferred */ 提示调用方。"
+  ],
+  "self_healing_events": [
+    {
+      "issue": "ubuntu:24.04 容器在 --cap-drop=ALL 下直接运行 apt-get 因 /var/cache/apt/archives/partial 权限不足报错",
+      "fix": "在 /tmp/apt/partial 自建缓存目录并传入 -o APT::Sandbox::User=root -o Dir::Cache::archives=/tmp/apt",
+      "outcome": "成功安装 build-essential、git、python3、time 等系统工具"
+    },
+    {
+      "issue": "宿主机挂载目录 /work 属主为 uid 1000，容器内 root 在 --cap-drop=ALL 下无 CAP_DAC_OVERRIDE 权限写入",
+      "fix": "将克隆、构建与测试存储路径迁移至容器内部私有目录 /tmp/eval（store 目录均设置 chmod 700）",
+      "outcome": "构建与隐私权限检查全部正常通过，未修改任何宿主机目录权限"
+    },
+    {
+      "issue": "首次 git clone --depth 1 遭遇 GnuTLS recv error (-110) 连接异常中断",
+      "fix": "使用 git -c http.version=HTTP/1.1 clone --depth 1 重试克隆",
+      "outcome": "成功拉取仓库（commit 6770042）"
+    },
+    {
+      "issue": "初次 HTTP MCP 测试正则提取 stderr 随机 bearer token 失败导致 401",
+      "fix": "改用 zword-mcp 官方文档支持的 --http-token-file 参数（权限 0600 临时文件，测后即删且日志脱敏）",
+      "outcome": "成功验证未授权 401 拦截与授权后 HTTP 200 MCP 会话调用"
+    }
+  ]
+}
