@@ -268,3 +268,8 @@ codex exec --ephemeral --sandbox workspace-write \
 - HTML 模板与生成场景的 importmap 默认从 jsdelivr CDN 加载 three@0.187.0，纯离线浏览器环境无法直接运行，需提前本地化 Three.js。
 - 仅在网页中预览无需 Python，但若要使用 capture.py / measure.py 截图、录制 MP4 与质量检查，需额外安装 Python 3 + Playwright + Chrome + numpy + Pillow + ffmpeg。
 - Agent 单轮生成（未跑 measure-and-critique 迭代）在空旷题材（如火星荒漠）下容易出现 barePct 偏高（72.4% vs 门限 <=58%），需按技能文档提示补充前景/中景碎石与细节纹理。
+
+### 拟引用推文草稿
+> 给看腻渐变圆角的前端：装进 Codex，不用生图模型就能纯代码折出立体书风 3D 场景和视频。自带模板 9.6 秒导出带纸声 MP4，一轮也能生成 100 张纸片的火星漫游车；注意默认走 CDN 拉 Three.js 离线跑不了，空旷地形得补碎石。
+> 
+> 完整实测数据和踩坑记录放评论区。
