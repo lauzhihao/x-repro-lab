@@ -22,51 +22,52 @@ export function buildIssueMarkdown({ meta, jevData, planMd, executionMd, resultD
   const gate = jevData?.gate || {};
   const post = jevData?.post || {};
   const slots = gate.slots || [];
-  const postTitle = meta.title || f.title_zh || f.title_en || f.claimed_artifact || meta.run_id;
+  const postTitle = meta.title || f.title_en || f.title_zh || f.claimed_artifact || meta.run_id;
   const runUrlBase = `https://github.com/${repo}/blob/main/runs/${meta.run_id}`;
 
   const lines = [];
   lines.push(`# ${postTitle}`);
   lines.push('');
-  lines.push(`- **全局追踪 ID (\`run_id\`)**: \`${meta.run_id}\``);
-  lines.push(`- **当前终态**: \`${meta.status}\`（实测结论: \`${resultData?.verdict || meta.status}\`）`);
-  lines.push(`- **原帖链接**: ${post.url || meta.post_url || ''}`);
+  lines.push(`- **Run ID (\`run_id\`)**: \`${meta.run_id}\``);
+  lines.push(`- **Final Status**: \`${meta.status}\` (verdict: \`${resultData?.verdict || meta.status}\`)`);
+  lines.push(`- **Original Post**: ${post.url || meta.post_url || ''}`);
   const authorHandle = String(post.author || meta.post_author || '').replace(/^@/, '').trim();
-  lines.push(`- **原帖作者**: ${authorHandle ? `[@${authorHandle}](https://x.com/${authorHandle})` : 'unknown'}`);
-  lines.push(`- **原帖标题/主题**: ${postTitle}`);
-  lines.push(`- **执行节点**: \`${meta.node || f.proposed_node || 'ubuntu_rtx5060'}\``);
-  lines.push(`- **SLA 计时**: 决定引用 \`${meta.decided_at}\` -> 结束 \`${meta.finished_at}\`（耗时 **${meta.elapsed_minutes ?? '?'} 分钟** / 上限 ${meta.sla_minutes || 120} 分钟）`);
+  lines.push(`- **Author**: ${authorHandle ? `[@${authorHandle}](https://x.com/${authorHandle})` : 'unknown'}`);
+  lines.push(`- **Topic**: ${postTitle}`);
+  lines.push(`- **Execution Node**: \`${meta.node || f.proposed_node || 'ubuntu_rtx5060'}\``);
+  lines.push(`- **SLA Timing**: Decided \`${meta.decided_at}\` -> Finished \`${meta.finished_at}\` (**${meta.elapsed_minutes ?? '?'} min** / ${meta.sla_minutes || 120} min cap)`);
   lines.push('');
 
-  lines.push('## 一、JEV 立项判定（引用理由）');
+  lines.push('## 1. JEV Gate Decision');
   lines.push('');
-  lines.push(`- **裁决模型**: \`${gate.model || 'jev-1.14.0'}\` | **通过门槛**: 正向题 \`>= ${gate.yes_threshold ?? 0.7}\`，阻断题 \`<= ${gate.no_threshold ?? 0.3}\`（中间区 \`0.30~0.70\` 一律作罢）`);
-  lines.push(`- **最终结论**: \`${gate.verdict || 'GO'}\`（\`${gate.reason || ''}\`）`);
-  if (f.claimed_artifact) lines.push(`- **识别到的实测对象**: \`${f.claimed_artifact}\`（${f.artifact_type || 'unknown'}）`);
-  if (f.verification_goal_en) lines.push(`- **提炼验证目标**: ${f.verification_goal_en}`);
+  lines.push(`- **Model**: \`${gate.model || 'jev-1.14.0'}\` | **Thresholds**: positive \`>= ${gate.yes_threshold ?? 0.7}\`, blocker \`<= ${gate.no_threshold ?? 0.3}\` (unsure band \`0.30~0.70\` rejected)`);
+  lines.push(`- **Verdict**: \`${gate.verdict || 'GO'}\` (\`${gate.reason || ''}\`)`);
+  if (f.claimed_artifact) lines.push(`- **Target Artifact**: \`${f.claimed_artifact}\` (${f.artifact_type || 'unknown'})`);
+  if (f.verification_goal_en) lines.push(`- **Verification Goal**: ${f.verification_goal_en}`);
   lines.push('');
   if (slots.length) {
-    lines.push('| 编号 | 角色 | 判断题（中文摘要） | 选项判定标准 | 得分 | 结果 |');
-    lines.push('|:-----|:-----|:-------------------|:-------------|-----:|:-----|');
+    lines.push('| Slot | Role | Check | Threshold | Score | Result |');
+    lines.push('|:-----|:-----|:------|:----------|------:|:-------|');
     for (const s of slots) {
-      lines.push(`| \`${s.id}\` | ${s.role === 'positive' ? '正向立项' : '风险/成本阻断'} | ${s.label_zh} | ${s.expected} | ${s.score !== null ? s.score.toFixed(2) : 'null'} | ${s.passed ? 'PASS' : 'FAIL'} (${s.zone}) |`);
+      const checkDesc = String(s.question || s.label_zh || s.id).replace(/\|/g, '\\|');
+      lines.push(`| \`${s.id}\` | ${s.role === 'positive' ? 'Positive' : 'Blocker'} | ${checkDesc} | ${s.expected} | ${s.score !== null ? s.score.toFixed(2) : 'null'} | ${s.passed ? 'PASS' : 'FAIL'} (${s.zone}) |`);
     }
     lines.push('');
   }
 
-  lines.push('## 二、执行计划');
+  lines.push('## 2. Execution Plan');
   lines.push('');
-  lines.push((planMd || '（未生成独立计划，见下方执行记录）').trim());
+  lines.push((planMd || '(No standalone plan generated; see execution log below)').trim());
   lines.push('');
 
-  lines.push('## 三、执行过程与自愈记录');
+  lines.push('## 3. Execution Log & Self-Healing');
   lines.push('');
-  lines.push((executionMd || '（任务在产出完整执行记录前中止，请查看运行回放日志）').trim());
+  lines.push((executionMd || '(Run ended before a full execution log was written; see replay trace)').trim());
   lines.push('');
 
   const screenshots = meta.screenshots || [];
   if (screenshots.length) {
-    lines.push('### 实测截图');
+    lines.push('### Screenshots');
     lines.push('');
     for (const sc of screenshots) {
       lines.push(`![${sc}](${runUrlBase}/screenshots/${encodeURIComponent(sc)}?raw=1)`);
@@ -74,50 +75,51 @@ export function buildIssueMarkdown({ meta, jevData, planMd, executionMd, resultD
     lines.push('');
   }
 
-  lines.push(`- 完整全程回放日志: [events.jsonl](${runUrlBase}/events.jsonl)`);
+  lines.push(`- Full replay trace: [events.jsonl](${runUrlBase}/events.jsonl)`);
   lines.push('');
 
-  lines.push('## 四、执行结果与实测数据');
+  lines.push('## 4. Results & Benchmarks');
   lines.push('');
   if (resultData) {
-    if (resultData.what_it_does_zh) lines.push(`- **项目定位**: ${resultData.what_it_does_zh}`);
-    lines.push(`- **是否可成功部署运行**: \`${resultData.matches_claim === true ? '是（已跑通）' : resultData.matches_claim === false ? '否（存在偏差/未跑通）' : '未完成'}\``);
-    lines.push(`- **结果摘要**: ${resultData.summary_zh || resultData.summary || ''}`);
+    const overview = resultData.what_it_does_en || resultData.what_it_does_zh;
+    if (overview) lines.push(`- **Project Overview**: ${overview}`);
+    lines.push(`- **Reproducible / Runnable**: \`${resultData.matches_claim === true ? 'Yes (Verified)' : resultData.matches_claim === false ? 'No (Discrepancy / Failed)' : 'Incomplete'}\``);
+    lines.push(`- **Summary**: ${resultData.summary_en || resultData.summary_zh || resultData.summary || ''}`);
     if (Array.isArray(resultData.highlights) && resultData.highlights.length) {
       lines.push('');
-      lines.push('### 实测亮点');
+      lines.push('### Highlights');
       for (const h of resultData.highlights) lines.push(`- ${h}`);
     }
     if (Array.isArray(resultData.metrics) && resultData.metrics.length) {
       lines.push('');
-      lines.push('| 指标项 | 原帖声称 | 我方实测 | 备注 |');
-      lines.push('|:-------|:---------|:---------|:-----|');
+      lines.push('| Metric | Claimed | Observed | Notes |');
+      lines.push('|:-------|:--------|:---------|:------|');
       for (const m of resultData.metrics) {
         lines.push(`| ${m.name || ''} | ${m.claimed || '-'} | ${m.observed || '-'} | ${m.note || ''} |`);
       }
     }
     if (Array.isArray(resultData.self_healing_events) && resultData.self_healing_events.length) {
       lines.push('');
-      lines.push('### 自愈修复记录');
+      lines.push('### Self-Healing Fixes');
       for (const sh of resultData.self_healing_events) {
         lines.push(`- ${typeof sh === 'string' ? sh : `${sh.issue || ''}: ${sh.fix || ''} -> ${sh.outcome || ''}`}`);
       }
     }
     if (Array.isArray(resultData.gotchas) && resultData.gotchas.length) {
       lines.push('');
-      lines.push('### 上手提醒 / 踩坑点');
+      lines.push('### Setup Caveats & Gotchas');
       for (const g of resultData.gotchas) lines.push(`- ${g}`);
     }
-    const quoteBody = quoteDraftText || resultData.quote_candidate_zh || '';
+    const quoteBody = quoteDraftText || resultData.quote_candidate_en || resultData.quote_candidate_zh || '';
     if (quoteBody) {
       lines.push('');
-      lines.push('### 拟引用推文草稿');
+      lines.push('### Quote Tweet Draft');
       for (const l of String(quoteBody).split('\n')) {
         lines.push(`> ${l}`);
       }
     }
   } else {
-    lines.push(`- 任务以 \`${meta.status}\` 结束（原因: \`${meta.error || meta.cancel_reason || 'unknown'}\`），已执行无残留清理。`);
+    lines.push(`- Run ended with status \`${meta.status}\` (reason: \`${meta.error || meta.cancel_reason || 'unknown'}\`); sandbox cleaned with zero residue.`);
   }
 
   return lines.join('\n') + '\n';
@@ -168,7 +170,7 @@ export async function publishRun(runDir, { dry = false } = {}) {
   const bodyFile = path.join(runDir, 'issue_body.md');
   fs.writeFileSync(bodyFile, issueBody, 'utf8');
 
-  const safeTitle = sanitizeText(meta.title || jevData?.fact_card?.title_zh || jevData?.fact_card?.title_en || meta.run_id).replace(/\s+/g, ' ').trim().slice(0, 120);
+  const safeTitle = sanitizeText(meta.title || jevData?.fact_card?.title_en || jevData?.fact_card?.title_zh || meta.run_id).replace(/\s+/g, ' ').trim().slice(0, 120);
   const vLabel = verdictLabel(meta.status, resultData?.verdict);
   const labels = ['lab-run', vLabel];
   if (meta.node) labels.push(String(meta.node).replace(/_/g, '-'));

@@ -52,16 +52,16 @@ function buildOrchestratorPrompt({ runId, post, jevData, tmpWorkDir, tmpOutDir, 
     '',
     '## Required Output Artifacts (MUST write all to `' + tmpOutDir + '`)',
     `1. \`${tmpOutDir}/plan.md\`: Concise Markdown explaining which node/container/tools will be used, exact deployment/test steps, and expected observable behavior.`,
-    `2. \`${tmpOutDir}/execution.md\`: Detailed chronological execution log in Chinese (with fenced code blocks showing exact key commands and actual trimmed outputs, plus any self-healing steps taken; if on remote Linux, command + output text suffices since CLI has no GUI, and include screenshot paths if web/visual).`,
-    `3. \`${tmpOutDir}/result.json\`: Valid JSON matching (do NOT write quote tweets here; a separate writer drafts quotes later):`,
+    `2. \`${tmpOutDir}/execution.md\`: Detailed chronological execution log in clear technical English (with fenced code blocks showing exact key commands and actual trimmed outputs, plus any self-healing steps taken; if on remote Linux, command + output text suffices since CLI has no GUI, and include screenshot paths if web/visual).`,
+    `3. \`${tmpOutDir}/result.json\`: Valid JSON matching (write ALL text fields in concise technical English; do NOT write quote tweets here — a separate writer drafts quotes later):`,
     '{',
     '  "verdict": "verified_with_numbers | repro_with_gotcha | debunked | plain_pass | aborted",',
     '  "matches_claim": true,',
-    '  "what_it_does_zh": "1 concise sentence explaining what this open-source repo does and who it helps",',
-    '  "summary_zh": "2-3 sentences summarizing real deployment and execution results",',
-    '  "highlights": ["1-3 concrete positive findings, speeds, or developer-experience highlights observed"],',
+    '  "what_it_does_en": "1 concise English sentence explaining what this open-source repo does and who it helps",',
+    '  "summary_en": "2-3 concise English sentences summarizing real deployment and execution results",',
+    '  "highlights": ["1-3 concrete positive findings, speeds, or developer-experience highlights observed (English)"],',
     '  "metrics": [{ "name": "...", "claimed": "...", "observed": "...", "note": "..." }],',
-    '  "gotchas": ["concrete real edge case or setup tip observed"],',
+    '  "gotchas": ["concrete real edge case or setup tip observed (English)"],',
     '  "self_healing_events": [{ "issue": "...", "fix": "...", "outcome": "..." }]',
     '}',
     `4. Optional screenshots saved directly under \`${tmpOutDir}/screenshots/*.png\`.`,
@@ -84,7 +84,7 @@ export async function runLabWorker({ runId, post, jevData, decidedAt, skipExecut
     run_id: runId,
     status: 'running',
     node,
-    title: jevData.fact_card?.title_zh || jevData.fact_card?.title_en || post.title || runId,
+    title: jevData.fact_card?.title_en || jevData.fact_card?.title_zh || post.title || runId,
     post_url: post.url || '',
     post_author: post.author || '',
     decided_at: new Date(startMs).toISOString(),
@@ -130,7 +130,7 @@ export async function runLabWorker({ runId, post, jevData, decidedAt, skipExecut
     if (!skipExecute) {
       const remainingExecSec = Math.max(60, Math.min(execBudgetMin * 60, Math.floor((deadlineMs - Date.now() - 10 * 60_000) / 1000)));
       const prompt = buildOrchestratorPrompt({ runId, post, jevData, tmpWorkDir, tmpOutDir, local, execBudgetMin: Math.floor(remainingExecSec / 60) });
-      fs.writeFileSync(path.join(runDir, 'plan.md'), `（任务启动于 ${new Date().toISOString()}，节点 \`${node}\`，等待 Orchestrator 写入详细计划...）\n`, 'utf8');
+      fs.writeFileSync(path.join(runDir, 'plan.md'), `(Run started at ${new Date().toISOString()} on node \`${node}\`, waiting for orchestrator plan...)\n`, 'utf8');
 
       const msUntilSla = Math.max(1000, deadlineMs - Date.now() - 8 * 60_000);
       slaTimer = setTimeout(() => requestStop('timed_out'), msUntilSla);
