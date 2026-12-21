@@ -2,6 +2,7 @@
   "name": "x-repro-lab",
   "version": "0.1.0",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "JEV-gated reproducible verification ledger for technical X posts",
   "engines": {
