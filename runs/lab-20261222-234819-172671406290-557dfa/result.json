@@ -1,0 +1,90 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Humanoit is a browser-based Three.js 3D character editor that lets artists sculpt faces and bodies, dress fitted outfits, pose figures, and export rigged GLB or posed OBJ models locally.",
+  "summary_en": "Installed azakhary/humanoit v1.2.0 (commit ab8ca9c) inside a disposable node:22-slim container, ran npm ci (95.2 s) and SHA-256-verified setup:local (41.3 s, 83.52 MB downloaded), built and started the editor on localhost:5848 (18.8 s Vite build), and tested it end to end in desktop Chromium via ego-browser. Creating a New Project loaded 83.49 MB of character data in 2.31 s with zero console errors, interactive height/muscle/pose edits updated the 3D mesh and live body solver, and exports produced a valid 49.97 MB rigged GLB (342 joints, 26 embedded textures), a 65.23 MB posed OBJ (265,308 vertices, 457,880 faces), and an 8.7 KB measurements CSV.",
+  "highlights": [
+    "Cold browser load of a New Project fetched 11 character files (83.49 MB) in 2.31 s, rendered crisply in WebGL2 with zero console errors, and exposed 121 body sliders plus live clothing refitting and contrapposto posing.",
+    "Exported a valid glTF 2.0 rigged GLB (49.97 MB, 352 nodes, 8 meshes, 3 skins, 342 joints, 17 materials, 26 textures) in 3.02 s and a posed OBJ (65.23 MB, 265,308 vertices, 457,880 faces, 8 named objects) in 0.75 s.",
+    "Editing Height to 174 cm and Muscle definition to 55% physically drove the fitting solver, confirmed by the exported Measurements CSV (target 174 cm, fitted 173.993 cm, with sculpt 174.203 cm)."
+  ],
+  "metrics": [
+    {
+      "name": "Local character assets downloaded (setup:local)",
+      "claimed": "~83 MB",
+      "observed": "83,521,872 bytes (83.52 MB / 79.65 MiB) in 41.3 s",
+      "note": "7 CharacterRuntime files, 18 Materials files, plus 2 SHA-256 manifest files"
+    },
+    {
+      "name": "Browser cold load /character/ transfer",
+      "claimed": "~83 MB on first use",
+      "observed": "83,487,182 bytes across 11 requests in 2,309 ms",
+      "note": "Measured via PerformanceResourceTiming after clicking New Project in desktop Chromium"
+    },
+    {
+      "name": "Dependency install (npm ci)",
+      "claimed": "npm ci on Node 22.12+",
+      "observed": "95.15 s, 132 packages added, 0 vulnerabilities, 224 MB node_modules",
+      "note": "Executed on Node v22.23.5 inside node:22-slim"
+    },
+    {
+      "name": "Dev server build & start (npm run dev)",
+      "claimed": "Serves localhost:5848",
+      "observed": "Vite production build in 18.82 s (40 MB output/web); HTTP 200 on /, /editor, /character/manifest.json",
+      "note": "scripts/start-editor.mjs runs a full build before starting the static HTTP server"
+    },
+    {
+      "name": "Public test suite (npm run test:public)",
+      "claimed": "Runs without character files",
+      "observed": "332 passed, 10 skipped, 1 failed (5.25 s); licenses:check exit 0",
+      "note": "Single failure was package-audit.test.mjs calling git in minimal node:22-slim"
+    },
+    {
+      "name": "Rigged model export (GLB)",
+      "claimed": "GLB export supported",
+      "observed": "49,972,032 bytes in 3,017 ms (glTF v2, 8 meshes, 342 joints, 26 embedded images)",
+      "note": "Generator THREE.GLTFExporter r181; retains Epic Games copyright notice"
+    },
+    {
+      "name": "Surface model export (OBJ)",
+      "claimed": "OBJ export supported",
+      "observed": "65,228,163 bytes in 752 ms (265,308 vertices, 457,880 faces, 8 named objects)",
+      "note": "Includes body, eyes, brow hairs, lashes, teeth, shorts, and crop top"
+    }
+  ],
+  "gotchas": [
+    "Non-interactive setup:local refuses to download until --accept-terms is passed (acknowledging the Epic Games Unreal Engine EULA); in the browser, the first covered export also opens a mandatory Character package terms modal covering royalty obligations (subsequent exports do not re-prompt).",
+    "npm run dev runs a full Vite production build into output/web (40 MB, ~19 s) and serves static files strictly on loopback (ports 5848, 5850, or 5872) rather than running a hot-reload dev server.",
+    "The Vite build emits non-fatal warnings about mixed JSON import attributes on services/pack-files.json and a large main editor chunk (994 kB minified / 397 kB gzip).",
+    "One test in npm run test:public (tests/platform/package-audit.test.mjs) requires the git binary; 10 others skip when optional local fixtures or NumPy are absent.",
+    "Native features such as cloth simulation require the separate Companion process; local browser preview covers sculpting, dressing, posing, and exports without Companion.",
+    "The local /character/manifest.json lists 28 entries totaling 85.87 MB, while setup:local installs 25 model/material files (omitting layout.bin, studio/epic.ao, and studio/epic.skin)."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "node:22-slim lacked the git binary for cloning",
+      "fix": "Fetched the GitHub main commit metadata and codeload tarball directly via Node fetch and extracted to /work/humanoit",
+      "outcome": "Resolved; exact commit ab8ca9cfab35c1709d89a0311c297e76a0df8811 retrieved in 3.0 s"
+    },
+    {
+      "issue": "start-editor.mjs binds strictly to loopback inside the container",
+      "fix": "Ran a minimal in-container Node TCP relay (15848 -> 5848) mapped only to loopback on the remote host plus an SSH loopback tunnel to macOS",
+      "outcome": "Resolved; desktop Chromium reached http://localhost:5848/ with HTTP 200"
+    },
+    {
+      "issue": "Initial waitForFunction polled window.forma, which is undefined outside ?qa=1 mode",
+      "fix": "Switched readiness inspection to document.documentElement.dataset.ready, canvas presence, and PerformanceResourceTiming entries",
+      "outcome": "Resolved; confirmed ready=true and 11 character requests loaded cleanly"
+    },
+    {
+      "issue": "ego-browser page.screenshot() timed out after 15 s on the active WebGL2 editor tab",
+      "fix": "Used canvas.toDataURL('image/png') via page.evaluate() to capture the rendered WebGL2 frames",
+      "outcome": "Resolved; saved crisp 02-editor-canvas.png and 03-sculpted-posed.png images"
+    },
+    {
+      "issue": "First GLB download timed out awaiting the download event because of the Character package terms modal",
+      "fix": "Explicitly clicked 'I agree and download' on the open disclosure dialog before awaiting downloads",
+      "outcome": "Resolved; GLB, OBJ, and CSV all downloaded cleanly with zero console errors"
+    }
+  ]
+}

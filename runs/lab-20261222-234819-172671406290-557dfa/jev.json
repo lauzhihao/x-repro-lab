@@ -1,0 +1,249 @@
+{
+  "post": {
+    "url": "https://x.com/imsanzida/status/2135329172671406290",
+    "author": "imsanzida",
+    "datetime": "2026-12-22T10:58:41.000Z",
+    "text": "Incredible open source projects for creating and animating 3D characters \n\n 1. \nhttps://\ngithub.com/azakhary/human\noit\n… - Humanoit, sculpt faces and fit clothes right in your browser \n2. \nhttps://\ngithub.com/directed-games\n/charbaby\n… - charbaby, an experimental tool for turning reference photos into a rigged character\n 3. \nhttps://\ngithub.com/vibegameengine\n/mesh-2-hair\n… - Mesh2Hair, turn sculpted hair into individual strands 4. \nhttps://\ngithub.com/kevintngo/hand\ncraft\n… - Handcraft, 64 hand animations like catching a rope or drawing with a stylus\n\nFollow \n@imsanzida",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/imsanzida",
+      "https://t.co/h1ejjB4JLA",
+      "https://github.com/azakhary/humanoit…",
+      "https://t.co/UhCcZFhtai",
+      "https://github.com/directed-games/charbaby…",
+      "https://t.co/3AYJTf8KWX",
+      "https://github.com/vibegameengine/mesh-2-hair…",
+      "https://t.co/IBRlVG21OM",
+      "https://github.com/kevintngo/handcraft…",
+      "https://x.com/imsanzida/status/2135329172671406290",
+      "https://x.com/imsanzida/status/2135329172671406290/analytics",
+      "https://github.com/azakhary/humanoit",
+      "https://github.com/directed-games/charbaby",
+      "https://github.com/vibegameengine/mesh-2-hair"
+    ],
+    "linked": [
+      "https://github.com/azakhary/humanoit",
+      "https://github.com/directed-games/charbaby",
+      "https://github.com/vibegameengine/mesh-2-hair"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "azakhary/humanoit",
+      "description": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation.",
+      "diskUsage": 21099,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "azakhary/humanoit",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 6627,
+      "readme_excerpt": "<h1 align=\"center\">Humanoit</h1>\n\n<p align=\"center\">Shape, dress and animate 3D characters in your browser.</p>\n\n[![A character’s eyes follow the cursor in Humanoit’s eye motion editor](docs/images/eye-motion.webp)][demo]\n\n<div align=\"center\">\n\n**[▶ Watch the full demo (1:16)][demo]** · [Open the editor](https://humanoit.dev/)\n\n[![Code license MIT](https://img.shields.io/badge/code-MIT-388160?style=flat-square)](LICENSE)\n[![Editor built with Three.js](https://img.shields.io/badge/editor-Three.js-c47352?style=flat-square)](#your-first-character)\n[![Desktop Chrome and Edge](https://img.shields.io/badge/desktop-Chrome_%C2%B7_Edge-496eaa?style=flat-square)](#run-locally)\n[![Node.js 22.12 or newer](https://img.shields.io/badge/Node.js-22.12%2B-567846?style=flat-square)](#run-locally)\n[![GLB and OBJ export](https://img.shields.io/badge/export-GLB_%C2%B7_OBJ-82609d?style=flat-square)](#save-and-export)\n\n## Support Humanoit\n\n<a href=\"https://github.com/azakhary\"><img src=\"https://avatars.githubusercontent.com/u/2115888?v=4&amp;s=240\" width=\"120\" height=\"120\" alt=\"Avetis Zakharyan\"></a>\n\n**Hi, I’m Avetis. I built Humanoit myself.**\n\nIf it helps you, you can buy me a coffee to help cover server and token costs.<br>\nIt would mean a lot to me!\n\n### [☕ Buy me a coffee](https://humanoit.dev/donate)\n\n[Run locally](#run-locally) · [简体中文](docs/zh-CN.md) · [First character](#your-first-character) · [Editor guide](docs/editor.md) · [Export](#save-and-export) · [Contribute](CONTRIBUTING.md)\n\n</div>\n\n[demo]: https://video.twimg.com/amplify_video/2133211746189922305/vid/avc1/1920x1080/_6E1hlqokYXMovEn.mp4\n\n## Three creative workflows. One browser tab.\n\nThink of the body and face controls in **MetaHuman Creator**, the strand grooming tools in **Ornatrix** and the pattern-based clothing design in **Marvelous Designer**. Humanoit brings these workflows together in one open-source 3D editor.\n\nSculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew the panels together and simulate how the fabric drapes. Then change the character’s proportions and check the fit again without moving files between apps.\n\n**One character. One project. One editor.**\n\n<p align=\"center\">\n<a href=\"docs/images/iris.webp\"><img src=\"docs/images/iris.webp\" width=\"32%\" alt=\"A blue-grey iris, individual lashes and reflections along the lower eyelid\"></a>\n<a href=\"docs/images/ribbon.webp\"><img src=\"docs/images/ribbon.webp\" width=\"21.6%\" alt=\"A dark ribbon tied in a bow just above the knee\"></a>\n<a href=\"docs/images/stance.webp\"><img src=\"docs/images/stance.webp\" width=\"24%\" alt=\"A relaxed stance with one foot turned slightly outward and soft shadows on the floor\"></a>\n<a href=\"docs/images/tiptoe.webp\"><img src=\"docs/images/tiptoe.webp\" width=\"17.2%\" alt=\"Side view of a raised heel with the toes flexed against the floor\"></a>\n</p>\n\nThe local browser preview opens Petite in desktop Chrome or Edge without Companion. You choose where to save your projects. Native tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers) still use Companion.\n\n## Run locally\n\nUse **Node.js 22.12 or newer**. This preview needs a private asset directory. From the repository root, run\n\n```sh\nnpm ci\nnpm run setup:local\nnpm run dev\n```\n\n`npm run setup:local` asks where to save the character files, shows the publisher terms, downloads and checks the files after you agree, and sets `HUMANOIT_PREVIEW_HOME` in the ignored `.env.local` file. See [local setup](docs/local-setup.md).\n\nOpen [localhost:5848](http://localhost:5848/) and choose **New Project**. The browser downloads about 83 MB of character data on first use. Choose a Projects folder from **Open** or **Save As**.\n\n[First launch and troubleshooting](docs/editor.md#first-launch) · [System requirements](docs/packages.md#what-a-new-computer-still-needs) · [What runs locally](docs/companion.md#what-runs-where)\n\n## Your first character\n\nStart a new **Petite** project. In **Body → Params**, pin **Height** and adjust another measurement. Press <kbd>F</kbd> to frame the body, then hold <kbd>Alt</kbd> and drag to orbit. Each image below opens at full size.\n\nFor a stylized character, choose **Explore Templates → Anime**. The [illustrated character guide](docs/editor.md#start-with-anime) covers applying the body and face separately, fitting a drawing set and changing the renderer.\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"docs/images/face.webp\"><img src=\"docs/images/face.webp\" alt=\"Face sculpting landmar"
+    },
+    {
+      "slug": "directed-games/charbaby",
+      "description": "Local, headless image-to-3D realistic character creation engine for Three.js/WebGPU, Blender, and Unreal. MIT.",
+      "diskUsage": 19902,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "directed-games/charbaby",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 279,
+      "readme_excerpt": "# charbaby\n\n**charbaby** turns a set of reference photos into a rigged, textured, realistic 3D character. It runs locally and headless, the code is MIT, and the base meshes are CC0. Output targets are **Three.js / WebGPU**, **Blender / Cycles**, **Unreal Engine**, and **Directed Workbench**.\n\n> **Where it stands.** This is work in progress. Most stages are engineering-complete, but nothing has passed independent human visual review yet, and a fresh end-to-end build is the next item on the roadmap. See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the state of each goal. This repository starts from a single snapshot of the development tree; the earlier history is not published.\n\n## Getting Started\n\n### 1. What you need\n\n| Requirement | Notes |\n| :--- | :--- |\n| **Python 3.12+** | In a virtual environment at `.venv`. |\n| **Blender** | Developed against Blender 5.3. Found through `CHARBABY_BLENDER`, `BLENDER_BIN`, `PATH`, or the standard install folder. The default base mesh (`mpfb2_hd_v1`) needs the MPFB2 extension (`blender_org.mpfb`) installed in that Blender. |\n| **NVIDIA GPU with CUDA** | Used for the face fit and Marigold. The development machine has 24 GB of VRAM. `charbaby build --cpu-only` and `CHARBABY_FIT_DEVICE=cpu` give a slower CPU path. |\n| **Rust toolchain** (optional) | Builds the `charbaby_core` acceleration library. Without it charbaby falls back to NumPy. |\n\nDevelopment so far has been on Windows 11 in PowerShell. Commands below are shown for PowerShell and for macOS/Linux (bash/zsh); only the venv activation line differs. Expect rough edges on macOS and Linux (and tell me about them). Macs have no CUDA, so use the CPU path there (`--cpu-only`, see the table above).\n\n### 2. Install\n\n```powershell\n# Windows (PowerShell)\ngit clone https://github.com/directed-games/charbaby.git\ncd charbaby\npython -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\npython -m pip install -e \".[dev,gpu]\"\n```\n\n```bash\n# macOS / Linux (bash or zsh)\ngit clone https://github.com/directed-games/charbaby.git\ncd charbaby\npython3 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -e \".[dev,gpu]\"\n```\n\n`dev` brings pytest and Ruff. `gpu` brings PyTorch, diffusers, transformers, MediaPipe and trimesh, which a real build needs.\n\nOptional Rust core:\n\n```powershell\ncargo build --release --manifest-path rust/charbaby_core/Cargo.toml\n```\n\n### 3. Check the machine\n\n```powershell\ncharbaby doctor\n```\n\n`doctor` prints a JSON report. What to look at:\n\n- `blender` — a path, not `NOT FOUND`.\n- `mediapipe_model` — ships in the repository at `assets/face_landmarker.task`.\n- `cuda_available`, `vram_free_mb` — if CUDA is `false` on a machine with an NVIDIA card, install the CUDA build of PyTorch from pytorch.org.\n- `rust_core.loaded` — `false` is fine; it only means the NumPy fallback is in use.\n- `comfy_busy` — `true` means a local ComfyUI is using the GPU. Let it finish before a GPU build.\n- `workbench`, `jolteon` — sibling checkouts that `doctor` reports on. `NOT FOUND` does not stop a build.\n\nSettings you can override with environment variables:\n\n| Variable | Purpose |\n| :--- | :--- |\n| `CHARBABY_BLENDER` / `BLENDER_BIN` | Path to the Blender executable. |\n| `CHARBABY_MODELS_DIR` | Folder of locally cached models (a ComfyUI shared `models` folder or a Hugging Face hub cache). |\n| `CHARBABY_MP_MODEL` | Path to a MediaPipe FaceLandmarker `.task` file. |\n| `CHARBABY_RUST_LIB` / `CHARBABY_DISABLE_RUST=1` | Point at a built `charbaby_core` library, or turn it off. |\n| `CHARBABY_FIT_DEVICE=cpu\\|cuda` | Device for the face-fit optimization. |\n\n### 4. Build your first character\n\nPut your reference images (`.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`) in one folder. charbaby recognizes each view from its file name, so name them for what they show: `front.png`, `three_quarter_left.png`, `profile_left.png`, `back.png`. Front, three-quarter, profile and back are the four recommended views; ingest lists any it cannot find under `missing_recommended_views`. Eye close-ups (`left-eye.png`) and expressions (`smile.png`, `blink.png`) are used when present.\n\n```powershell\ncharbaby init out/demo path/to/refs --name demo\ncharbaby build out/demo --from ingest --to eval --pipe deterministic\ncharbaby deliver out/demo\n```\n\n- `init` writes the character recipe.\n- `build` runs the stages in order — `ingest`, `base`, `fit_face`, `skin`, `hair`, `eval` — into `00_ingest` … `05_eval` under the project folder. Use `--from` and `--to` to rerun only part of the range after a change.\n-"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "浏览器端开源3D角色塑形、服装与动画编辑器",
+    "title_en": "Open-source browser 3D character editor for sculpting, dressing, and animation",
+    "github_repo_slug": "azakhary/humanoit",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "azakhary/humanoit",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the repository and run `npm ci` from the repository root",
+      "Run `npm run setup:local` to configure the local asset directory in `.env.local` and download character files",
+      "Run `npm run dev` to start the local development server",
+      "Open http://localhost:5848/ in desktop Chrome or Edge and choose New Project"
+    ],
+    "verification_goal_en": "Clone the repository, install dependencies with npm ci, complete local setup, start the dev server on localhost:5848, and verify that a new character project loads and exports to GLB or OBJ.",
+    "detected_requirements_en": [
+      "Node.js 22.12 or newer",
+      "Desktop Chrome or Edge browser",
+      "Network access to download ~83 MB of character data on first use"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3015,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.89,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.28,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.89
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.28
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
