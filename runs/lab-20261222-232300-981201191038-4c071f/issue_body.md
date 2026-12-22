@@ -358,3 +358,8 @@ Removed the disposable container `xrl-lab-20261222-232300-981201191038-4c071f` a
 - `hyperframes doctor` flags `unzip` as missing and warns that FFmpeg versions other than `8.0.1` may differ on loudness numbers, though `browser ensure` still extracted Chrome and `ffmpeg-static 7.0.2` encoded H.264 MP4 cleanly.
 - The `hyperframes snapshot` timestamp flag is `--at 0.5,2.0,3.5` (not `--times`), and the default starter template loads GSAP `3.15.0` from jsDelivr CDN (consider vendoring locally for offline CI renders).
 - Animating SVG `<rect>` bars via CSS `transform-box: fill-box` + `scaleY` caused baseline overshoot/overlap in headless Chrome; animating SVG `attr: { y, height }` directly fixed both layout and contrast checks.
+
+### Quote Tweet Draft
+> For devs and AI agents turning plain HTML/CSS/JS into video without React, HyperFrames renders byte-identical 1080p MP4s locally at ~13.5-17.4 fps on 1 CPU worker. Note it requires Node >=22.19.
+> 
+> Full hands-on test log & gotchas in the reply below.

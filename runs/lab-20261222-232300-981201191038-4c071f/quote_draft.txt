@@ -1,0 +1,3 @@
+For devs and AI agents turning plain HTML/CSS/JS into video without React, HyperFrames renders byte-identical 1080p MP4s locally at ~13.5-17.4 fps on 1 CPU worker. Note it requires Node >=22.19.
+
+Full hands-on test log & gotchas in the reply below.
