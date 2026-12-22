@@ -380,3 +380,8 @@ Confirmed zero containers remain with `--filter label=xrl.run_id=lab-20261223-01
 - No `lake-manifest.json` is committed in the repo, so re-running `lake update` after a partial clone repeatedly triggers `git fetch --tags --force origin` on mathlib4, which easily times out on flaky GitHub connections.
 - VERIFY.md explicitly notes this public repository is a selected formalization subset (43 files covering core lemmas, own-target reversal, interval dominance, growth theorem core, four-cell arithmetic, and single-decision scoring); full Gaussian model reductions and probability constructions remain in the written proofs, and LaTeX rebuild requires CJKutf8/Arphic gbsn fonts.
 - No software license has been assigned in the repository yet (explicitly noted in VERIFY.md as a working paper).
+
+### Quote Tweet Draft
+> For researchers probing JEPA's limits for world models, this repo pairs a 158-page paper with 43 Lean 4.24.0 proof files compiling in 197s. Expect a 6.2 GB Mathlib cache and use python3 on Ubuntu.
+> 
+> Full hands-on test log & gotchas in the reply below.

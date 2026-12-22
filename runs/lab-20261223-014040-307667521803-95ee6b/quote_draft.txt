@@ -1,0 +1,3 @@
+For researchers probing JEPA's limits for world models, this repo pairs a 158-page paper with 43 Lean 4.24.0 proof files compiling in 197s. Expect a 6.2 GB Mathlib cache and use python3 on Ubuntu.
+
+Full hands-on test log & gotchas in the reply below.
