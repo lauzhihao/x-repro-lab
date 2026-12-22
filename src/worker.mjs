@@ -145,8 +145,8 @@ export async function runLabWorker({ runId, post, jevData, decidedAt, skipExecut
         {
           bin: SAGY,
           label: 'sagy',
-          model: 'gemini-4-hydrogen-high',
-          args: ['auto', '--model', 'gemini-4-hydrogen-high', '--dangerously-skip-permissions', '--disable-slash-commands', '--output-format', 'stream-json', '--print-timeout', `${remainingExecSec}s`, '-p', prompt],
+          model: 'Gemini Helium (High)',
+          args: ['auto', '--model', 'Gemini Helium (High)', '--dangerously-skip-permissions', '--disable-slash-commands', '--output-format', 'stream-json', '--print-timeout', `${remainingExecSec}s`, '-p', prompt],
         },
       ];
 

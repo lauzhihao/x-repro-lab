@@ -87,7 +87,7 @@ export function draftQuote({ post = {}, factCard = {}, resultData = {}, issueUrl
   const runModel = (promptText) => {
     const r = spawnSync(
       SAGY,
-      ['auto', '-p', promptText, '--model', 'gemini-4-hydrogen-medium', '--disable-slash-commands', '--print-timeout', '120s'],
+      ['auto', '-p', promptText, '--model', 'Gemini Helium (Medium)', '--disable-slash-commands', '--print-timeout', '120s'],
       { cwd: os.tmpdir(), env: proxyEnv(), encoding: 'utf8', timeout: 140000, maxBuffer: 4 * 1024 * 1024 }
     );
     if (r.error || r.status !== 0) {

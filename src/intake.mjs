@@ -242,7 +242,7 @@ export function extractFactCard(post, githubRepos = []) {
 
   const r = spawnSync(
     SAGY,
-    ['auto', '-p', prompt, '--model', 'gemini-4-hydrogen-low', '--disable-slash-commands', '--print-timeout', '180s'],
+    ['auto', '-p', prompt, '--model', 'Gemini Helium (Low)', '--disable-slash-commands', '--print-timeout', '180s'],
     { cwd: os.tmpdir(), env: proxyEnv(), encoding: 'utf8', timeout: 200000, maxBuffer: 8 * 1024 * 1024 }
   );
   if (r.error || r.status !== 0) {
