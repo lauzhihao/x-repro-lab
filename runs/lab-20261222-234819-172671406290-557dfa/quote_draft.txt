@@ -1,0 +1,3 @@
+Humanoit lets 3D artists sculpt, dress, and export rigged characters right in the browser. It loads 83.49 MB in 2.31 s and exports a 342-joint GLB in 3.02 s, though setup:local needs --accept-terms.
+
+Full hands-on test log & gotchas in the reply below.

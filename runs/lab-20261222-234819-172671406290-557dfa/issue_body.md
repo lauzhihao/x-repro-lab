@@ -247,3 +247,8 @@ Local Node validation confirmed:
 - One test in npm run test:public (tests/platform/package-audit.test.mjs) requires the git binary; 10 others skip when optional local fixtures or NumPy are absent.
 - Native features such as cloth simulation require the separate Companion process; local browser preview covers sculpting, dressing, posing, and exports without Companion.
 - The local /character/manifest.json lists 28 entries totaling 85.87 MB, while setup:local installs 25 model/material files (omitting layout.bin, studio/epic.ao, and studio/epic.skin).
+
+### Quote Tweet Draft
+> Humanoit lets 3D artists sculpt, dress, and export rigged characters right in the browser. It loads 83.49 MB in 2.31 s and exports a 342-joint GLB in 3.02 s, though setup:local needs --accept-terms.
+> 
+> Full hands-on test log & gotchas in the reply below.
