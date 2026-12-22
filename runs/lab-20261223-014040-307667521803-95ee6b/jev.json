@@ -1,0 +1,228 @@
+{
+  "post": {
+    "url": "https://x.com/SteinsCTH/status/2135233307667521803",
+    "author": "SteinsCTH",
+    "datetime": "2026-12-22T04:37:45.000Z",
+    "text": "I don’t believe JEPA alone is the right foundation for general-purpose world models.\n\nWe wrote 158 pages of mathematics explaining why. 🔗 \nhttps://\ngithub.com/jsmy-CTH/predi\nctive-representations\n…\n\nToday, we’re releasing our theoretical findings on JEPA.\n\nOne of the most counterintuitive results, even to me, is this:\n\nEven a globally optimal JEPA encoder can be outperformed by another encoder at predicting its OWN future representations.\n\nSame input information.\nSame representation width.\nBoth with optimal affine predictors.\nEven when arbitrary nonlinear encoders are allowed.\nAnd this is just the beginning.\n\n━━━━━━━━━━━━━━━━━━\n\n10 QUESTIONS FOR JEPA\n\n01 — Can JEPA best predict its own future representations?\n\nNo.\n\nA single competing encoder can outperform every global optimum on its own prediction target.\n\n02 — Can JEPA distinguish the future from the past?\n\nNo.\n\nReversing time can preserve every shared affine self-prediction score while completely reversing external prediction rankings.\n\n03 — Can probabilistic prediction fix this?\n\nNo.\n\nEven with exact conditional distributions, self-prediction and external prediction performance can move in opposite directions.\n\n04 — Does freezing the target encoder guarantee useful representations?\n\nNo.\n\nWe derive necessary and sufficient conditions for preserving optimal task predictions. Freezing alone is insufficient.\n\n05 — Can scaling save JEPA?\n\nNot in general.\n\nThis is probably one of our most important findings.\n\nWe construct a growing family of environments where every globally optimal representation achieves exactly:\n\n50% accuracy.\n\nOn every designated binary task.\nAt every representation width.\nEven at the global optimum.\n\nExactly as good as random guessing.\n\n06 — If a representation capable of solving every task exists, must a JEPA optimum solve them all?\n\nNo.\nOne representation can pass every test while every global optimum fails all of them.\n\n07 — Can more powerful neural networks solve these problems?\n\nNo, not necessarily.\n\nOur counterexamples already allow arbitrary measurable, centered, whitened encoders of fixed width.\n\nA function space far broader than conventional neural networks.\n\n08 — Can auxiliary objectives reliably repair JEPA?\n\nNo.\n\nSome auxiliary objectives fail regardless of their weight.\n\nOthers can improve one capability while actively harming another.\n\n09 — Do high average benchmark scores imply general-purpose capability?\n\nNo.\n\nIdentical average task pass rates can correspond to exponentially different probabilities of satisfying all tasks simultaneously.\n\n10 — Does action conditioning guarantee a reliable world model for robotics?\n\nNo.\n\nA fundamental mathematical gap remains between prediction and decision-making.\n\nWe investigate precisely when prediction errors can translate into control guarantees.\n\n━━━━━━━━━━━━━━━━━━\n\nTHE MATHEMATICS\n\nTo investigate these questions, we drew upon:\n\n• Measure & Probability Theory\n• Infinite-Dimensional Hilbert Spaces\n• Spectral & Operator Theory\n• Multivariate Hermite Expansions\n• Grassmann Manifolds\n• Riemannian Geometry\n• Nonsmooth Variational Analysis\n• Joint Numerical Ranges\n• Convex Analysis\n• Matrix Perturbation Theory\n• Lean 4 Formal Verification\n\nThe result:\n\n→ 158 pages of mathematical research\n→ 145 appendix statements with proofs\n→ 43 publicly available Lean source files\n→ 2 open mathematical conjectures\n\n━━━━━━━━━━━━━━━━━━\n\nMY THOUGHTS ON JEPA AND ROBOTICS\n\nI believe JEPA faces a fundamental problem.\n\nThe most predictable information in the world may have very little to do with the information an intelligent agent needs to understand the world and make decisions.\n\nSo why do some JEPA-based approaches appear to work reasonably well in robotics?\nI suspect there is an illusion here.\n• Relatively stable environments\n• Limited external disturbances\n• Short prediction horizons\n• Manually provided intermediate goals\n• Continuous closed-loop corrections\n\nAll of these can substantially reduce the demands placed on a world model. We may be mistaking the success of an entire system under specific conditions for evidence of general world understanding.\n\nOur results do not imply that JEPA fails everywhere.\nIn fact, we also characterize conditions under which predictive learning succeeds. But one distinction is particularly important.\n\nPredictability.\nTask relevance.\nDecision value.\n\nThese are three fundamentally different mathematical objects.\nAnd the gaps between them may not be bridged by scaling alone.\nThis is why I remain deeply skeptical of relying solely on JEPA as the foundation for general-purpose world models.\nWe need to move beyond JEPA and explore a much broader landscape of representation learning paradigms.\n\n━━━━━━━━━━━━━━━━━━\n\n📄 What Does a Predictive Objective Select?\n\nWhy JEPA Alone May Not Be Enough for General-Purpose World Models\n\nThe first paper in our research series, Learning by Prediction.\n\nThe paper, mathematical proofs, Lean formalizations, open conjectures and proposed community experiments are publicly available.\n\nI particularly welcome researchers who disagree with our conclusions to challenge them.\n\n#JEPA #WorldModels #EmbodiedAI #MachineLearning #Robotics \n@ylecun\n \n@randall_balestr",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/SteinsCTH",
+      "https://t.co/YF0jRfKFXq",
+      "https://github.com/jsmy-CTH/predictive-representations…",
+      "https://x.com/hashtag/JEPA?src=hashtag_click",
+      "https://x.com/hashtag/WorldModels?src=hashtag_click",
+      "https://x.com/hashtag/EmbodiedAI?src=hashtag_click",
+      "https://x.com/hashtag/MachineLearning?src=hashtag_click",
+      "https://x.com/hashtag/Robotics?src=hashtag_click",
+      "https://x.com/ylecun",
+      "https://x.com/randall_balestr",
+      "https://t.co/a2WEHAC7iA",
+      "来自github.com",
+      "https://x.com/SteinsCTH/status/2135233307667521803/history",
+      "https://x.com/SteinsCTH/status/2135233307667521803/analytics",
+      "https://x.com/SteinsCTH/status/2135233307667521803/quotes",
+      "https://github.com/jsmy-CTH/predictive-representations"
+    ],
+    "linked": [
+      "https://github.com/jsmy-CTH/predictive-representations",
+      "https://github.com/jsmy-CTH/predictive-representations"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "jsmy-CTH/predictive-representations",
+      "description": "Learning by Prediction · What Does a Predictive Objective Select? Theory, Lean 4 proofs and open questions about JEPA and world models.",
+      "diskUsage": 2448,
+      "isArchived": false,
+      "licenseInfo": null,
+      "nameWithOwner": "jsmy-CTH/predictive-representations",
+      "primaryLanguage": {
+        "name": "TeX"
+      },
+      "stargazerCount": 37,
+      "readme_excerpt": "# Learning by Prediction\n\n[中文](README.zh.md) · [Read Paper I](papers/I/paper.pdf) · [Ten questions](#ten-questions-jepa-must-answer) · [Lean 4](VERIFY.md) · [Open problems](questions/README.md)\n\n## Can JEPA lose at its own game?\n\n**Yes. In a stationary Gaussian model, a rival can predict the winner’s own future features more accurately, even when the winner achieves the lowest possible shared JEPA loss.**\n\nTwo encoders, A and B, see the same input and produce the same number of features. First, each predicts its own future features. B wins. Now ask both to predict B’s future features. Who wins?\n\n![B beats A on self-prediction. With B’s future features fixed as the common target, A beats B.](figures/targets.svg)\n\nRead the first letter as the encoder of the present and the second as the encoder of the future. Lower error wins.\n\n$$\nL_{AB}<L_{BB}<L_{AA}<L_{BA}\n$$\n\nA wins on **either** fixed target. We never had to introduce an external task to reverse the ranking.\n\n[Corollary 4.3 · p. 12](papers/I/paper.pdf#page=12) · [Written proof](papers/I/main/global-I.tex#L78) · [Lean proof of the central comparison](proofs/PaperI/Shared/Own169.lean#L82)\n\n<details>\n<summary><strong>What does “global” mean here?</strong></summary>\n\nPaper I studies a shared-encoder version of Joint Embedding Predictive Architecture (JEPA). The same encoder describes the present and the future. For each pair we separately fit the best affine predictor under squared loss.\n\nIn a stationary Gaussian family satisfying [two strict spectral inequalities](papers/I/main/global-I.tex#L21), B can be **any** global minimizer over all measurable, centered, whitened encoders of a given width. The same A beats every such B on B’s target. For these encoders the conditional means are affine, so more expressive prediction heads cannot improve the four scores.\n\nThis result rules out a guarantee based on the loss alone. How often trained networks exhibit this reversal is an [empirical question](COMMUNITY.md).\n\n</details>\n\n### Can JEPA scale its way out?\n\nIn a fixed world, enough width can protect every task. But suppose each new feature comes with one new task signal and one new background signal that is easier to predict. In that Gaussian family, **every optimum stays at chance on every task, at every width**.\n\n![In a fixed world all tasks pass once width reaches R plus m. In a growing world every optimum stays at chance.](figures/width.svg)\n\nIn the fixed Gaussian world, *R* counts background modes that outrank the *m* task coordinates. We exclude ties between the two blocks in this case. Tasks ask for the signs of future coordinates. The comparison holds at a fixed, attainable accuracy threshold. Width counts output features. The result makes no prediction about scaling training compute.\n\n[Two scaling regimes · pp. 16–17](papers/I/paper.pdf#page=16) · [Exact hypotheses](papers/I/main/scaling.tex) · [What the Lean proof covers](VERIFY.md#questions-5-and-8)\n\n## One model. Many tasks. Finite resources.\n\nImagine a robot that must spot a slipping cup, predict its trajectory and catch it. Three checkpoints each pass one test. Which one would you put on the robot?\n\nThis series asks how likely a learning algorithm is to deliver **one model that meets every requirement** under a fixed resource budget.\n\n$$\n\\sup_{\\mathcal A\\in\\mathfrak A(B)}\n\\Pr\\!\\left[\\bigcap_{j=1}^{m}\n\\{R_j(\\widehat f_{\\mathcal A})\\leq\\tau_j\\}\\right]\n$$\n\nBudget *B* limits the learning procedures we can use. Each procedure returns one model with a set of readouts that can run together. Each task has a risk limit. The probability covers the specified randomness in data and learning. This is the series goal. Paper I studies what the objective selects before asking how often training gets there.\n\n![Four research questions. What wins, can training reach it, what survives and what did prediction add?](figures/series.svg)\n\n**I** is available below. **II–IV** are research directions. Can a training run reach a useful solution within budget? Which capabilities remain at deployment? What advantage does prediction give over alternatives with the same information and resources?\n\n## Paper I · What Does a Predictive Objective Select?\n\n*Why JEPA Alone May Not Be Enough for General-Purpose World Models*\n\n**Tianhao (Steins) Chen 陈添豪** · **PearsEVO 梨刻进化** · December 2026\n\n[Full paper and appendices](papers/I/paper.pdf) · [Reader’s guide](papers/I/README.md) · [LaTeX](papers/I/paper.tex) · [References](papers/I/references.bib)\n\n#"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "JEPA预测表征理论论文与Lean 4证明库",
+    "title_en": "Theory and Lean 4 proofs on JEPA predictive representations",
+    "github_repo_slug": "jsmy-CTH/predictive-representations",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "jsmy-CTH/predictive-representations",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the repository jsmy-CTH/predictive-representations from GitHub.",
+      "Read the verification instructions in VERIFY.md for checking the Lean 4 proofs.",
+      "Verify the Lean 4 proof files in the repository, including proofs/PaperI/Shared/Own169.lean.",
+      "Inspect Paper I sources and artifacts under papers/I/ (paper.pdf, paper.tex, README.md, references.bib) and figures/."
+    ],
+    "verification_goal_en": "Clone jsmy-CTH/predictive-representations, follow VERIFY.md to type-check and verify the Lean 4 proofs (including proofs/PaperI/Shared/Own169.lean), and confirm the Paper I PDF, LaTeX source files, and documentation are present and complete.",
+    "detected_requirements_en": [
+      "Git",
+      "Lean 4 toolchain (as specified in VERIFY.md)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3045,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.9,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.08,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.09,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.9
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.08
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.09
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

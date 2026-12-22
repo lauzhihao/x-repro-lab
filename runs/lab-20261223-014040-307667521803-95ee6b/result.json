@@ -1,0 +1,89 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Publishes Paper I (158 pages) on theoretical limitations of JEPA predictive objectives for world models alongside catalog indices, Python integrity checkers, 43 Lean 4.24.0 proof files, and 2 formalized open conjectures.",
+  "summary_en": "Cloned jsmy-CTH/predictive-representations (commit f194db5) inside an isolated Ubuntu 24.04 container, verified all Paper I PDF/LaTeX/figure/catalog artifacts and Python checks, installed Lean 4.24.0 with 7,335 cached Mathlib files (6.2 GB), and compiled all 43 proof files plus questions/Open172.lean under -DwarningAsError=true. Every single verification suite exited 0, confirming 265 audited declarations across the 43 proof files depend only on the standard Lean axioms (propext, Classical.choice, Quot.sound) with zero sorry/admit/axiom/unsafe/native_decide hits.",
+  "highlights": [
+    "All 43 tracked Lean 4.24.0 proof files (including Own169.lean, Interval165.lean, Growth170.lean, FixedTarget, FourCells, and PlanScores) compiled cleanly under -DwarningAsError=true in 197s total (30s FixedTarget, 6s FourCells, 159s Shared, 2s PlanScores).",
+    "Independent regex scan found 0 occurrences of sorry, admit, axiom, unsafe, native_decide, or partial across proofs/, and all 265 audited declarations plus the 2 open conjectures use only propext, Classical.choice, and Quot.sound.",
+    "Catalog and hash lock verification (check_catalog.py and check_lock.py against pinned Mathlib commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7 and all 8 dependency revisions) passed with exact matches; Mathlib cache (7,335 files) downloaded in 62s and unpacked in 5.4s."
+  ],
+  "metrics": [
+    {
+      "name": "Paper I PDF pages",
+      "claimed": "158",
+      "observed": "158",
+      "note": "Verified via pdfinfo on papers/I/paper.pdf (plus theory.pdf: 8 pages, discussion-preview.pdf: 2 pages)"
+    },
+    {
+      "name": "Appendix statements in catalog",
+      "claimed": "145",
+      "observed": "145",
+      "note": "Data rows in catalog/statements.tsv (excluding header); 49 entries in catalog/appendices.tsv"
+    },
+    {
+      "name": "Tracked Lean 4 proof files",
+      "claimed": "43",
+      "observed": "43",
+      "note": "8 FixedTarget + 34 Shared + 1 PlanScores.lean; all matched SHA-256 hashes in lean-dependencies.json"
+    },
+    {
+      "name": "Open mathematical conjectures",
+      "claimed": "2",
+      "observed": "2",
+      "note": "Open172.CompressionGap and Open172.JointPrice type-checked as Prop in 2s with no proofs"
+    },
+    {
+      "name": "Shared-code axiom reports",
+      "claimed": "223 declarations across 34 files",
+      "observed": "223 declarations across 34 files",
+      "note": "check_shared.py passed in 159s (exit 0); includes Own169.lean (3 reports), Interval165.lean (4), Growth170.lean (2), Final6.lean (2)"
+    },
+    {
+      "name": "FixedTarget + FourCells + PlanScores axiom reports",
+      "claimed": "6 PlanScores reports; FixedTarget & FourCells verified",
+      "observed": "42 reports (32 FixedTarget + 4 FourCells + 6 PlanScores)",
+      "note": "30s + 6s + 2s under -DwarningAsError=true; standard axioms only (265 total across all 43 proof files)"
+    },
+    {
+      "name": "Repository clone & size",
+      "claimed": "N/A",
+      "observed": "2s clone, 6.4 MB repo (6.2 GB .lake with Mathlib cache)",
+      "note": "Commit f194db5e445718a02d89e164c0434bbf58a406f0"
+    },
+    {
+      "name": "Mathlib cache download & unpack",
+      "claimed": "N/A (fresh workflow noted untested in VERIFY.md)",
+      "observed": "7,335 files in 62s (unpacked in 5,380 ms)",
+      "note": "Lean 4.24.0 toolchain installed in 128s; ProofWidgets cloud release fetched in 19s"
+    }
+  ],
+  "gotchas": [
+    "VERIFY.md examples invoke `python`, which is missing on stock Ubuntu 24.04; use `python3` (3.12.3 works cleanly).",
+    "No `lake-manifest.json` is committed in the repo, so re-running `lake update` after a partial clone repeatedly triggers `git fetch --tags --force origin` on mathlib4, which easily times out on flaky GitHub connections.",
+    "VERIFY.md explicitly notes this public repository is a selected formalization subset (43 files covering core lemmas, own-target reversal, interval dominance, growth theorem core, four-cell arithmetic, and single-decision scoring); full Gaussian model reductions and probability constructions remain in the written proofs, and LaTeX rebuild requires CJKutf8/Arphic gbsn fonts.",
+    "No software license has been assigned in the repository yet (explicitly noted in VERIFY.md as a working paper)."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Base disposable container image local/claude-tokyo:ubuntu24 lacked git, zstd, and xz.",
+      "fix": "Configured unprivileged apt-get directories under /tmp/apt, downloaded git/git-man/liberror-perl/libcurl3t64-gnutls/zstd/xz-utils .deb packages, and extracted them into /work/.local via dpkg-deb -x.",
+      "outcome": "User-space git 2.43.0, zstd 1.5.5, and xz 5.4.5 worked cleanly with zero missing shared libraries."
+    },
+    {
+      "issue": "Initial elan installer download failed with curl (56) peer reset from GitHub.",
+      "fix": "Downloaded the elan release tarball directly with curl --http1.1 --retry 5 --retry-all-errors --retry-delay 2 and ran elan-init locally.",
+      "outcome": "elan 4.5.0 installed cleanly in 2m27s."
+    },
+    {
+      "issue": "lake update repeatedly exited 128 due to intermittent GitHub TCP stalls while re-fetching mathlib4 tags (no lake-manifest.json committed).",
+      "fix": "Added a retrying git wrapper for clone/fetch/ls-remote, materialized lake-manifest.json (v1.1.0) from the already-cloned mathlib4 manifest, and shallow-fetched (--depth 1 --no-tags) the 8 remaining pinned dependencies.",
+      "outcome": "All 9 packages verified at their exact pinned commit SHAs."
+    },
+    {
+      "issue": "lake exe cache get failed fetching ProofWidgets cloud release because the --no-tags shallow fetch omitted tag v0.0.74.",
+      "fix": "Added git tag -f v0.0.74 on .lake/packages/proofwidgets (already at pinned commit 556caed0eadb7901e068131d1be208dd907d07a2), ran lake -v build proofwidgets:release, then re-ran lake exe cache get.",
+      "outcome": "ProofWidgets release fetched in 19s, all 7,335 Mathlib cache files downloaded in 62s, and check_lock.py passed."
+    }
+  ]
+}
