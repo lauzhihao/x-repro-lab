@@ -1,0 +1,79 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Nuxt UI is an accessible, typed Vue 3 component library built on Reka UI, Tailwind CSS v4, and Tailwind Variants that works as both a Nuxt module and a standalone Vite plugin.",
+  "summary_en": "Both documented installation flows (plain Vue + Vite + vue-router and Nuxt 4 SSR) installed @nuxt/ui 4.13.3 with tailwindcss 4.3.5 cleanly, built with exit code 0 inside an isolated node:22-slim container, and compiled Tailwind CSS v4 styles with 40 --ui-* theme variables. Vite built the Vue SPA in 476ms and Nuxt built the SSR app in 5.96s, with Nitro serving HTTP 200 accessible Reka UI markup in 31ms at 94.3 MB RSS.",
+  "highlights": [
+    "Plain Vue + Vite 8.4.5 production build succeeded in 476ms (1.19s wall time, 762 modules) and auto-generated auto-imports.d.ts and components.d.ts.",
+    "Nuxt 4.7.1 SSR build succeeded in 5.96s (.output 7.4 MB); Nitro served HTTP 200 in 31ms with 4 buttons, aria-expanded triggers, aria-label input, 25 data-slot markers, and 94.3 MB RSS.",
+    "Verified 124 of 186 component files on the v4 branch directly import reka-ui, matching the published @nuxt/ui 4.13.3 Reka UI 2.11.0 stack."
+  ],
+  "metrics": [
+    {
+      "name": "repo_v4_reka_ui_usage",
+      "claimed": "v4 stays on Reka UI",
+      "observed": "124 / 186 component files import reka-ui",
+      "note": "nuxt/ui v4 branch commit 657f8f264974 (2026-12-22); npm latest 4.13.3 depends on reka-ui 2.11.0"
+    },
+    {
+      "name": "vue_vite_install_time",
+      "claimed": "pnpm add @nuxt/ui tailwindcss",
+      "observed": "11.3s deps (+273 pkgs) + 4.8s devDeps (+1 pkg)",
+      "note": "Using pnpm 10.34.10 inside node:22-slim"
+    },
+    {
+      "name": "vue_vite_build_time",
+      "claimed": "Local build verifies rendering and CSS compilation",
+      "observed": "476ms Vite build (1188ms wall), exit 0",
+      "note": "762 modules transformed; dist/assets total 575,071 B raw / 141,890 B gzip"
+    },
+    {
+      "name": "vue_vite_css_bundle",
+      "claimed": "Tailwind CSS v4 + @nuxt/ui styles compile",
+      "observed": "214,947 B raw / 27,309 B gzip",
+      "note": "Contains @layer theme, @layer utilities, @property, .dark, 40 unique --ui-* vars"
+    },
+    {
+      "name": "nuxt_install_time",
+      "claimed": "pnpm add nuxt @nuxt/ui tailwindcss",
+      "observed": "15.8s (+603 pkgs)",
+      "note": "Resolved nuxt 4.7.1, @nuxt/ui 4.13.3, tailwindcss 4.3.5, reka-ui 2.11.0"
+    },
+    {
+      "name": "nuxt_ssr_build_time",
+      "claimed": "Nuxt build succeeds without errors",
+      "observed": "5.96s (6412ms wall), exit 0",
+      "note": "Client 989ms (638.97 kB / 167.73 kB gzip), Server 974ms (2.13 MB), Nitro 2.96s (3.42 MB), .output 7.4M"
+    },
+    {
+      "name": "nuxt_ssr_runtime",
+      "claimed": "Accessible Vue components render cleanly",
+      "observed": "HTTP 200, 31ms TTFB, 15,917 B HTML, 94.3 MB RSS",
+      "note": "4 <button>, 1 <input aria-label>, 2 aria-expanded, roles=region, 25 data-slot, 8 data-state; entry CSS 207,480 B raw / 27,500 B gzip"
+    }
+  ],
+  "gotchas": [
+    "Nuxt 4.7.1 + @nuxt/ui 4.13.3 emits two deprecation warnings during build: `The css.devSourcemap option is deprecated. Please use dev.sourcemap.css instead.`",
+    "Nitro Rollup emits a benign annotation warning on `.nuxt/dist/server/server.mjs` (`/* @__NO_SIDE_EFFECTS__ */` cannot be interpreted at line 28749).",
+    "pnpm 10 prints `Ignored build scripts` warnings for `vue-demi@0.14.10` (and `esbuild@0.28.2` in the Nuxt app), though both builds succeed without running approve-builds.",
+    "Base compiled CSS is ~207-215 kB raw (~27.3-27.5 kB gzip) even on a single minimal page because `@import \"@nuxt/ui\"` pulls in full Tailwind v4 theme layers and 40 `--ui-*` tokens.",
+    "GitHub v4 branch package.json listed version 4.13.1 (catalog reka-ui 2.12.0) while npm latest resolved to 4.13.3 (reka-ui 2.11.0); SSR closed accordion buttons also emit an empty `aria-controls` attribute."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Initial SSH connection failed because the local SSH agent rejected RSA key signing and triggered `Too many authentication failures`.",
+      "fix": "Connected with `-o IdentitiesOnly=yes -o IdentityAgent=none`.",
+      "outcome": "SSH succeeded reliably for all remote Docker steps."
+    },
+    {
+      "issue": "Container root user hit permission denied writing to bind-mounted `/work` under `--cap-drop=ALL`.",
+      "fix": "Passed `--user $(id -u):$(id -g)` and `-e HOME=/work/.home` to `docker run`.",
+      "outcome": "Unprivileged container wrote cleanly to `/work` and stored corepack/pnpm caches inside the isolated directory."
+    },
+    {
+      "issue": "`node:22-slim` does not include `git`.",
+      "fix": "Used Node `fetch` against the GitHub API and the `refs/heads/v4` tarball endpoint to download and inspect the repository.",
+      "outcome": "Inspected exact v4 branch commit, dependencies, and component imports without modifying container OS packages."
+    }
+  ]
+}
