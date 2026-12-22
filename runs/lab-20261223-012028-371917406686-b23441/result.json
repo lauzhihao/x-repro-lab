@@ -1,0 +1,72 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "FLYX is a zero-dependency C++/CUDA local LLM inference engine that runs GGUF models directly (including Nemotron-H MoE/Mamba-2 hybrids like Cascade-3-30B-A3B) with automatic GPU/RAM placement, a built-in web dashboard, and OpenAI- and Anthropic-compatible HTTP APIs.",
+  "summary_en": "FLYX v0.4.2 ran cleanly inside a minimal Ubuntu 24.04 container with no CUDA Toolkit or Python packages (driver 580.159.03 on RTX 5060), passing SHA-256 and ldd audits with only libc/libm linked. Pure-GPU Qwen3-0.6B-Q4_K_M reached 628.2 tok/s decode (779.6 tok/s with --kv nvfp4) and returned HTTP 200 across the dashboard, /v1/models, /v1/telemetry, /v1/chat/completions (sync, SSE, JSON), /v1/responses, and /v1/messages. Using a community GGUF (LayerFit-Q2_0, 9.1 GiB), Nemotron-Labs-Cascade-3-30B-A3B loaded in 3.5-5.6s and served coherent coding answers over both OpenAI and Anthropic APIs at 10.6-11.1 tok/s while consuming only ~1.0 GiB of VRAM above baseline plus 9.05 GiB pinned host RAM.",
+  "highlights": [
+    "True zero-dependency Linux bundle: bin/flyx (13 MB), libflyx.so (11 MB), libflyx-cuda.so (152 MB), and libflyx-cpu_ref.so (833 KB) link only libc, libm, and ld-linux with zero CUDA Toolkit installed.",
+    "Nemotron-Labs-Cascade-3-30B-A3B (30B MoE + Mamba-2 hybrid, LayerFit-Q2_0 GGUF) ran natively with zero manual offload flags in ~1.0 GiB extra VRAM (638 MiB GPU pool + 9.05 GiB pinned host RAM) at 10.6-11.5 tok/s decode, returning valid Python over both OpenAI and Anthropic APIs.",
+    "Pure-GPU Qwen3-0.6B-Q4_K_M hit 628.2 tok/s decode (779.6 tok/s with --kv nvfp4, peaking at 1,280.2 tok/s on lookup-assisted generation) with 1s server startup and sub-125ms API responses across every OpenAI, Anthropic, telemetry, and HTML dashboard endpoint."
+  ],
+  "metrics": [
+    {
+      "name": "Release binary size (v0.4.2)",
+      "claimed": "~50-77 MB single Windows .exe",
+      "observed": "87.5 MB Windows .exe; 149.1 MB Linux tar.gz (176 MB extracted)",
+      "note": "Linux bundle includes sm_80-sm_120 CUDA backend (152 MB) plus CPU reference backend"
+    },
+    {
+      "name": "Runtime dependencies (ldd)",
+      "claimed": "Zero install (driver >= 580 only; no CUDA Toolkit/Python/Docker)",
+      "observed": "libc.so.6, libm.so.6, ld-linux only; driver 580.159.03",
+      "note": "Verified on Ubuntu 24.04 container with no nvcc and no /usr/local/cuda"
+    },
+    {
+      "name": "Qwen3-0.6B-Q4_K_M decode (RTX 5060)",
+      "claimed": "Fast local GGUF inference",
+      "observed": "628.2 tok/s (default KV); 779.6 tok/s (--kv nvfp4)",
+      "note": "ctx=4096, greedy, 3 prompts x 128 tok; held peak VRAM dropped 722 -> 610 MiB with --kv nvfp4"
+    },
+    {
+      "name": "Cascade-3-30B-A3B LayerFit-Q2_0 load & memory",
+      "claimed": "Native GGUF support with automatic GPU/RAM placement",
+      "observed": "3.49-5.56 s materialize; +1,009 MiB VRAM (638 MiB pool), 9,273 MiB pinned RAM",
+      "note": "Shared RTX 5060 with ~1,719 MiB free VRAM; zero manual offload flags"
+    },
+    {
+      "name": "Cascade-3-30B-A3B LayerFit-Q2_0 throughput",
+      "claimed": "Runs locally on consumer GPU",
+      "observed": "11.1 tok/s decode (default KV), 11.0 tok/s (--kv nvfp4); 1.54-1.88 s prefill (37-84 tok)",
+      "note": "Limited by ~0.0-0.95% routed-expert VRAM cache hit rate over PCIe (~12.4 GB/s mapped)"
+    },
+    {
+      "name": "API & dashboard compatibility",
+      "claimed": "OpenAI/Anthropic-compatible APIs + built-in web dashboard",
+      "observed": "HTTP 200 on /, /dashboard, /v1/models, /v1/telemetry, /v1/chat/completions, /v1/responses, /v1/messages",
+      "note": "Tested non-stream, SSE stream, json_object, Responses API, and Anthropic Messages API; server ready in 1 s"
+    }
+  ],
+  "gotchas": [
+    "The official nvidia/Nemotron-Labs-Cascade-3-30B-A3B Hugging Face repo hosts BF16 safetensors only (no GGUF), and FLYX v0.4.2 runs Nemotron-H from GGUF only, so users must grab a community GGUF (e.g., netprojects/Nemotron-Labs-Cascade-3-30B-A3B-GGUF).",
+    "FLYX v0.4.2 binary sizes exceed the README's '~77 MB' estimate: the Windows .exe is 87.5 MB and the Linux CUDA 13 tarball is 149.1 MB compressed (176 MB extracted).",
+    "When free VRAM is severely constrained (~1.7 GiB left on our shared 8 GB RTX 5060), Cascade-3 LayerFit-Q2_0 places almost all routed experts and embeddings/head in pinned host RAM (0.00-0.95% cache hit rate), keeping decode around 10.9-11.1 tok/s; on the 84-token prompt, reducing GPU dense layers from 20/29 to 19/29 also fell back from CUDA graphs to eager execution (0/63 graphed rounds).",
+    "Verbose layout logs print 'kv=exact' even when --kv nvfp4 is passed, although peak held VRAM decreased on Qwen3-0.6B (722 MiB to 610 MiB)."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Default SSH connection failed because the local SSH agent refused RSA signing.",
+      "fix": "Passed -o IdentityAgent=none -o IdentitiesOnly=yes -i ~/.ssh/id_rsa explicitly on SSH/SCP commands.",
+      "outcome": "Connected reliably to the remote RTX 5060 host."
+    },
+    {
+      "issue": "Direct GitHub Releases and Hugging Face downloads timed out or crawled (~107 KB/s) inside the container.",
+      "fix": "Downloaded the verified FLYX v0.4.2 tarball locally (~5 MB/s) and transferred via scp (12.4 MB/s); downloaded GGUF weights inside the container via public mirror hf-mirror.com (31-52 MB/s).",
+      "outcome": "All release binaries and model weights downloaded cleanly and passed checksum/load verification."
+    },
+    {
+      "issue": "First inline Python API test heredoc failed with a quote-escaping SyntaxError.",
+      "fix": "Wrote the test script cleanly to /work/test_api.py inside the container and re-ran it.",
+      "outcome": "All 9 dashboard, telemetry, OpenAI, and Anthropic endpoint checks passed with HTTP 200."
+    }
+  ]
+}
