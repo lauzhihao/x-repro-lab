@@ -71,8 +71,51 @@ export function registerActiveRun(runId, info) {
   writeActiveMap(map);
 }
 
-export function getActiveRuns() {
-  return readActiveMap();
+function isPidAlive(pid) {
+  if (!Number.isSafeInteger(pid) || pid < 1) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (err) {
+    return err.code !== 'ESRCH';
+  }
+}
+
+export function getActiveRuns({ prune = true } = {}) {
+  const map = readActiveMap();
+  if (!prune) return map;
+  const now = Date.now();
+  const live = {};
+  let changed = false;
+  for (const [runId, entry] of Object.entries(map)) {
+    const deadPid = !isPidAlive(entry?.pid);
+    const deadlineMs = entry?.deadline_at ? Date.parse(entry.deadline_at) : NaN;
+    const expiredSla = Number.isFinite(deadlineMs) && now > deadlineMs + 30 * 60_000;
+    if (deadPid || expiredSla) {
+      changed = true;
+      try {
+        if (entry?.run_dir && fs.existsSync(path.join(entry.run_dir, 'meta.json'))) {
+          const meta = loadMeta(entry.run_dir);
+          if (meta.status === 'running') {
+            meta.status = 'failed';
+            meta.error = 'stale_active_run_pruned';
+            meta.finished_at = new Date(now).toISOString();
+            saveMeta(entry.run_dir, meta);
+          }
+          appendEvent(entry.run_dir, runId, {
+            type: 'stale_run_pruned',
+            pid: entry.pid,
+            dead_pid: deadPid,
+            expired_sla: expiredSla,
+          });
+        }
+      } catch {}
+      continue;
+    }
+    live[runId] = entry;
+  }
+  if (changed) writeActiveMap(live);
+  return live;
 }
 
 export function unregisterActiveRun(runId) {
