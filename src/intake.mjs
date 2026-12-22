@@ -41,7 +41,7 @@ try {
     const focal = document.querySelector('article[data-testid="tweet"]');
     if (!focal) return 0;
     const btns = [...focal.querySelectorAll('[data-testid="tweet-text-show-more-link"], button, [role="button"]')]
-      .filter(el => !(el.tagName === "A" && el.getAttribute("href")) && /^(显示更多|展开|Show more|查看原文|Show original)$/i.test((el.innerText || "").trim()));
+      .filter(el => !(el.tagName === "A" && el.getAttribute("href")) && /^(显示更多|展开|Show more|显示原文|查看原文|Show original)$/i.test((el.innerText || "").trim()));
     for (const b of btns) b.click();
     return btns.length;
   });
