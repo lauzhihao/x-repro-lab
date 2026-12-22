@@ -1,0 +1,28 @@
+{
+  "run_id": "lab-20261223-000523-591635853325-8bf732",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "Open-source engine to run Stata .do files without a Stata license",
+  "post_url": "https://x.com/mlemoglie/status/2135367591635853325",
+  "post_author": "mlemoglie",
+  "decided_at": "2026-12-22T16:04:43.443Z",
+  "started_at": "2026-12-22T16:05:23.879Z",
+  "deadline_at": "2026-12-22T18:04:43.443Z",
+  "sla_minutes": 120,
+  "pid": 79875,
+  "pgid": 31531,
+  "ego_space_id": null,
+  "screenshots": [
+    "app_dofile_graph.png",
+    "app_dofile_loaded.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 31531,
+  "child_pgid": 31531,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-22T16:34:41.889Z",
+  "elapsed_minutes": 30
+}
