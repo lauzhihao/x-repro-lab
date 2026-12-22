@@ -1,5 +1,7 @@
 # x-repro-lab
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 JEV-gated reproducible verification ledger for technical X posts.
 
 ## Workflow
@@ -17,3 +19,7 @@ node src/lab_ctl.mjs run --url <x_url>
 node src/lab_ctl.mjs cancel <run_id>
 node src/lab_ctl.mjs replay <run_id>
 ```
+
+## License
+
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)
