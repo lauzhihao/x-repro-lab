@@ -1,0 +1,3 @@
+Handy way to give AI coding agents structured security workflows, with 818 skills and 1,096 Python scripts. Install selectively via --skill though, as all 818 eat ~89.3k tokens just for discovery.
+
+Full hands-on test log & gotchas in the reply below.

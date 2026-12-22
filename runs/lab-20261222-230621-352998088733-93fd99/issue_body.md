@@ -266,3 +266,8 @@ No global agent configuration files (`~/.claude`, `~/.codex`, `~/.agents`) or re
 - Despite 100% ast.parse validity, helper script quality is uneven: detecting-kerberoasting-attacks/scripts/process.py (1 of 14 scripts sharing the DETECTION_PATTERNS template) returned 0 findings on structured EventID 4769 RC4-HMAC JSON logs because of a reversed regex and ignored JSON keys, and its queries subcommand only points back to references/workflows.md.
 - Standard anatomy varies significantly from the README diagram: references/standards.md exists in 352/818 (43.0%), workflows.md in 288/818 (35.2%), assets/template.md in 287/818 (35.1%), and a Verification heading in only 86/818 (10.5%); 980 lint violations are grandfathered (769 missing negative triggers, 175 missing 'Use when').
 - The npx skills use subcommand rejects --no-telemetry ([SKILLS_UNKNOWN_OPTION]), unlike npx skills add which accepts it.
+
+### Quote Tweet Draft
+> Handy way to give AI coding agents structured security workflows, with 818 skills and 1,096 Python scripts. Install selectively via --skill though, as all 818 eat ~89.3k tokens just for discovery.
+> 
+> Full hands-on test log & gotchas in the reply below.
