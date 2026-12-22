@@ -312,3 +312,8 @@ Removed `/tmp/xrl-lab-20261223-024423-890006700080-cbc778` on the remote host an
 - pnpm 10 prints `Ignored build scripts` warnings for `vue-demi@0.14.10` (and `esbuild@0.28.2` in the Nuxt app), though both builds succeed without running approve-builds.
 - Base compiled CSS is ~207-215 kB raw (~27.3-27.5 kB gzip) even on a single minimal page because `@import "@nuxt/ui"` pulls in full Tailwind v4 theme layers and 40 `--ui-*` tokens.
 - GitHub v4 branch package.json listed version 4.13.1 (catalog reka-ui 2.12.0) while npm latest resolved to 4.13.3 (reka-ui 2.11.0); SSR closed accordion buttons also emit an empty `aria-controls` attribute.
+
+### Quote Tweet Draft
+> Nuxt UI gives Vue 3 devs accessible Reka UI components styled with Tailwind v4 in Nuxt or Vite. Vite built in 476ms and Nuxt SSR served pages in 31ms, though base CSS starts at ~27.3-27.5 kB gzip.
+> 
+> Full hands-on test log & gotchas in the reply below.

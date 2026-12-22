@@ -1,0 +1,3 @@
+Nuxt UI gives Vue 3 devs accessible Reka UI components styled with Tailwind v4 in Nuxt or Vite. Vite built in 476ms and Nuxt SSR served pages in 31ms, though base CSS starts at ~27.3-27.5 kB gzip.
+
+Full hands-on test log & gotchas in the reply below.
