@@ -1,0 +1,92 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Provides an Apache-2.0, agentskills.io-compliant library of 818 structured cybersecurity playbooks and Python helper scripts mapped to six security frameworks for AI coding and security agents.",
+  "summary_en": "Cloned and audited commit 87435c9b (49 MB shallow clone, 6.7s), verified npx skills CLI discovery/install/use workflows (8.7-9.6s), passed all five CI validators (0.66-0.75s each), and statically audited all 818 skills plus 1,096 Python scripts (100% ast.parse pass and 100% unique SHA-256). Core claims hold with strong engineering hygiene around validation and CI, but real caveats exist: discovery metadata costs ~110 tokens/skill (~89.3k tokens total vs README's ~30/skill), 46 inconsistent subdomain slugs exist, all 139 D3FEND entries use plain names instead of D3-* IDs, 19/40 skills citing an ATT&CK ID in their description omit it from frontmatter, and templated helper scripts like detecting-kerberoasting-attacks/scripts/process.py returned 0 findings on structured EventID 4769 JSON logs. A/B read-only subagent evaluations confirmed that loading individual defensive skills adds concrete workflow scoping, negative-trigger routing, query starting points, and standards citations over baseline prompts.",
+  "highlights": [
+    "Fast, reliable npx skills UX via vercel-labs/skills v1.12.2: --list discovered all 818 skills in 9.61s, selective --copy install of 2 defensive skills completed in 8.74s with skills-lock.json, and skills use emitted a 4,025-char prompt in 9.25s.",
+    "All 5 CI validation tools passed in under 0.8s each (818/818 validate-skill.py, 818/818 validate-agentskills.py --strict, index.json up to date, 0 new lint failures, 55/55 collision ratchet) backed by a unified PyYAML loader (tools/skill_frontmatter.py).",
+    "1,096/1,096 Python helper scripts (246,020 lines, median 192 lines) pass ast.parse with zero duplicate SHA-256 hashes; real domain implementations include EVTX Kerberoasting parsing (agent.py), Kubesec automation, and Cosign/SLSA verification wrappers."
+  ],
+  "metrics": [
+    {
+      "name": "Total skills",
+      "claimed": "817 (post & README body) / 818 (README badge)",
+      "observed": "818",
+      "note": "818 skill dirs, 818 SKILL.md files, and 818 index.json entries"
+    },
+    {
+      "name": "Security domains (subdomain field)",
+      "claimed": "29 (post) / 34 (README)",
+      "observed": "46 distinct raw subdomain values",
+      "note": "README groups synonymous slugs such as identity-access-management (37) vs identity-and-access-management (2) and red-teaming (33) vs red-team (2)"
+    },
+    {
+      "name": "Framework coverage (frontmatter)",
+      "claimed": "ATT&CK 805, CSF 804, D3FEND 139, AI RMF 97, F3 94, ATLAS 93",
+      "observed": "ATT&CK 806, CSF 805, D3FEND 139, AI RMF 97, F3 94, ATLAS 93 (+1 SWC)",
+      "note": "Counts match closely (+1 each on ATT&CK and CSF); attack-navigator-layer.json is valid v4.5 with 218 techniques on ATT&CK v14 (not v19.1)"
+    },
+    {
+      "name": "Shallow clone time & disk size",
+      "claimed": "not specified",
+      "observed": "6.70s / 49M",
+      "note": "git clone --depth 1 at commit 87435c9b"
+    },
+    {
+      "name": "npx skills add --list / selective install",
+      "claimed": "npx skills add mukul975/Anthropic-Cybersecurity-Skills",
+      "observed": "9.61s (--list, 818 found) / 8.74s (2 skills --copy) / 9.25s (skills use)",
+      "note": "Tested with vercel-labs/skills v1.12.2 in isolated project sandbox"
+    },
+    {
+      "name": "CI validator suite",
+      "claimed": "5 CI checks passing",
+      "observed": "5/5 exit 0 (0.66-0.75s each)",
+      "note": "980 grandfathered lint warnings and 55 unreviewed collision pairs (>= 0.45 cosine) involving 94/818 skills"
+    },
+    {
+      "name": "Token budget (4 chars/token est.)",
+      "claimed": "~30 tokens frontmatter / 500-2,000 tokens full load",
+      "observed": "110 median (89.3k total) name+desc / 203 median full YAML / 2,488 median full SKILL.md",
+      "note": "Full SKILL.md ranges 543-12,710 tokens (p95: 4,234); 23 bodies exceed 500 lines"
+    },
+    {
+      "name": "Python helper scripts static audit",
+      "claimed": "Working helper scripts",
+      "observed": "1,096/1,096 ast.parse OK, 1,096 unique hashes, 246,020 lines (median 192)",
+      "note": "4 scripts emit SyntaxWarning for unescaped backslashes; 2 .ps1 scripts also present"
+    },
+    {
+      "name": "Kerberoasting process.py empirical test",
+      "claimed": "Analyzes logs for T1558.003 indicators",
+      "observed": "0/8 findings on synthetic events.json",
+      "note": "Reversed regex and missing structured JSON field handling; sibling agent.py parses EVTX 4769 properly"
+    }
+  ],
+  "gotchas": [
+    "Installing all 818 skills simultaneously consumes ~89.3k tokens just for name+description discovery (~110 tok/skill median vs README's ~30) and ~179.6k for full YAML frontmatter; install selectively with npx skills add --skill <name>.",
+    "Frontmatter metadata has real inconsistencies: all 139 d3fend_techniques entries use plain English names instead of D3-* IDs shown in the README example, and 19 of 40 skills mentioning a T1xxx ID in description omit it from mitre_attack (e.g., detecting-kerberoasting-attacks omits T1558).",
+    "Subdomain naming drift produces 46 distinct raw subdomain strings (vs 34 in README and 29 in the post), and mappings/attack-navigator-layer.json targets ATT&CK v14 rather than v19.1 cited in README.",
+    "Despite 100% ast.parse validity, helper script quality is uneven: detecting-kerberoasting-attacks/scripts/process.py (1 of 14 scripts sharing the DETECTION_PATTERNS template) returned 0 findings on structured EventID 4769 RC4-HMAC JSON logs because of a reversed regex and ignored JSON keys, and its queries subcommand only points back to references/workflows.md.",
+    "Standard anatomy varies significantly from the README diagram: references/standards.md exists in 352/818 (43.0%), workflows.md in 288/818 (35.2%), assets/template.md in 287/818 (35.1%), and a Verification heading in only 86/818 (10.5%); 980 lint violations are grandfathered (769 missing negative triggers, 175 missing 'Use when').",
+    "The npx skills use subcommand rejects --no-telemetry ([SKILLS_UNKNOWN_OPTION]), unlike npx skills add which accepts it."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "audit_repo.py failed importing parse_frontmatter from tools/skill_frontmatter.py",
+      "fix": "Inspected tools/skill_frontmatter.py and switched import to parse and description_of",
+      "outcome": "Audit script completed cleanly across all 818 skills (exit 0)"
+    },
+    {
+      "issue": "npx skills use rejected --no-telemetry flag (exit 1)",
+      "fix": "Re-ran npx -y skills use without --no-telemetry",
+      "outcome": "Succeeded in 9.25s (exit 0), outputting 4,025-char SKILL.md prompt"
+    },
+    {
+      "issue": "Local claude -p timed out on all 3 tasks (120s) and minimal probes (20-45s); codex exec rejected both default gpt-6.3-astra and gpt-5.3-codex models under the active ChatGPT account",
+      "fix": "Documented CLI errors and fell back to 4 parallel read-only local research subagents (baseline vs skill-guided) on synthetic defensive fixtures plus direct execution of safe defensive helper scripts",
+      "outcome": "All 4 A/B evaluations and script CLI checks completed cleanly without modifying global configs"
+    }
+  ]
+}
