@@ -1,0 +1,73 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "HyperFrames is an open-source (Apache-2.0) CLI and rendering framework that turns plain HTML, CSS, JavaScript, and seekable animations into deterministic MP4/WebM/MOV/GIF videos for developers and AI coding agents without requiring React.",
+  "summary_en": "Installed hyperframes@0.10.62 locally inside an isolated Linux container, verified the Node.js >=22.19 gate, ran lint/check/snapshot, and rendered both the default 10s scaffold and a custom 4s 1080p@30fps motion-graphics composition twice each. All renders completed locally with zero account login or payment required, producing byte-for-byte identical MP4 files and identical decoded framemd5 hashes across repeated runs (~13.5-17.4 render fps on 1 CPU software-GPU worker). Visual inspection confirmed crisp typography, animated KPI counting, and aligned SVG bar charts.",
+  "highlights": [
+    "True deterministic output: both default (300 frames) and custom (120 frames) dual renders matched identically at both file SHA-256 and decoded ffmpeg framemd5 levels.",
+    "Strong agent-facing QA loop: `hyperframes check` caught an SVG fill-box scaling overlap (WCAG contrast drop to 2.01:1 and 90.9px overflow) and a 28px typography floor warning before rendering, and `snapshot` generates PNG frames plus a contact sheet.",
+    "Fast local single-worker CPU/SwiftShader rendering: 1920x1080 H.264 MP4 rendered at ~17.2-17.4 fps (default 10s in 17.2-17.4s) and ~13.5-14.3 fps (custom animated 4s in 8.4-8.9s) with zero mandatory cloud login or credit card."
+  ],
+  "metrics": [
+    {
+      "name": "CLI package version",
+      "claimed": "npm hyperframes",
+      "observed": "0.10.62 (Apache-2.0)",
+      "note": "Installed 81 packages in 1m54.3s; 16 monorepo packages and 10 published skills on GitHub."
+    },
+    {
+      "name": "Node.js >=22.19 gate",
+      "claimed": "Node.js >=22.19 required",
+      "observed": "v18.19.1 rejected (exit 1, node_version_unsupported); v22.21.1 accepted (exit 0)",
+      "note": "Clean structured JSON error returned on unsupported Node versions."
+    },
+    {
+      "name": "Managed browser download",
+      "claimed": "Local headless browser rendering",
+      "observed": "chrome-headless-shell 158.0.8127.107 downloaded in 1m13.6s",
+      "note": "Succeeded via `browser ensure` even though `doctor` reported `unzip` missing."
+    },
+    {
+      "name": "Default 10s 1080p@30fps render",
+      "claimed": "Deterministic MP4 output",
+      "observed": "17.2s / 17.4s (1 worker, software GPU), 28,307 B, 300 frames, H.264 High yuv420p",
+      "note": "File SHA-256 matched (4e943d81...) and decoded framemd5 SHA-256 matched (32a2397f...)."
+    },
+    {
+      "name": "Custom 4s 1080p@30fps motion render",
+      "claimed": "HTML/CSS/JS motion graphics to MP4",
+      "observed": "8.9s / 8.4s (1 worker, software GPU), 831,829 B, 120 frames, 1,663 kbps, ~13.5-14.3 render fps",
+      "note": "File SHA-256 matched (4ae545aa...) and decoded framemd5 SHA-256 matched (236f6613...)."
+    },
+    {
+      "name": "Quality check & contrast audit",
+      "claimed": "Built-in lint/check/snapshot tooling",
+      "observed": "demo-custom final check passed: 0 runtime/layout/motion/craft errors, 59/59 WCAG AA contrast",
+      "note": "Only 1 advisory lint warning (`nested_structure_needs_subcomposition`) and 1 info (`audio_none`)."
+    }
+  ],
+  "gotchas": [
+    "In tight Docker containers (`--pids-limit=256`), default auto-worker selection spawns 5 Chrome processes and hits `EAGAIN`, and `hyperframes check` leaves a persistent `warmCheck.js` daemon + headless Chrome alive; pass `--workers 1 --no-browser-gpu`, use `--init` (to reap zombies), and stop `warmCheck.js` before rendering under strict PID caps.",
+    "Security hardening deliberately refuses to run `ffmpeg`/`ffprobe` located inside the project root (`cwd`) or a Chrome cache directory with group/other write permissions (`chmod go-w` required).",
+    "`hyperframes doctor` flags `unzip` as missing and warns that FFmpeg versions other than `8.0.1` may differ on loudness numbers, though `browser ensure` still extracted Chrome and `ffmpeg-static 7.0.2` encoded H.264 MP4 cleanly.",
+    "The `hyperframes snapshot` timestamp flag is `--at 0.5,2.0,3.5` (not `--times`), and the default starter template loads GSAP `3.15.0` from jsDelivr CDN (consider vendoring locally for offline CI renders).",
+    "Animating SVG `<rect>` bars via CSS `transform-box: fill-box` + `scaleY` caused baseline overshoot/overlap in headless Chrome; animating SVG `attr: { y, height }` directly fixed both layout and contrast checks."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Container shipped Node v18.19.1 and lacked ffmpeg/ffprobe/xz; BtbN FFmpeg n8.0 URL returned 404 and n8.1 timed out connecting to GitHub.",
+      "fix": "Downloaded official Node.js v22.21.1 Linux x64 into /work/tools/node and installed npm `ffmpeg-static` (7.0.2) + `ffprobe-static` (4.0.2), symlinked into /work/tools/bin (outside project folders).",
+      "outcome": "Resolved; Node v22.21.1, FFmpeg, and FFprobe passed `hyperframes doctor --json` when run from inside a project folder."
+    },
+    {
+      "issue": "Default auto-worker render hit `--pids-limit=256` (`EAGAIN`), and `--workers 1` hit FFmpeg libx264 exit 187 due to lingering `warmCheck.js` daemon (~94 threads) plus zombies (`pids.current=143/256`).",
+      "fix": "Terminated the lingering `warmCheck.js` daemon and its Chrome child (`pids.current` dropped to 49) and rendered with `--workers 1 --no-browser-gpu`.",
+      "outcome": "Resolved; both dual renders of `demo-default` completed cleanly with identical SHA-256 and framemd5 hashes."
+    },
+    {
+      "issue": "Cumulative defunct zombies (86) under PID 1 `sleep 3600` caused a subsequent `hyperframes check` run to hit the 120s page-load deadline; symlinked cache under group-writable `/work/tools` was rejected by HyperFrames security check.",
+      "fix": "Restarted the disposable container with `--init` (same isolation flags) and copied the Chrome cache back into a private directory (`[REDACTED_PATH]/.cache/hyperframes`) with `chmod go-w`.",
+      "outcome": "Resolved; `pids.current` reset to 4, `hyperframes check` passed cleanly (59/59 contrast, 0 layout issues), and both `demo-custom` renders matched bit-for-bit."
+    }
+  ]
+}
