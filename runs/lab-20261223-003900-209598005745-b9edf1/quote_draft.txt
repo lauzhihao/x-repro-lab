@@ -1,0 +1,3 @@
+For RL builders comparing agents fairly, this decouples the 32-game Atari loop from your code. All 32 ROMs load and direct CPU runs hit ~9.6k FPS, though requirements.txt omits torch and matplotlib.
+
+Full hands-on test log & gotchas in the reply below.

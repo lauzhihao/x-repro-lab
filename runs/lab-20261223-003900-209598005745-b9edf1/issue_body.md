@@ -318,3 +318,8 @@ Remote workspace `/tmp/xrl-lab-20261223-003900-209598005745-b9edf1` was removed 
 - agent_scratch pre-allocates its entire uint8 observation buffer [total_frames, 128, 128] on GPU VRAM (6.10 GiB alone at 400k frames), leaving minimal margin on 8 GB GPUs when combined with model, target network, AdamW state, and activations.
 - atari_run.py applies a default 5-second GPU cooldown sleep between instances (160s overhead across 32 sequential games on one GPU); pass --gpu_cooldown to adjust.
 - atari_analyze.py table headers concatenate without a separator when experiment directory names exceed 8 characters (observed 'random_4gscratch_4g').
+
+### Quote Tweet Draft
+> For RL builders comparing agents fairly, this decouples the 32-game Atari loop from your code. All 32 ROMs load and direct CPU runs hit ~9.6k FPS, though requirements.txt omits torch and matplotlib.
+> 
+> Full hands-on test log & gotchas in the reply below.
