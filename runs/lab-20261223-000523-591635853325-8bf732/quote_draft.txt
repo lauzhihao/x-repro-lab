@@ -1,0 +1,3 @@
+Handy for researchers and AI agents running Stata .do scripts without a license. OLS/HC1 matched numpy to ~1e-15 across 511 commands with 1,551 tests passing, though pip needs --pre for the alpha.
+
+Full hands-on test log & gotchas in the reply below.

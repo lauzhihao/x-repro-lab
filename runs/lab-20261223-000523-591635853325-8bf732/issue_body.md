@@ -324,3 +324,8 @@ Removed `/tmp/xrl-lab-20261223-000523-591635853325-8bf732` on `ubuntu-rtx5060` a
 - In constrained containers (--pids-limit=256 on a 16-CPU host), running pytest -n auto overflows thread limits via default OpenBLAS pools; capping BLAS threads to 1 and using -n 4 resolved all failures.
 - CLI --json reports only the final command's r() dictionary (so running `test` after `regress` overwrites r(table)), and MCP run_do summarizes matrices inline by shape (e.g. '1x2') requiring get_matrix for full arrays.
 - In the ego-browser sandbox, full-page captureScreenshot timed out twice after Pyodide started even though DOM evaluation remained responsive and the rendered PNG scatter plot was extractable.
+
+### Quote Tweet Draft
+> Handy for researchers and AI agents running Stata .do scripts without a license. OLS/HC1 matched numpy to ~1e-15 across 511 commands with 1,551 tests passing, though pip needs --pre for the alpha.
+> 
+> Full hands-on test log & gotchas in the reply below.
