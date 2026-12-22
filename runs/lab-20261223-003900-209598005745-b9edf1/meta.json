@@ -1,0 +1,28 @@
+{
+  "run_id": "lab-20261223-003900-209598005745-b9edf1",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "GMAtari: Standardized Atari RL Benchmark Framework",
+  "post_url": "https://x.com/ID_AA_Carmack/status/2135405209598005745",
+  "post_author": "ID_AA_Carmack",
+  "decided_at": "2026-12-22T16:38:15.718Z",
+  "started_at": "2026-12-22T16:39:00.524Z",
+  "deadline_at": "2026-12-22T18:38:15.718Z",
+  "sla_minutes": 120,
+  "pid": 56886,
+  "pgid": 58136,
+  "ego_space_id": null,
+  "screenshots": [
+    "compare_4g.png",
+    "rolling_400k.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 58136,
+  "child_pgid": 58136,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-22T17:16:32.345Z",
+  "elapsed_minutes": 38.3
+}
