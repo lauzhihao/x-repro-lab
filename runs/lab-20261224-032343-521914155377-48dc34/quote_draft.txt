@@ -1,0 +1,3 @@
+For Blood devs needing RSS and Atom parsing, blood-feed parses a 159 KB feed in 5.90 ms (25.7 MiB/s) in release mode with 0 diffs vs Rome 2.1.2 across 12 feeds. You'll need clang and lld to link tests.
+
+Full hands-on test log & gotchas in the reply below.

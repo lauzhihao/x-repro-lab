@@ -280,3 +280,8 @@ Removed the root-owned temporary files in the remote scratch directory using an 
 - rome_tests.blood silently returns early and reports pass in 0 ms when no Docker daemon is reachable, and even with Docker it skips edge-latin1.xml and edge-cp1252.xml because testcontainers.File transfers UTF-8 text.
 - blood-feed and the Blood toolchain are pre-alpha (v0.0.20); blood lint emits 30 advice notices from vendored Blood std packages (http, tar, tls, xml), though none originate in blood-feed itself.
 - Custom smoke test confirmed html.text collapses consecutive spaces left behind when an undeclared entity like &xxe; is stripped ("Safe &xxe; Item" becomes "Safe Item"), and the committed rust-blog.xml fixture is actually Atom format despite its .xml extension.
+
+### Quote Tweet Draft
+> For Blood devs needing RSS and Atom parsing, blood-feed parses a 159 KB feed in 5.90 ms (25.7 MiB/s) in release mode with 0 diffs vs Rome 2.1.2 across 12 feeds. You'll need clang and lld to link tests.
+> 
+> Full hands-on test log & gotchas in the reply below.
