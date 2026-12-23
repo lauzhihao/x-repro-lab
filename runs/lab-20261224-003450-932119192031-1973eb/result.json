@@ -1,0 +1,98 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Ollama packages llama.cpp behind a local CLI, native REST API, OpenAI-compatible HTTP endpoint, and Python/JavaScript SDKs so developers can download and run open-weight LLMs locally or offline.",
+  "summary_en": "Deployed official Ollama v0.40.25 (matching repo commit 4594b8a) in a hardened GPU Docker container on an RTX 5060 host (~1.7 GiB free VRAM), pulled gemma3:1b (806 MB), and verified CLI chat, native /api/chat, OpenAI /v1/chat/completions, Python SDK v0.6.5, and JS SDK v0.6.4. Warm generation reached 54.07 tok/s (552 tokens) and 104.93-105.73 tok/s (31-34 tokens) even under a 36%/64% CPU/GPU split, and a fresh --network=none container confirmed zero-internet inference succeeds after weights are downloaded.",
+  "highlights": [
+    "Fast startup and CUDA discovery: ollama serve v0.40.25 reached ready state in 2s and detected NVIDIA GeForce RTX 5060 (CUDA compute 12.0, driver 13.0) inside a non-root --cap-drop=ALL container.",
+    "Strong warm throughput across APIs and SDKs: gemma3:1b hit 282.96 tok/s prompt eval and 54.07 tok/s generation on a 552-token /api/chat response, 105.73 tok/s via Python SDK v0.6.5, and 104.93 tok/s via JS SDK v0.6.4.",
+    "Verified air-gapped inference: inside a fresh --network=none container where external HTTPS failed with exit 6, ollama serve started in 2s and returned HTTP 200 (done: true) from POST /api/chat."
+  ],
+  "metrics": [
+    {
+      "name": "ollama_release_version",
+      "claimed": "latest release",
+      "observed": "v0.40.25 (main commit 4594b8a)",
+      "note": "Official Linux amd64 archive sha256 verified; extracted size 2.6G"
+    },
+    {
+      "name": "server_startup_time",
+      "claimed": "fast local startup",
+      "observed": "2s (networked and --network=none)",
+      "note": "Detected RTX 5060 CUDA compute 12.0, 7.5 GiB total / 1.6 GiB available VRAM"
+    },
+    {
+      "name": "gemma3_1b_pull_time",
+      "claimed": "local model download",
+      "observed": "450s for 806 MB (769M on disk)",
+      "note": "gemma4:e2b is 4.27 GiB and gemma4:latest/e4b is 6.13 GiB per registry manifests"
+    },
+    {
+      "name": "cli_cold_chat_gemma3_1b",
+      "claimed": "ollama run works locally",
+      "observed": "load 37.26s, prompt 0.58 tok/s (21 tok), eval 22.82 tok/s (38 tok), total 1m15.25s",
+      "note": "First cold load on shared GPU; 36%/64% CPU/GPU split"
+    },
+    {
+      "name": "rest_api_warm_chat_gemma3_1b",
+      "claimed": "POST /api/chat stream:false returns valid response",
+      "observed": "HTTP 200, load 0.6ms, prompt 282.96 tok/s (15 tok), eval 54.07 tok/s (552 tok), total 10.26s",
+      "note": "done=true, done_reason=stop"
+    },
+    {
+      "name": "openai_compat_chat_completions",
+      "claimed": "REST API for local integration",
+      "observed": "HTTP 200, 30 completion tokens (10 cached prompt tokens)",
+      "note": "POST /v1/chat/completions returned accurate Rayleigh scattering answer"
+    },
+    {
+      "name": "python_sdk_chat",
+      "claimed": "pip install ollama works",
+      "observed": "ollama v0.6.5, 31 tokens at 105.73 tok/s",
+      "note": "Run in disposable python:3.12-slim container"
+    },
+    {
+      "name": "js_sdk_chat",
+      "claimed": "npm i ollama works",
+      "observed": "ollama v0.6.4, 34 tokens at 104.93 tok/s",
+      "note": "Run in disposable node:22-slim container"
+    },
+    {
+      "name": "gpu_vram_delta_gemma3_1b",
+      "claimed": "runs on laptop/consumer GPU",
+      "observed": "+695 MiB (5988 -> 6683 MiB used, 1015 MiB free)",
+      "note": "ollama ps reported 911 MB footprint split 36%/64% CPU/GPU at default 4096 context"
+    },
+    {
+      "name": "offline_airgapped_api_chat",
+      "claimed": "runs with no internet",
+      "observed": "HTTP 200, external curl exit 6, load 36.22s, eval 19.12 tok/s (30 tok), total 73.90s",
+      "note": "Fresh --network=none container using pre-downloaded /work/ollama-models"
+    }
+  ],
+  "gotchas": [
+    "No-internet only applies after initial downloads: the Linux release archive (1.76 GB) and model weights (806 MB for gemma3:1b; 4.27 GiB for gemma4:e2b; 6.13 GiB for gemma4:latest/e4b) require internet access first.",
+    "The official install.sh exits 1 without root privileges (superuser permissions required); unprivileged containers must extract the manual release archive instead.",
+    "Cold first-inference latency is substantial (~36-37s load and ~36s first prompt eval observed on both networked CLI and air-gapped API runs) before dropping to sub-millisecond load on warm requests.",
+    "Tight free VRAM triggers automatic CPU/GPU splitting even for 1B models: with ~1.6-1.7 GiB free VRAM, gemma3:1b (911 MB runtime) ran at 36%/64% CPU/GPU rather than 100% GPU.",
+    "README featured model gemma4:latest (6.13 GiB) and gemma4:e2b (4.27 GiB) exceed 1.7 GiB free VRAM and require substantially larger downloads (~7.5x and ~5.5x gemma3:1b, which took 450s here).",
+    "Small 1B models are not ChatGPT-parity: gemma3:1b gave an inaccurate shortcut explanation on the cold CLI prompt before correctly describing Rayleigh scattering on subsequent prompts."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Official install.sh failed inside non-root container (exit 1: superuser permissions required) and timed out reaching GitHub redirects from the container.",
+      "fix": "Fetched scripts/install.sh via api.github.com to confirm the root check, then used Ollama's official manual-install Linux amd64 release archive instead.",
+      "outcome": "Confirmed expected non-root failure mode and transitioned cleanly to unprivileged archive install."
+    },
+    {
+      "issue": "GitHub release asset downloads stalled from the remote GPU host and local/claude-tokyo:ubuntu24 lacked zstd and git.",
+      "fix": "Shallow-cloned the repo and downloaded ollama-linux-amd64.tar.zst (v0.40.25) locally, verified SHA-256 against sha256sum.txt, and streamed zstd -dc | gzip -1 over SSH into tar -xzf - inside the container.",
+      "outcome": "Extracted 2.6G official v0.40.25 distribution cleanly in 1m33s without modifying host OS files."
+    },
+    {
+      "issue": "local/claude-tokyo:ubuntu24 lacked pip3/ensurepip and npm for SDK verification.",
+      "fix": "Ran official Python (ollama v0.6.5) and JS (ollama v0.6.4) client checks inside disposable hardened python:3.12-slim and node:22-slim containers sharing the Ollama container's network namespace.",
+      "outcome": "Both SDKs installed cleanly and returned valid responses at >104 tok/s."
+    }
+  ]
+}
