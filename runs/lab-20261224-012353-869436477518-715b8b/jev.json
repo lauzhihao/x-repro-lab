@@ -1,0 +1,278 @@
+{
+  "post": {
+    "url": "https://x.com/0xmurasame/status/2135780869436477518",
+    "author": "0xmurasame",
+    "datetime": "2026-12-23T16:53:34.000Z",
+    "text": "20 repos to feed Claude Code first:\n\n> 3D engines & playable sims:\n\n1. Godot Engine → full open-source 3D and 2D game engine with clean scriptable scenes · 122.8K ★\n\nhttps://\ngithub.com/godotengine/go\ndot\n…\n\n2. Three.js → 60fps WebGL and WebGPU 3D worlds, wet tarmac and rain lighting in one browser tab · 122.2K ★\n\nhttps://\ngithub.com/mrdoob/three.js\n\n3. Bevy → fast data-driven Rust 3D game engine built for real-time simulations · 50.8K ★\n\nhttps://\ngithub.com/bevyengine/bevy\n\n4. Phaser → instant HTML5 game loop, physics and arcade engine for fast prototypes · 41.1K ★\n\nhttps://\ngithub.com/phaserjs/phaser\n\n5. Babylon.js → full PBR 3D web engine with shadows, reflections and native WebGPU · 26.8K ★\n\nhttps://\ngithub.com/BabylonJS/Baby\nlon.js\n…\n\n> Blender 5.2, WebGL stacks & physics:\n\n6. Blender MCP → connects Claude Opus 5.6 straight into live Blender 5.2 scenes and render loops · 40.9K ★\n\nhttps://\ngithub.com/ahujasid/mcp-f\nor-blender\n…\n\n7. React Three Fiber → build interactive 3D worlds and cameras like clean React components · 34.6K ★\n\nhttps://\ngithub.com/pmndrs/react-t\nhree-fiber\n…\n\n8. PlayCanvas → lightweight browser 3D engine made for high-fps racing and physics sims · 17.6K ★\n\nhttps://\ngithub.com/playcanvas/eng\nine\n…\n\n9. Drei → battle-tested cameras, skies, wet reflections and studio lighting helpers for R3F · 10.3K ★\n\nhttps://\ngithub.com/pmndrs/drei\n\n10. Rapier → blazing fast Rust and WASM 3D rigid-body physics for real collisions and grip · 6.5K ★\n\nhttps://\ngithub.com/dimforge/rapier\n\n> shaders, post-FX, camera timelines & motion:\n\n11. HyperFrames → writes HTML and renders crisp 60fps launch films with 450+ studio blocks · 112.7K ★\n\nhttps://\ngithub.com/heygen-com/hyp\nerframes\n…\n\n12. Theatre.js → visual camera and scene keyframe timeline editor for cinema 3D shots · 13.4K ★\n\nhttps://\ngithub.com/theatre-js/the\natre\n…\n\n13. Three-Mesh-BVH → ultra-fast raycasting and collision acceleration for dense 3D meshes · 3.7K ★\n\nhttps://\ngithub.com/gkjohnson/thre\ne-mesh-bvh\n…\n\n14. LYGIA → reusable GLSL and WGSL shader library for rain, water, fog and studio light · 3.6K ★\n\nhttps://\ngithub.com/patriciogonzal\nezvivo/lygia\n…\n\n15. Postprocessing → bloom, motion blur, tone mapping and cinema color grading for WebGL · 3.1K ★\n\nhttps://\ngithub.com/pmndrs/postpro\ncessing\n…\n\n> Claude skills, deterministic capture & sound:\n\n16. Anthropic Skills → official Anthropic agent skills pack built directly for Claude Code · 211.2K ★\n\nhttps://\ngithub.com/anthropics/ski\nlls\n…\n\n17. Playwright → deterministic headless frame-by-frame capture for exact render pipelines · 103.3K ★\n\nhttps://\ngithub.com/microsoft/play\nwright\n…\n\n18. FFmpeg → studio bt709 color mastering, 60fps encoding and clean audio muxing · 70.3K ★\n\nhttps://\ngithub.com/FFmpeg/FFmpeg\n\n19. Tone.js → procedural engine hums, UI clicks, impacts and soundtracks synced in code · 15.1K ★\n\nhttps://\ngithub.com/Tonejs/Tone.js\n\n20. MMAudio → watches silent rendered 3D frames and generates synced foley and SFX · 2.5K ★\n\nhttps://\ngithub.com/hkchengrex/MMA\nudio\n…\n\nstart with 3, not 20: Three.js, Blender MCP, Rapier\n\npause the video at 0:23 to grab all 20 repos in one frame\n\npaste this post into Claude Code and let it wire what your 3D build actually needs\n\nthen read the full Opus 5.6 3D motion studio guide below ↓",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/0xmurasame",
+      "https://t.co/xBLM6lw9DR",
+      "https://github.com/godotengine/godot…",
+      "https://t.co/9YwHvZZDqN",
+      "https://github.com/mrdoob/three.js",
+      "https://t.co/Gr0bM8lHZM",
+      "https://github.com/bevyengine/bevy",
+      "https://t.co/qrKPkvxBjH",
+      "https://github.com/phaserjs/phaser",
+      "https://t.co/qAErxJG0GU",
+      "https://github.com/BabylonJS/Babylon.js…",
+      "https://t.co/7KarfzjWZJ",
+      "https://github.com/ahujasid/mcp-for-blender…",
+      "https://t.co/kkNeYOY4nn",
+      "https://github.com/pmndrs/react-three-fiber…",
+      "https://t.co/Dfh6qeYIBA",
+      "https://github.com/playcanvas/engine…",
+      "https://t.co/5Z9oPVCq9y",
+      "https://github.com/pmndrs/drei",
+      "https://t.co/PkjR0slolg",
+      "https://github.com/dimforge/rapier",
+      "https://t.co/9ZDWMBOMqh",
+      "https://github.com/heygen-com/hyperframes…",
+      "https://t.co/kOTXu0E0VB",
+      "https://github.com/theatre-js/theatre…",
+      "https://t.co/r52ZaSscv7",
+      "https://github.com/gkjohnson/three-mesh-bvh…",
+      "https://t.co/XTxPHYsiSn",
+      "https://github.com/patriciogonzalezvivo/lygia…",
+      "https://t.co/bgDbifzaZ2",
+      "https://github.com/pmndrs/postprocessing…",
+      "https://t.co/VoJVJ4AO5S",
+      "https://github.com/anthropics/skills…",
+      "https://t.co/ISGS9Q5Uw1",
+      "https://github.com/microsoft/playwright…",
+      "https://t.co/CghjaryH4A",
+      "https://github.com/FFmpeg/FFmpeg",
+      "https://t.co/EbUrEwRIJQ",
+      "https://github.com/Tonejs/Tone.js",
+      "https://t.co/yg4Dr6rEto",
+      "https://github.com/hkchengrex/MMAudio…",
+      "https://x.com/0xmurasame/status/2135780869436477518?t=23",
+      "https://x.com/0xmurasame/status/2135780869436477518",
+      "https://x.com/0xmurasame/status/2135780869436477518/analytics",
+      "https://github.com/godotengine/godot"
+    ],
+    "linked": [
+      "https://github.com/godotengine/godot",
+      "https://github.com/mrdoob/three.js",
+      "https://github.com/bevyengine/bevy"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "godotengine/godot",
+      "description": "Godot Engine – Multi-platform 2D and 3D game engine",
+      "diskUsage": 2029873,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "godotengine/godot",
+      "primaryLanguage": {
+        "name": "C++"
+      },
+      "stargazerCount": 122784,
+      "readme_excerpt": "# Godot Engine\n\n<p align=\"center\">\n  <a href=\"https://godotengine.org\">\n    <img src=\"misc/logo/logo_outlined.svg\" width=\"400\" alt=\"Godot Engine logo\">\n  </a>\n</p>\n\n## 2D and 3D cross-platform game engine\n\n**[Godot Engine](https://godotengine.org) is a feature-packed, cross-platform\ngame engine to create 2D and 3D games from a unified interface.** It provides a\ncomprehensive set of [common tools](https://godotengine.org/features), so that\nusers can focus on making games without having to reinvent the wheel. Games can\nbe exported with one click to a number of platforms, including the major desktop\nplatforms (Linux, macOS, Windows), mobile platforms (Android, iOS), as well as\nWeb-based platforms and [consoles](https://godotengine.org/consoles).\n\n## Free, open source and community-driven\n\nGodot is completely free and open source under the very permissive [MIT license](https://godotengine.org/license).\nNo strings attached, no royalties, nothing. The users' games are theirs, down\nto the last line of engine code. Godot's development is fully independent and\ncommunity-driven, empowering users to help shape their engine to match their\nexpectations. It is supported by the [Godot Foundation](https://godot.foundation/)\nnot-for-profit.\n\nBefore being open sourced in [February 2014](https://github.com/godotengine/godot/commit/0b806ee0fc9097fa7bda7ac0109191c9c5e0a1ac),\nGodot had been developed by [Juan Linietsky](https://github.com/reduz) and\n[Ariel Manzur](https://github.com/punto-) for several years as an in-house\nengine, used to publish several work-for-hire titles.\n\n![Screenshot of a 3D scene in the Godot Engine editor](https://raw.githubusercontent.com/godotengine/godot-design/master/screenshots/editor_tps_demo_1920x1080.jpg)\n\n## Getting the engine\n\n### Binary downloads\n\nOfficial binaries for the Godot editor and the export templates can be found\n[on the Godot website](https://godotengine.org/download).\n\n### Compiling from source\n\n[See the official docs](https://docs.godotengine.org/en/latest/engine_details/development/compiling)\nfor compilation instructions for every supported platform.\n\n## Community and contributing\n\nGodot is not only an engine but an ever-growing community of users and engine\ndevelopers. The main community channels are listed [on the homepage](https://godotengine.org/community).\n\nThe best way to get in touch with the core engine developers is to join the\n[Godot Contributors Chat](https://chat.godotengine.org).\n\nTo get started contributing to the project, see the [contributing guide](CONTRIBUTING.md).\nThis document also includes guidelines for reporting bugs.\n\n## Documentation and demos\n\nThe official documentation is hosted on [Read the Docs](https://docs.godotengine.org).\nIt is maintained by the Godot community in its own [GitHub repository](https://github.com/godotengine/godot-docs).\n\nThe [class reference](https://docs.godotengine.org/en/latest/classes/)\nis also accessible from the Godot editor.\n\nWe also maintain official demos in their own [GitHub repository](https://github.com/godotengine/godot-demo-projects)\nas well as the [Asset Store](https://store.godotengine.org/).\n\nThere are also a number of other\n[learning resources](https://docs.godotengine.org/en/latest/community/tutorials.html)\nprovided by the community, such as text and video tutorials, demos, etc.\nConsult the [community channels](https://godotengine.org/community)\nfor more information.\n\n[![Code Triagers Badge](https://www.codetriage.com/godotengine/godot/badges/users.svg)](https://www.codetriage.com/godotengine/godot)\n[![Translate on Weblate](https://hosted.weblate.org/widgets/godot-engine/-/godot/svg-badge.svg)](https://hosted.weblate.org/engage/godot-engine/?utm_source=widget)\n"
+    },
+    {
+      "slug": "mrdoob/three.js",
+      "description": "JavaScript 3D Library.",
+      "diskUsage": 1720006,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "mrdoob/three.js",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 122229,
+      "readme_excerpt": "# three.js\n\n[![NPM Package][npm]][npm-url]\n[![Build Size][build-size]][build-size-url]\n[![NPM Downloads][npm-downloads]][npmtrends-url]\n[![jsDelivr Downloads][jsdelivr-downloads]][jsdelivr-url]\n[![Discord][discord]][discord-url]\n\n#### JavaScript 3D library\n\nThe aim of the project is to create an easy-to-use, lightweight, cross-browser, general-purpose 3D library. The current builds only include WebGL and WebGPU renderers but SVG and CSS3D renderers are also available as addons.\n\n[Examples](https://threejs.org/examples/) &mdash;\n[Docs](https://threejs.org/docs/) &mdash;\n[Manual](https://threejs.org/manual/) &mdash;\n[Wiki](https://github.com/mrdoob/three.js/wiki) &mdash;\n[Migrating](https://github.com/mrdoob/three.js/wiki/Migration-Guide) &mdash;\n[Questions](https://stackoverflow.com/questions/tagged/three.js) &mdash;\n[Forum](https://discourse.threejs.org/) &mdash;\n[Discord](https://discord.gg/56GBJwAnUS)\n\n### Usage\n\nThis code creates a scene, a camera, and a geometric cube, and it adds the cube to the scene. It then creates a `WebGL` renderer for the scene and camera, and it adds that viewport to the `document.body` element. Finally, it animates the cube within the scene for the camera.\n\n```javascript\nimport * as THREE from 'three';\n\nconst width = window.innerWidth, height = window.innerHeight;\n\n// init\n\nconst camera = new THREE.PerspectiveCamera( 70, width / height, 0.01, 10 );\ncamera.position.z = 1;\n\nconst scene = new THREE.Scene();\n\nconst geometry = new THREE.BoxGeometry( 0.2, 0.2, 0.2 );\nconst material = new THREE.MeshNormalMaterial();\n\nconst mesh = new THREE.Mesh( geometry, material );\nscene.add( mesh );\n\nconst renderer = new THREE.WebGLRenderer( { antialias: true } );\nrenderer.setSize( width, height );\nrenderer.setAnimationLoop( animate );\ndocument.body.appendChild( renderer.domElement );\n\n// animation\n\nfunction animate( time ) {\n\n\tmesh.rotation.x = time / 2000;\n\tmesh.rotation.y = time / 1000;\n\n\trenderer.render( scene, camera );\n\n}\n```\n\nIf everything goes well, you should see [this](https://jsfiddle.net/w43x5Lgh/).\n\n### Cloning this repository\n\nCloning the repo with all its history results in a ~2 GB download. If you don't need the whole history you can use the `depth` parameter to significantly reduce download size.\n\n```sh\ngit clone --depth=1 https://github.com/mrdoob/three.js.git\n```\n\n### Change log\n\n[Releases](https://github.com/mrdoob/three.js/releases)\n\n\n[npm]: https://img.shields.io/npm/v/three\n[npm-url]: https://www.npmjs.com/package/three\n[build-size]: https://badgen.net/bundlephobia/minzip/three\n[build-size-url]: https://bundlephobia.com/result?p=three\n[npm-downloads]: https://img.shields.io/npm/dw/three\n[npmtrends-url]: https://www.npmtrends.com/three\n[jsdelivr-downloads]: https://data.jsdelivr.com/v1/package/npm/three/badge?style=rounded\n[jsdelivr-url]: https://www.jsdelivr.com/package/npm/three\n[discord]: https://img.shields.io/discord/685241246557667386\n[discord-url]: https://discord.gg/56GBJwAnUS\n"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "Godot 开源跨平台 2D 与 3D 游戏引擎",
+    "title_en": "Godot Engine: Open-Source 2D and 3D Game Engine",
+    "github_repo_slug": "godotengine/godot",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "godotengine/godot",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Download official binaries for the Godot editor and export templates from https://godotengine.org/download.",
+      "Alternatively, clone the repository and compile from source using the official documentation at https://docs.godotengine.org/en/latest/engine_details/development/compiling.",
+      "Optionally clone and test official demo projects from https://github.com/godotengine/godot-demo-projects."
+    ],
+    "verification_goal_en": "Run Godot Engine locally (via official Linux binary or source build) in a headless container and verify execution of a scriptable 2D or 3D scene from a sample or demo project.",
+    "detected_requirements_en": [
+      "Supported OS such as Linux, macOS, or Windows",
+      "C++ build toolchain if compiling from source"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3019,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.91,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.88,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.1,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.91
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.88
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.1
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

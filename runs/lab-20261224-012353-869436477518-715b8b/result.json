@@ -1,0 +1,72 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Godot Engine is a free MIT-licensed cross-platform 2D and 3D game engine with human-readable text scenes, GDScript scripting, built-in physics, and headless CLI execution for developers and automated simulation pipelines.",
+  "summary_en": "Downloaded official Godot 4.8-stable Linux x86_64 binary (64 MB zip, 133 MB single executable) and ran it inside a locked-down GPU container on ubuntu_rtx5060. Verified custom unified 3D+2D physics scenes headlessly (120 ticks / 2.0s sim in 4.84 ms uncapped), sparse-cloned and ran three official 2D/3D demo projects cleanly after --import, and rendered a 1280x720 Vulkan 1.4.312 Forward+ 3D frame on the NVIDIA GeForce RTX 5060 with zero stderr errors.",
+  "highlights": [
+    "Self-contained 133 MB Linux binary (64 MB zip) links only libm and libc at load time, starts headlessly in 431.9-450.9 ms, and passes standalone GDScript execution in 434.5 ms (23 us script logic).",
+    "Custom unified 3D+2D physics scene (.tscn + GDScript signals) simulated 120 ticks (2.0s at 60 Hz) in 4.84 ms wall time (~412x real-time) with --fixed-fps 60 and 134 MiB peak RSS.",
+    "Offscreen Xvfb rendering succeeded cleanly on both Vulkan 1.4.312 Forward+ (NVIDIA GeForce RTX 5060, 5853.0 ms, 0 stderr) and OpenGL3 Compatibility (Mesa llvmpipe, 3431.7 ms, 0 stderr) when paired with --audio-driver Dummy."
+  ],
+  "metrics": [
+    {
+      "name": "Official Linux binary size (4.8-stable)",
+      "claimed": "Official binary download",
+      "observed": "66,987,858 bytes zipped (64 MB); 133 MB extracted",
+      "note": "Extracts in 0.477s; only libm.so.6 and libc.so.6 required via ldd"
+    },
+    {
+      "name": "Headless startup latency (--headless --quit)",
+      "claimed": "Scriptable headless engine",
+      "observed": "450.9 ms cold; 431.9-444.3 ms warm",
+      "note": "Peak child RSS 229,700 KB; zero stderr"
+    },
+    {
+      "name": "Custom 3D+2D physics simulation (120 ticks / 2.0s)",
+      "claimed": "Scriptable 2D and 3D scenes",
+      "observed": "4.84 ms internal wall time (194.8 ms total process) with --fixed-fps 60; 1994.77 ms without",
+      "note": "Sphere dropped y=5.000 -> 0.556 (first impact tick 59); crate y=3.200 -> 0.495; 2 signals fired; peak RSS 137,320 KB"
+    },
+    {
+      "name": "Official demo import and 60-frame headless run",
+      "claimed": "Run official demo projects",
+      "observed": "dodge_the_creeps (2D): 2845.9 ms import / 612.0 ms run (0 stderr); squash_the_creeps (3D): 1940.7 ms / 613.4 ms; kinematic_character (3D): 1948.1 ms / 611.6 ms",
+      "note": "All 3 demos exit rc=0 after --headless --import; demo repo features tag is 4.7"
+    },
+    {
+      "name": "Offscreen 1280x720 3D render (52 frames, Xvfb)",
+      "claimed": "3D rendering engine",
+      "observed": "Vulkan 1.4.312 Forward+ (RTX 5060): 5853.0 ms, 0 stderr; OpenGL3 (llvmpipe): 3431.7 ms, 0 stderr",
+      "note": "Identical physics state at frame 52 (sphere_y=1.489, crate_y=0.512) with --audio-driver Dummy"
+    },
+    {
+      "name": "Source repo shallow clone (master 4.9.0-dev)",
+      "claimed": "Clone and compile from source",
+      "observed": "525 MB disk, ~14,500 files, 26.96s clone",
+      "note": "SConstruct requires SCons >= 4.4 and Python >= 3.10; source build skipped"
+    }
+  ],
+  "gotchas": [
+    "Running freshly cloned official demos headlessly before `--headless --import` triggers 68-150 stderr warnings/errors (missing `.godot/imported` assets and invalid UIDs) and causes `3d/kinematic_character` to exit with rc=1.",
+    "Windowed/Xvfb runs inside minimal Linux containers without PulseAudio/ALSA emit audio init errors unless `--audio-driver Dummy` is passed.",
+    "In Godot 4.8-stable, `--headless` without `--fixed-fps` paces physics to wall real-time (~1995 ms for 2.0s sim), whereas adding `--fixed-fps 60` runs uncapped (~4.8 ms for 2.0s sim); also `physics/3d/physics_engine=DEFAULT` still resolves to GodotPhysics3D unless explicitly switched to Jolt Physics.",
+    "Official `godot-demo-projects` master branch still declares `features=4.7`; `3d/kinematic_character` emits old mesh surface upgrade warnings and `3d/squash_the_creeps` logs 4 leaked ObjectDB instances at exit on 4.8-stable."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Downloading Godot_v4.8-stable_linux.x86_64.zip inside local/claude-tokyo:ubuntu24 stalled at 704 KB after 180s and a range probe timed out after HTTP 302.",
+      "fix": "Cancelled the stalled container, downloaded the official release archive locally (13.468s at 4.98 MB/s), and transferred it into the remote /work directory via scp.",
+      "outcome": "Resolved; archive extracted and verified cleanly inside the GPU container."
+    },
+    {
+      "issue": "Container image local/claude-tokyo:ubuntu24 lacks `unzip` and `git` (and `--cap-drop=ALL` non-root prevents installing packages).",
+      "fix": "Extracted the binary archive using Python's `zipfile` module and performed shallow/sparse git clones locally before streaming the selected demo folders into /work.",
+      "outcome": "Resolved; all binary, source inspection, and demo tests completed without modifying the image."
+    },
+    {
+      "issue": "Initial Xvfb rendering runs emitted PulseAudio/ALSA missing-device errors before falling back to dummy audio.",
+      "fix": "Added `--audio-driver Dummy` to Godot render invocations.",
+      "outcome": "Resolved; both Vulkan Forward+ and OpenGL3 renders exited rc=0 with 0 stderr lines."
+    }
+  ]
+}
