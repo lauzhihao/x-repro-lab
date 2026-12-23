@@ -1,0 +1,68 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Anthropic Sandbox Runtime (srt) wraps arbitrary CLI processes and local MCP servers in OS-level filesystem and proxy-enforced network sandboxes (Seatbelt on macOS, bubblewrap on Linux, WFP on Windows) without requiring Docker.",
+  "summary_en": "Verified @anthropic-ai/sandbox-runtime v0.0.84 (repo commit 47408b1) end to end on macOS 26.7.3 ARM64 Seatbelt after a bounded Linux Docker probe on ubuntu_rtx5060 showed hardened containers and Ubuntu 24.04 AppArmor block unprivileged user namespaces and lack bwrap/socat/rg. All 17/17 CLI policy checks (network allowlist, denylist precedence over wildcard, direct --noproxy bypass block, denyRead, default-deny write, denyWrite, built-in .git/config protection, /tmp symlink canonicalization, and fail-closed config) and all 4/4 real @modelcontextprotocol/server-filesystem JSON-RPC checks passed with ~155 ms median wrapper overhead. The post's 84% permission-prompt reduction claim comes from internal Claude Code telemetry and cannot be independently measured from the standalone CLI.",
+  "highlights": [
+    "Fast, zero-container setup on macOS: npm install takes 5.1s (5 packages), TypeScript build completes in 2.5s, and typecheck passes cleanly in 5.5s.",
+    "Strong dual isolation verified: proxy returns 403 for non-allowlisted and explicitly denied domains (deniedDomains overrides *.anthropic.com), direct --noproxy '*' bypass fails at the OS level, .git/config is protected automatically inside allowWrite, and /tmp symlinks are canonicalized properly.",
+    "Effective OS defense-in-depth for MCP servers: even when @modelcontextprotocol/server-filesystem was granted CLI root access to sensitive-folder and fake-secrets, srt blocked writes and reads with EPERM while allowing workspace operations."
+  ],
+  "metrics": [
+    {
+      "name": "Permission prompt reduction",
+      "claimed": "84%",
+      "observed": "not independently measurable",
+      "note": "Anthropic internal Claude Code telemetry claim; standalone srt CLI does not emit prompt-reduction metrics."
+    },
+    {
+      "name": "npm install time (isolated prefix)",
+      "claimed": "npm install -g @anthropic-ai/sandbox-runtime",
+      "observed": "5.149s (5 packages, v0.0.84)",
+      "note": "Measured on macOS ARM64 with Node v22.21.1 and npm 10.9.4."
+    },
+    {
+      "name": "Source clone / install / build / typecheck",
+      "claimed": "TypeScript repo",
+      "observed": "clone 4.185s; npm ci 56.674s; build 2.481s; typecheck 5.466s",
+      "note": "Commit 47408b1 on macOS ARM64; 0 compile or typecheck errors."
+    },
+    {
+      "name": "CLI policy & security checks",
+      "claimed": "Allow valid ops, block denied domains and restricted files",
+      "observed": "17/17 passed",
+      "note": "Includes network allow/block/deny-precedence/--noproxy bypass, fs denyRead/allowWrite/default-deny/denyWrite/.git/config, /tmp symlinks, and fail-closed missing config."
+    },
+    {
+      "name": "Filesystem MCP server sandboxing",
+      "claimed": "Blocked writes fail with EPERM",
+      "observed": "4/4 passed (write_file denied with EPERM, read_text_file denied with EPERM)",
+      "note": "Tested with @modelcontextprotocol/server-filesystem v1.0.0 over stdio JSON-RPC."
+    },
+    {
+      "name": "Startup latency overhead (echo hi, n=5)",
+      "claimed": "zero Docker overhead",
+      "observed": "unsandboxed median 5.5ms (mean 5.6ms) vs srt median 160.3ms (mean 161.2ms)",
+      "note": "~154.8ms median per-command wrapper startup overhead on macOS 26.7.3 ARM64."
+    }
+  ],
+  "gotchas": [
+    "Hardened Linux Docker containers (--cap-drop=ALL --security-opt=no-new-privileges) on Ubuntu 24.04 with AppArmor userns restrictions block unshare -Ur true (Operation not permitted), and node:22-slim lacks rg, bwrap, and socat; source inspection shows enableWeakerNestedSandbox still invokes bwrap --unshare-user.",
+    "Package declares engines.node >= 22.12.0, so older Ubuntu images shipping Node 18 (e.g., v18.19.1) cannot run it without upgrading Node.",
+    "The README MCP snippet uses npx -y @modelcontextprotocol/server-filesystem; if the package is not cached and registry.npmjs.org is not in allowedDomains, pre-install locally and invoke node .../dist/index.js instead.",
+    "The repository's npm test script runs bun test, so contributors without Bun installed cannot execute unit tests via Node/npm alone.",
+    "On macOS, install srt outside every allowWrite path (per README security note) so sandboxed commands cannot overwrite the srt binary itself."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Inside the hardened ubuntu_rtx5060 Docker probe (--cap-drop=ALL), npm install -g --prefix /work/npm-global failed with EACCES creating /work/npm-global on the host-mounted directory.",
+      "fix": "Switched npm prefix to /tmp/npm-global inside the writable container filesystem.",
+      "outcome": "Install succeeded (5 packages in 10s, v0.0.84) and surfaced the exact missing Linux runtime dependency error (rg, bwrap, socat)."
+    },
+    {
+      "issue": "Ubuntu 24.04 host AppArmor restriction and hardened Docker flags blocked user namespaces, and local/claude-tokyo:ubuntu24 only had Node v18.19.1; orin_64g SSH timed out.",
+      "fix": "Shifted full live OS-sandbox verification to mac_headless (macOS 26.7.3 ARM64 Seatbelt backend, Node v22.21.1) while keeping all work strictly isolated inside the run temp directory.",
+      "outcome": "Completed full end-to-end verification across CLI policy tests, real MCP server JSON-RPC tests, source build/typecheck, and startup latency benchmarks."
+    }
+  ]
+}
