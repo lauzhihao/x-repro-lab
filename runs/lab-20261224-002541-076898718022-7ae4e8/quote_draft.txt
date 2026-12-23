@@ -1,0 +1,3 @@
+If you run local MCP servers or CLI tools and want file and network sandboxing without Docker, try srt. It installs in 5.1s with ~155ms startup overhead on macOS, though it needs Node 22.12+.
+
+Full hands-on test log & gotchas in the reply below.

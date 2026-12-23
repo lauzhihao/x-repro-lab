@@ -292,3 +292,8 @@ Measured wrapper startup overhead: **~154.8 ms median** (~155.6 ms mean) per `sr
 - The README MCP snippet uses npx -y @modelcontextprotocol/server-filesystem; if the package is not cached and registry.npmjs.org is not in allowedDomains, pre-install locally and invoke node .../dist/index.js instead.
 - The repository's npm test script runs bun test, so contributors without Bun installed cannot execute unit tests via Node/npm alone.
 - On macOS, install srt outside every allowWrite path (per README security note) so sandboxed commands cannot overwrite the srt binary itself.
+
+### Quote Tweet Draft
+> If you run local MCP servers or CLI tools and want file and network sandboxing without Docker, try srt. It installs in 5.1s with ~155ms startup overhead on macOS, though it needs Node 22.12+.
+> 
+> Full hands-on test log & gotchas in the reply below.
