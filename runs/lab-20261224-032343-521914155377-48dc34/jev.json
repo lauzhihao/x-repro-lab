@@ -1,0 +1,246 @@
+{
+  "post": {
+    "url": "https://x.com/JamesWard/status/2135809521914155377",
+    "author": "JamesWard",
+    "datetime": "2026-12-23T18:47:26.000Z",
+    "text": "Built 3 more \n@blood_lang\n libs so I could add MCP Events support to blood-mcp and switch rss2mcp to Blood:\n\nhttps://\ngithub.com/jamesward/bloo\nd-fetch\n…\n\nhttps://\ngithub.com/jamesward/bloo\nd-feed\n…\n\nhttps://\ngithub.com/jamesward/bloo\nd-html\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/JamesWard",
+      "https://x.com/blood_lang",
+      "https://t.co/CjhWTNH6wx",
+      "https://github.com/jamesward/blood-fetch…",
+      "https://t.co/1SHPVehAiw",
+      "https://github.com/jamesward/blood-feed…",
+      "https://t.co/M4oEZmt5TK",
+      "https://github.com/jamesward/blood-html…",
+      "https://x.com/JamesWard/status/2135809521914155377",
+      "https://x.com/JamesWard/status/2135809521914155377/analytics",
+      "https://github.com/jamesward/blood-fetch",
+      "https://github.com/jamesward/blood-feed",
+      "https://github.com/jamesward/blood-html"
+    ],
+    "linked": [
+      "https://github.com/jamesward/blood-fetch",
+      "https://github.com/jamesward/blood-feed",
+      "https://github.com/jamesward/blood-html"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "jamesward/blood-fetch",
+      "description": "Fetching untrusted URLs in Blood: SSRF checks, redirects, size and time limits, and its own TLS 1.2 client for hosts without TLS 1.3",
+      "diskUsage": 49,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "jamesward/blood-fetch",
+      "primaryLanguage": {
+        "name": "Shell"
+      },
+      "stargazerCount": 0,
+      "readme_excerpt": "# blood-fetch\n\nFetching URLs that someone else chose (a feed, a link preview, a webhook target) with\n[Blood](https://github.com/anomalyco/blood), without letting them aim your server at itself or\nyour network. Hosts that don't speak TLS 1.3, which is all Blood's TLS speaks, are read with this\npackage's own TLS 1.2 client. Package and namespace `fetch`.\n\n> Blood is pre-alpha, and so is this library.\n\n```blood\nprovide { fetch.Client = fetch.Client.Live(fetch.Config { user_agent: \"myapp/1.0\" }) } {\n    let r = fetch.Client.get(\"https://example.com/feed.xml\")?\n    let text = r.text()     // the body; r.body has the bytes\n    let url = r.url         // where it ended up, after redirects\n}\n```\n\n## What it refuses\n\n- Schemes other than `http` and `https` (`https` alone with `allow_http: false`), URLs with\n  credentials (`https://user:pass@host/`), and anything that isn't an absolute URL.\n  `fetch.check_url(text)` applies these rules alone.\n- Hosts that resolve to loopback, private, link-local, shared (`[REDACTED_IP]/10`) or other\n  non-global addresses, on every hop, checked on the address connected to, so DNS rebinding\n  between check and connect doesn't get through. `allow_private: true` turns this off, for tests.\n- More than `max_redirects` redirects (5), bodies over `max_bytes` (5 MiB), connections slower\n  than `connect_ms` (16 s), and fetches longer than `timeout_ms` (20 s) in all.\n\nA redirect is followed to wherever it points, under the same rules, relative or not. A final\nresponse that isn't a 2xx is an error.\n\n## Errors\n\n`fetch.Error` is `Invalid`, `Blocked`, `Unreachable`, `Status { status }`, `TooLarge` or\n`TooManyRedirects`, each naming the URL asked for. `e.message()` says what went wrong in a\nsentence, and `e.transient()` whether trying later might help: unreachable, 5xx, or 429.\n\n## TLS 1.2 hosts\n\nBlood's TLS speaks TLS 1.3 alone. When a host refuses that handshake for its version, the hop\nis tried again with this package's own TLS 1.2 client, `fetch.Tls12` (`tls12_fallback`, on by\ndefault), plugged into Blood's HTTP client as its TLS (`fetch.Tls12.Live`, an `http.Tls`). The\nconnection is still dialed and checked by `pkg/http`, so every rule above holds, and redirects,\nlimits and the response are handled the same way. `Response.tls12` says which way the last hop\nwent.\n\n`fetch.Tls12` takes the narrowest profile such hosts accept:\n\n- ECDHE over X25519, P-256 or P-384, signed by the certificate's RSA (PKCS #1 v1.5 or PSS),\n  ECDSA or Ed25519 key, with AES-GCM or ChaCha20-Poly1305. No RSA key exchange, finite-field\n  DHE, CBC or compression.\n- The extended master secret (RFC 7627) and secure renegotiation (RFC 5746) are required.\n  Renegotiation is refused, and no session is resumed.\n- A ServerHello carrying TLS 1.3's downgrade mark (RFC 8446 §4.1.3) is refused, so an attacker\n  who blocks TLS 1.3 can't talk a TLS 1.3 server down to TLS 1.2.\n- Certificates are checked by `pkg/tls` against the system's roots (`std.sys.TlsRoots`), as\n  TLS 1.3 connections are, and a connection closed without `close_notify` is an error.\n\n`fetch.Client.Live` remembers up to 1,000 hosts that needed TLS 1.2, so later fetches of them\nskip the TLS 1.3 attempt; one that has since moved to TLS 1.3 is forgotten and read over TLS 1.3.\n`fetch.get(config, url, mut hosts)` is the same without the service: pass the list yourself,\nand it adds and removes hosts as it learns.\n\nAny `pkg/http` request can speak TLS 1.2 the same way: provide `fetch.Tls12.Live` (with\n`http.DnsLookup`) where it would provide `http.tls.Live`. `fetch.Tls12` itself is sans-I/O\n(`new`, `feed`, `seal`, `close_notify`), for other transports.\n\nA client certificate is never sent: when a server asks for one, it gets an empty Certificate.\n\n### Review\n\n`fetch.Tls12` is new, hand-written TLS. It is built on `pkg/tls`'s certificate and signature\nchecks and `std.crypto`'s ciphers, which Blood marks as pre-alpha and unaudited.\n\nIt had an independent review against RFC 5246, 5288, 5746, 7627, 7905, 8422 and 8446 §4.1.3.\nThe review found nothing critical or high, and its findings were fixed:\n\n- a descriptor closed after a failed `connect`, which the caller still owned;\n- a remembered TLS 1.2 host that moved to TLS 1.3 only staying unreachable;\n- a fallback that could outlast `timeout_ms`;\n- smaller robustness and hygiene fixes.\n\nNot done, as in Blood's TLS 1.3: certificate revocation (OCSP, CRLs) and Certificate\nTransparency.\n\n## Config\n\n| Field | Default | |\n|---|---|---|\n| `max_bytes` | "
+    },
+    {
+      "slug": "jamesward/blood-feed",
+      "description": "RSS and Atom feeds for Blood, checked against Rome",
+      "diskUsage": 215,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "jamesward/blood-feed",
+      "primaryLanguage": {
+        "name": "Java"
+      },
+      "stargazerCount": 0,
+      "readme_excerpt": "# blood-feed\n\nRSS and Atom feeds for [Blood](https://github.com/anomalyco/blood): RSS 0.9x, 1.0 (RDF) and\n2.0, Atom 1.0 and 0.3, read into items with plain-text fields. Package and namespace `feed`.\n\n> Blood is pre-alpha, and so is this library.\n\n```blood\nlet f = feed.parse(bytes, \"https://example.com/feed.xml\")?\nfor item in f.items {\n    let when = item.date()      // published, else updated (ms since 1970)\n    let key = item.key()        // the guid or id, else the link\n    let text = item.summary     // plain text; item.summary_html has the markup\n}\n```\n\n## Reading\n\n`feed.parse(bytes, url)` answers a `feed.Feed`: its `kind` (`Rss`, `Rdf`, `Atom`), `title`,\n`link` and `items`, in document order. Each `feed.Item` has:\n\n| Field | From |\n|---|---|\n| `id` | RSS `guid`, Atom `id` |\n| `title` | `title`, as text |\n| `link` | Atom `link` with `rel=\"alternate\"` (or none), RSS `link`, else a `guid` without `isPermaLink=\"false\"` |\n| `published` | `pubDate`, `dc:date`, Atom `published` (0.3: `issued`) |\n| `updated` | Atom `updated` (0.3: `modified`) |\n| `author` | RSS `author`, `dc:creator`, Atom `author/name`: the first |\n| `categories` | RSS `category`, Atom `category/@term` |\n| `summary`, `summary_html` | RSS `description`, Atom `summary` |\n| `content`, `content_html` | `content:encoded`, Atom `content` (xhtml too), several joined by a blank line |\n\n- Text fields are plain text, by [blood-html](https://github.com/jamesward/blood-html)'s\n  `html.text`; `summary_html` and `content_html` keep the markup as the feed wrote it.\n- Elements of other namespaces aren't the item's own: `media:content` isn't its content, and\n  `media:category` isn't a category.\n- Dates are milliseconds since 1970: RFC 822 (`Thu, 01 Jan 2026 [REDACTED_IP] GMT`, with\n  two-digit years, US zone names, numeric zones or none) and RFC 3339, also without a zone (UTC)\n  or as a date alone. `feed.parse_date(text)` reads one.\n- Documents declared ISO-8859-1, Windows-1252 or US-ASCII are transcoded; others are read as\n  UTF-8, without a BOM.\n\n## Safety\n\nFeeds are read with Blood's `pkg/xml`, which loads no DTD and no external entity. A `DOCTYPE`\nis skipped (RSS 0.91 feeds declare one), and a reference to an entity a DTD would declare\n(`&xxe;`) stands for nothing.\n\n## When it isn't a feed\n\n`feed.Error` is `Malformed { detail }` (not well-formed XML), `NotAFeed { root }`, or\n`Html { feeds }` for an HTML page, with the feeds it links to (`<link rel=\"alternate\"\ntype=\"application/rss+xml\">` and Atom), read against the URL it came from.\n`feed.discover(page, url)` finds those links in any page, and `e.message()` says what's wrong\nin a sentence.\n\n## Testing\n\n```sh\nblood test     # unit tests, the corpus, and Rome in Docker when a daemon answers\nblood check && blood lint\n```\n\n| File | Covers |\n|---|---|\n| `feed_tests.blood` | Each format, fields, encodings, entities, errors, discovery, dates |\n| `corpus_tests.blood` | Every item of each corpus feed against what [Rome](https://github.com/rometools/rome) 2.1.2 reads from it (`fixtures/expected.txt`): id, link, title, date, author, categories, summary and content |\n| `rome_tests.blood` | Runs Rome in Docker on the corpus, so `fixtures/expected.txt` can't go stale |\n| `readme_tests.blood` | This README's examples |\n\nThe committed corpus is the Rust and Go blogs' feeds (licensed for redistribution) and ten\nfeeds written for edge cases. A wider one, 24 news and blog feeds with 789 items, was\nchecked too, but isn't redistributed: put such feeds in the gitignored `fixtures/local/corpus`,\nrun `tools/rome-expected.sh`, and the tests check them as well. One difference from Rome is\ndeliberate: an Atom 0.3 entry's publish date is its `issued`, as Atom 0.3 says, where Rome takes\n`modified`.\n"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "用于Blood语言的RSS与Atom订阅解析库",
+    "title_en": "RSS and Atom feed parser library for Blood",
+    "github_repo_slug": "jamesward/blood-fetch",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "jamesward/blood-feed",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone https://github.com/jamesward/blood-feed",
+      "Run `blood test` to execute unit tests, corpus tests against fixtures/expected.txt, and Rome comparison tests when Docker is available",
+      "Run `blood check && blood lint` to verify type checking and linting"
+    ],
+    "verification_goal_en": "Clone jamesward/blood-feed with the Blood toolchain, run `blood test` and `blood check && blood lint`, and verify parsing of RSS 0.9x/1.0/2.0 and Atom 0.3/1.0 feeds, date parsing, encoding transcoding, HTML feed discovery, and corpus comparison against fixtures/expected.txt.",
+    "detected_requirements_en": [
+      "Blood language toolchain (pre-alpha, github.com/anomalyco/blood)",
+      "blood-html library (github.com/jamesward/blood-html)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3019,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.89,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.09,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.89
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.09
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "blood-feed is a pre-alpha RSS (0.9x/1.0/2.0) and Atom (0.3/1.0) feed parser library for the Blood language with plain-text extraction via blood-html, date and encoding handling, XXE-safe XML scanning, HTML feed auto-discovery, and Rome 2.1.2 corpus parity tests.",
+  "summary_en": "Cloned jamesward/blood-feed (commit 990d1b5) in an isolated Ubuntu 24.04 container with Blood v0.0.20, clang 18.1.3, and lld 18.1.3. `blood pkg fetch` verified all 8 locked dependencies, `blood check` and `blood lint` passed with zero findings in the package itself, and `blood test` passed 10/10 tests (matching fixtures/expected.txt with 0 diffs across 12 feeds and 39 items). Independent execution of tools/rome/Main.java with Rome 2.1.2 and jsoup 1.24.1 matched fixtures/expected.txt byte-for-byte (51/51 lines), while a custom smoke test revealed truncated unclosed XML returns Ok instead of Error.Malformed.",
+  "highlights": [
+    "All 10 built-in tests pass in 1,993 ms (468 ms warm), with 0 corpus differences against Rome 2.1.2 across 12 feeds and 39 items; standalone Rome 2.1.2 + jsoup 1.24.1 matched fixtures/expected.txt byte-for-byte (51/51 lines).",
+    "Zero lint findings in jamesward/blood-feed, blood-html, and blood-testcontainers (all 30 advice notices come from Blood v0.0.20 stdlib dependencies http, tar, tls, and xml).",
+    "Release-mode throughput on real committed feeds (50x iterations each): rust-blog.xml (159 KB Atom) parsed in 5.90 ms/feed (25.7 MiB/s, 2.39x faster than dev) and go-blog.atom (325 KB Atom) parsed in 21.74 ms/feed (14.3 MiB/s, 1.67x faster than dev)."
+  ],
+  "metrics": [
+    {
+      "name": "Blood v0.0.20 install",
+      "claimed": "prebuilt Linux x86_64 toolchain via install.sh",
+      "observed": "87,299 ms (download + SHA-256 verify + extract)",
+      "note": "blood 0.0.20 (#46d1449e, store vintage #c0ae8ad1)"
+    },
+    {
+      "name": "blood pkg fetch",
+      "claimed": "fetch locked dependencies from package.lock",
+      "observed": "18,386 ms (8 verified dependencies, rc=0)",
+      "note": "Includes blood-html, blood-testcontainers, and Blood std packages"
+    },
+    {
+      "name": "blood check",
+      "claimed": "type checking passes",
+      "observed": "2,355 ms (rc=0, ok: check)",
+      "note": "First cold check on fresh container"
+    },
+    {
+      "name": "blood lint",
+      "claimed": "lint free of findings in this package",
+      "observed": "370 ms (rc=0, 0 findings in feed/html/testcontainers; 30 advice notices in Blood std deps)",
+      "note": "Matches AGENTS.md requirement"
+    },
+    {
+      "name": "blood test",
+      "claimed": "unit, corpus, README, and Rome tests pass",
+      "observed": "1,993 ms cold / 468 ms warm (10/10 passed, 0 failed, 0 skipped, 0 refused)",
+      "note": "corpus_tests took 59 ms with (0, 0) diffs; rome_tests returned early in 0 ms without Docker"
+    },
+    {
+      "name": "Independent Rome 2.1.2 parity",
+      "claimed": "fixtures/expected.txt matches Rome 2.1.2 + jsoup",
+      "observed": "765 ms runtime, 51/51 lines identical (diff_rc=0, 0 diff lines)",
+      "note": "Verified directly with OpenJDK 21 and the 5 Maven Central JARs from tools/rome/Dockerfile, including Latin-1 and CP-1252"
+    },
+    {
+      "name": "Real-feed parse latency (rust-blog.xml, 158,771 B, 10 items)",
+      "claimed": "N/A",
+      "observed": "dev: 14.12 ms/feed (706 ms / 50x) | release: 5.90 ms/feed (295 ms / 50x, 25.7 MiB/s)",
+      "note": "rust-blog.xml is an Atom feed despite .xml extension"
+    },
+    {
+      "name": "Real-feed parse latency (go-blog.atom, 325,308 B, 10 items)",
+      "claimed": "N/A",
+      "observed": "dev: 36.21 ms/feed (1,811 ms / 50x) | release: 21.74 ms/feed (1,087 ms / 50x, 14.3 MiB/s)",
+      "note": "Measured via std.sys.Clock.now() and blood test --slowest"
+    }
+  ],
+  "gotchas": [
+    "Truncated XML with a valid root tag (e.g., \"<rss><channel><title>cut\") is silently accepted as Ok instead of failing with feed.Error.Malformed because feed.scan only checks root.is_empty() at EOF and does not check for unclosed tags remaining in stack (feed.blood:297-302).",
+    "Blood v0.0.20 requires clang and lld installed to compile/link tests (matching CI workflow .github/workflows/test.yml).",
+    "rome_tests.blood silently returns early and reports pass in 0 ms when no Docker daemon is reachable, and even with Docker it skips edge-latin1.xml and edge-cp1252.xml because testcontainers.File transfers UTF-8 text.",
+    "blood-feed and the Blood toolchain are pre-alpha (v0.0.20); blood lint emits 30 advice notices from vendored Blood std packages (http, tar, tls, xml), though none originate in blood-feed itself.",
+    "Custom smoke test confirmed html.text collapses consecutive spaces left behind when an undeclared entity like &xxe; is stripped (\"Safe &xxe; Item\" becomes \"Safe Item\"), and the committed rust-blog.xml fixture is actually Atom format despite its .xml extension."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Default container user (uid=1000) in local/claude-tokyo:ubuntu24 lacked write permission to apt lists/archives and did not have git, clang, or lld installed.",
+      "fix": "Ran the disposable container with --user 0:0 (keeping --cap-drop=ALL and --security-opt=no-new-privileges) and redirected apt-get cache/lists to root-owned /tmp/apt via -o APT::Sandbox::User=root -o Dir::Cache=/tmp/apt/cache -o Dir::State::lists=/tmp/apt/lists.",
+      "outcome": "clang 18.1.3, lld 18.1.3, git 2.43.0, and later openjdk-21-jdk-headless installed cleanly inside the ephemeral container (rc=0)."
+    },
+    {
+      "issue": "blood pkg fetch failed with Permission denied writing to [REDACTED_PATH]/.cache/blood/pkgs when running as uid=0.",
+      "fix": "Created /work/home and pointed the container home directory there before running blood commands.",
+      "outcome": "blood pkg fetch downloaded and verified all 8 dependencies cleanly (rc=0, 18,386 ms)."
+    },
+    {
+      "issue": "Initial custom eval_smoke_tests.blood used nonexistent std.sys.Clock.monotonic_ms() and passed a 5-tuple without std.Show to dbg().",
+      "fix": "Inspected std.sys.Clock via `blood show std.sys.Clock --sig` and switched to std.sys.Clock.now() with formatted strings for dbg().",
+      "outcome": "eval_smoke_tests.blood typechecked cleanly (rc=0) and produced nanosecond timings and exact diagnostic outputs."
+    }
+  ]
+}
