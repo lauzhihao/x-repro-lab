@@ -304,3 +304,8 @@ Removed `/tmp/xrl-lab-20261224-012353-869436477518-715b8b` on `ubuntu-rtx5060` a
 - Windowed/Xvfb runs inside minimal Linux containers without PulseAudio/ALSA emit audio init errors unless `--audio-driver Dummy` is passed.
 - In Godot 4.8-stable, `--headless` without `--fixed-fps` paces physics to wall real-time (~1995 ms for 2.0s sim), whereas adding `--fixed-fps 60` runs uncapped (~4.8 ms for 2.0s sim); also `physics/3d/physics_engine=DEFAULT` still resolves to GodotPhysics3D unless explicitly switched to Jolt Physics.
 - Official `godot-demo-projects` master branch still declares `features=4.7`; `3d/kinematic_character` emits old mesh surface upgrade warnings and `3d/squash_the_creeps` logs 4 leaked ObjectDB instances at exit on 4.8-stable.
+
+### Quote Tweet Draft
+> Godot 4.8 lets game devs and sim builders run scriptable 2D/3D scenes from one 133 MB binary. Pass --fixed-fps 60 in headless mode, or a 2s physics sim paces to ~1995 ms instead of 4.84 ms.
+> 
+> Full hands-on test log & gotchas in the reply below.
