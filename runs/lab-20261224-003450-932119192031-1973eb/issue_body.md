@@ -369,3 +369,8 @@ Removed all containers labeled `xrl.run_id=lab-20261224-003450-932119192031-1973
 - Tight free VRAM triggers automatic CPU/GPU splitting even for 1B models: with ~1.6-1.7 GiB free VRAM, gemma3:1b (911 MB runtime) ran at 36%/64% CPU/GPU rather than 100% GPU.
 - README featured model gemma4:latest (6.13 GiB) and gemma4:e2b (4.27 GiB) exceed 1.7 GiB free VRAM and require substantially larger downloads (~7.5x and ~5.5x gemma3:1b, which took 450s here).
 - Small 1B models are not ChatGPT-parity: gemma3:1b gave an inaccurate shortcut explanation on the cold CLI prompt before correctly describing Rayleigh scattering on subsequent prompts.
+
+### Quote Tweet Draft
+> Ollama lets devs run open-weight LLMs locally or offline via CLI, OpenAI-compatible API, and SDKs. The server starts in 2s and gemma3:1b hits 54 tok/s warm, though the first cold load took 37s.
+> 
+> Full hands-on test log & gotchas in the reply below.

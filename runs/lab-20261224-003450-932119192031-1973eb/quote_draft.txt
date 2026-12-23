@@ -1,0 +1,3 @@
+Ollama lets devs run open-weight LLMs locally or offline via CLI, OpenAI-compatible API, and SDKs. The server starts in 2s and gemma3:1b hits 54 tok/s warm, though the first cold load took 37s.
+
+Full hands-on test log & gotchas in the reply below.
