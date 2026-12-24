@@ -294,3 +294,8 @@ DOCKER_CLEAN
 - npm run typecheck fails before npm run brand runs because src/brand.ts imports ./brand.json, which is only generated during brand extraction.
 - Auto-populated placeholder text in src/brand.json needs manual editing before publishing: e.g., ends defaults to the product name, short copy repeats across scenes, and the centered logo can slightly overlap underlying text in the closeup and words scenes.
 - Output MP4 has no audio track by default (sound is null until a licensed track is supplied), and the opening second flashes rapidly between light and dark frames.
+
+### Quote Tweet Draft
+> Useful for devs who want a 7s launch video straight from a site URL without editing. Scraped Vite in 11s and rendered 1080p60 (5.2 MB) in 21s, though slow assets can trip the 45s load timeout.
+> 
+> Full hands-on test log & gotchas in the reply below.
