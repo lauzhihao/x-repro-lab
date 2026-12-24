@@ -1,0 +1,3 @@
+For devs wanting a browser coding agent without sign-up, it builds in 181ms with 14 free Kilo models, inline diffs, and undo. Self-host via tools/bridge.mjs; Dockerfile needs a prebuilt binary.
+
+Full hands-on test log & gotchas in the reply below.

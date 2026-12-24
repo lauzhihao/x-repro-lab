@@ -308,3 +308,8 @@ Started `node tools/bridge.mjs --root .../demo-site --ui .../web/dist --port 187
 - The Node self-host bridge authenticates /api/* calls via the custom x-uc-token header (not Authorization: Bearer), and POST /api/exec returns 404 (disabled) unless started with --shell.
 - Every keyless model surfaced in the picker is tagged 'may train on prompts' — do not open repositories containing secrets on free third-party hosts.
 - The single-file build writes to web/dist-single/index.html rather than web/dist/, while tools/bridge.mjs and the E2E suite expect web/dist/.
+
+### Quote Tweet Draft
+> For devs wanting a browser coding agent without sign-up, it builds in 181ms with 14 free Kilo models, inline diffs, and undo. Self-host via tools/bridge.mjs; Dockerfile needs a prebuilt binary.
+> 
+> Full hands-on test log & gotchas in the reply below.
