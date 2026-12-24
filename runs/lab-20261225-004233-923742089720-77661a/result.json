@@ -1,0 +1,97 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Vite+ bundles Vite, Vitest, Oxlint, Oxfmt, tsrs, Rolldown, tsdown, oxc-node, runtime/package management, and Vite Task caching into a single vp CLI for web developers and monorepo teams.",
+  "summary_en": "Installed vite-plus v1.12.0 in a disposable Linux x86_64 container, verified the full sample app lifecycle (create, install, check, test, build, dev), reproduced vp create automatic Node.js version selection, confirmed the GHSA-wjh6-3hx9-jchm package manager download fix against v1.11.1, and verified vp upgrade round-trips. Across four 209-task shared-input benchmarks comparing v1.11.1 against v1.12.0, every cached v1.12.0 run finished between 0.123s and 1.073s (1.26x to 5.14x faster than v1.11.1), with full cache invalidation verified on single-file edits.",
+  "highlights": [
+    "209-task cached vp run speedup verified: 50 MB shared input workload dropped from 0.632s median on v1.11.1 to 0.123s on v1.12.0 (5.14x faster, cold 2.223s -> 1.321s); touched-mtime reruns dropped from 0.484s to 0.141s (3.43x faster); 1.254M-ref small-file workload dropped from 1.349s to 1.073s (1.26x faster).",
+    "vp create automatically switched to installed Node.js 24.24.0 when global default 20.18.0 fell outside create-vite@9.4.2's engines.node range, left global default at 20.18.0, and printed a vp env pin suggestion.",
+    "Package manager download fix (GHSA-wjh6-3hx9-jchm) reproduced cleanly: with a repo .npmrc pointing to https://invalid.example.test/, v1.11.1 failed with a DNS error (exit 1, 6.64s) while v1.12.0 ignored the override and downloaded pnpm 10.28.0 cleanly (exit 0, 4.70s).",
+    "Sub-second developer loop on demo-app: vp check 0.223s (format+lint+typecheck), vp test --run 0.351s (104ms Vitest), vp build 0.236s (35ms Rolldown)."
+  ],
+  "metrics": [
+    {
+      "name": "209 tasks cached (bench-heavy, 200 x 256 KB = 50 MB shared)",
+      "claimed": "Under 4s (vs 25s baseline on M4 Pro macOS)",
+      "observed": "0.123s median on v1.12.0 (vs 0.632s on v1.11.1; 5.14x faster; cold 1.321s vs 2.223s)",
+      "note": "Linux x86_64 container with warm page cache; 209/209 cache hits across 3 runs"
+    },
+    {
+      "name": "209 tasks cached after mtime touch (bench-heavy, same bytes)",
+      "claimed": "Reads each shared file once per run instead of once per task",
+      "observed": "0.141s median on v1.12.0 (vs 0.484s on v1.11.1; 3.43x faster)",
+      "note": "Forced mtime update on all 200 shared 256 KB files while preserving contents"
+    },
+    {
+      "name": "209 tasks cached (bench-manual, 3,000 x 1 KB = 627k input refs)",
+      "claimed": "Under 4s (vs 25s baseline on M4 Pro macOS)",
+      "observed": "0.538s median on v1.12.0 (vs 0.718s on v1.11.1; 1.33x faster; cold 1.715s vs 1.839s)",
+      "note": "Single-file edit invalidated all 209 tasks (209 misses, 1.736s)"
+    },
+    {
+      "name": "209 tasks cached (bench-auto, 1,000 x 1 KB auto-tracked reads = 209k refs)",
+      "claimed": "Faster automatic input tracking on cache hits",
+      "observed": "0.128s median on v1.12.0 (vs 0.167s on v1.11.1; 1.30x faster; cold 2.064s vs 2.188s)",
+      "note": "Single-file edit invalidated all 209 tasks (209 misses)"
+    },
+    {
+      "name": "209 tasks cached (bench-1m, 6,000 x 256 B = 1.254M input refs)",
+      "claimed": "Under 4s (vs 25s baseline on M4 Pro macOS)",
+      "observed": "1.073s median on v1.12.0 (vs 1.349s on v1.11.1; 1.26x faster; cold 2.272s vs 2.472s)",
+      "note": "209/209 cache hits across 3 runs; Linux container page cache makes baseline faster than macOS APFS"
+    },
+    {
+      "name": "vp create Node.js version selection",
+      "claimed": "Runs npm templates on a supported Node.js version without changing global default",
+      "observed": "Auto-selected Node 24.24.0 for create-vite@9.4.2 (^20.19.0 || >=22.12.0) in 1.47s; default stayed 20.18.0",
+      "note": "Summary printed vp env pin 24.24.0 --target node-version hint"
+    },
+    {
+      "name": "Security fix GHSA-wjh6-3hx9-jchm (.npmrc registry override)",
+      "claimed": "High-severity fix for package manager downloads",
+      "observed": "v1.11.1 failed (exit 1, 6.64s, DNS error to invalid.example.test); v1.12.0 succeeded (exit 0, 4.70s, pnpm 10.28.0)",
+      "note": "Tested via repo .npmrc registry=https://invalid.example.test/ and npm run check-pm invoking pnpm shim"
+    },
+    {
+      "name": "Sample project lifecycle (vite:application)",
+      "claimed": "Unified create/install/check/test/build/dev toolchain",
+      "observed": "create 102.49s, install 3.320s, check 0.223s, test 0.351s, build 0.236s, dev HTTP 200",
+      "note": "All commands exited 0; Vite 8.4.5, Rolldown 1.5.1, Vitest 5.1.2, Oxlint 1.99.0, Oxfmt 0.84.0, tsrs 7.1.0"
+    }
+  ],
+  "gotchas": [
+    "Default system-first mode on Ubuntu 24.04 picked /usr/bin/node (v18.19.1), which passed vp env doctor yet crashed vp create --help and vp run --help with missing node:util styleText export; run vp env on to switch to managed mode.",
+    "In minimal Ubuntu containers without libatomic1, Node.js 26.15.1 (current LTS) fails to start with missing libatomic.so.1; Node.js 24.24.0 (installed by the Vite+ installer) works without it.",
+    "vp create --directory rejects absolute paths and only applies to builtin/@org templates; npm templates like vite take the target directory positionally after --.",
+    "On Linux, vp upgrade from v1.11.1 to v1.12.0 fails with Text file busy (os error 26) if a background vp dev process from v1.12.0 is still running; stop running vp processes before upgrading.",
+    "On Linux with XDG directories, the installer places files in ~/.local/share/vite-plus and ~/.config/vite-plus/env rather than ~/.vite-plus.",
+    "Note on synthetic benchmark scale: our Linux container with warm page cache already completed 209 tasks faster than the post's 25s macOS baseline (0.632s-1.349s on v1.11.1), so absolute times differ while relative speedups (1.26x-5.14x) confirm the optimization."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "vp create --help and vp run --help crashed on system Node.js v18.19.1 in default system-first mode",
+      "fix": "Ran vp env on to switch Vite+ to managed mode",
+      "outcome": "Resolved system Node 18 selection"
+    },
+    {
+      "issue": "Managed LTS Node.js 26.15.1 failed with missing libatomic.so.1 in minimal Ubuntu 24.04 container",
+      "fix": "Set vp env default 24.24.0 (pre-installed by the installer) and uninstalled 26.15.1",
+      "outcome": "All vp commands ran cleanly on Node.js 24.24.0"
+    },
+    {
+      "issue": "vp create rejected absolute --directory paths and rejected --directory for npm template vite",
+      "fix": "Passed relative directory demo-app for vite:application and positional directory after -- for vp create vite",
+      "outcome": "Both scaffolds succeeded with exit code 0"
+    },
+    {
+      "issue": "vp pm --version failed with Unexpected argument '--version' during security check",
+      "fix": "Changed package.json script check-pm to pnpm --version to invoke the managed pnpm shim directly",
+      "outcome": "Cleanly reproduced pre-fix failure on v1.11.1 and fix on v1.12.0"
+    },
+    {
+      "issue": "vp upgrade back to v1.12.0 failed with Text file busy (os error 26)",
+      "fix": "Killed leftover vp dev wrapper (PID 1368) and child Node process (PID 1379) from the smoke test, then re-ran vp upgrade",
+      "outcome": "Cleanly upgraded from 1.11.1 to 1.12.0"
+    }
+  ]
+}
