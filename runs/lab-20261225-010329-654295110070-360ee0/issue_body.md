@@ -309,3 +309,8 @@ Exact match with the pre-run hash. Remote container `xrl-lab-20261225-010329-654
 - When Quick trial t001 (max_context 16384) fails fit pruning due to low VRAM, Quick still generates and fit-skips t002-t004 at max_context 1048576 (larger context) before stopping after four attempts.
 - Basalt v0.11.0 Linux release does not bundle CUDA 13 cuBLAS (libcublas.so.13 / libcublasLt.so.13); basalt doctor fails until cuBLAS 13 is installed and placed on the dynamic loader path.
 - Live benchmark throughput trials and verify_profile.py could not run on this test host because an unrelated host process (/opt/index-tts) held 5,712 MiB of the 8,151 MiB RTX 5060 VRAM, leaving 1,722 MiB free versus 3.27 GiB baseline needed before expert cache (320 minimum slots).
+
+### Quote Tweet Draft
+> For Basalt users tuning model packs, Forge probes hardware and plans configs without editing basalt_config.json. It fit Qwen4 in 16 GiB RAM (8.82 vs 19.55 GiB), though Linux needs libxkbcommon-x11.
+> 
+> Full hands-on test log & gotchas in the reply below.

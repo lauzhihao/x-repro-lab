@@ -1,0 +1,3 @@
+For Basalt users tuning model packs, Forge probes hardware and plans configs without editing basalt_config.json. It fit Qwen4 in 16 GiB RAM (8.82 vs 19.55 GiB), though Linux needs libxkbcommon-x11.
+
+Full hands-on test log & gotchas in the reply below.
