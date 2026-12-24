@@ -1,0 +1,98 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "OxyBrush is a pure-Rust (unsafe_code = forbid) open-source 3D digital sculpting desktop and WebAssembly app for artists and 3D-print makers, bundling brushes, multires subdivision, retopology, poly editing, print checks, CLI/MCP automation, and a Blender bridge.",
+  "summary_en": "Built OxyBrush v5.6.1 (commit 7c93ca84) cleanly from source with Rust 1.99.1 in a disposable Ubuntu 24.04 container: all 1,530 workspace tests passed (0 failed, 10 GPU/window tests ignored) in 299s, native release binaries built in 140s, the WASM preview built in 16s (454 KB gzipped), and software-Vulkan rendering produced a verified 1440x900 demo screenshot in ~3s. Headless CLI conversions (STL, OBJ, 3MF, meshopt GLB), remesh, decimate, and a 31-tool stdio MCP session all succeeded, while revealing practical integration details around MCP Content-Length framing and uncompressed 3MF exports.",
+  "highlights": [
+    "Fast CPU sculpting and multires benchmarks on 8 cores: 1.3M-tri Draw dab averaged 0.25 ms (~1k verts) and 0.45 ms (~14k verts), 1M-tri dense_stroke median was 0.276 ms (p95 0.555 ms), 5.24M-tri Loop subdivision built in 387 ms with 17 ms UI-thread work and 1.5 us COW snapshot, and voxel remesh (327k->154k) finished in 154 ms.",
+    "Clean cross-target Rust architecture (15 crates, unsafe_code = forbid): 1,530/1,530 non-ignored tests passed, release binaries and WASM preview (1.9 MB raw / 454,116 B gzipped) compiled on Rust 1.99.1, and v5.6.1 ships macOS, Windows, Linux, WASM, and Blender extension artifacts.",
+    "Complete headless pipeline: oxybrush-cli drives 31 MCP tools, converts to STL/OBJ/3MF/GLB (meshopt compressed 327k tris down to 1.5 MB vs 16 MB STL), remeshes, decimates, and passes software-Vulkan demo screenshot rendering in ~3 seconds."
+  ],
+  "metrics": [
+    {
+      "name": "Workspace test suite (cargo test --locked --workspace)",
+      "claimed": "All headless crates unit-tested",
+      "observed": "1,530 passed, 0 failed, 10 ignored (299s)",
+      "note": "Ignored tests are GPU/window-only in oxy-app and oxy-render"
+    },
+    {
+      "name": "Native release build (oxy-cli + oxy-app)",
+      "claimed": "Builds with Rust 1.99.1",
+      "observed": "140s (oxybrush 380M, oxybrush-cli 103M)",
+      "note": "Release profile sets debug = 1; dist profile strips and uses thin LTO"
+    },
+    {
+      "name": "Brush dab timing, 1.3M tris (~1k verts / ~14k verts)",
+      "claimed": "~0.6 ms / ~2-2.4 ms (4-core VM)",
+      "observed": "0.25 ms / 0.45 ms (8-core container)",
+      "note": "dab_timing Draw r=0.1 and r=0.3; Smooth r=0.3 was 0.59 ms/dab"
+    },
+    {
+      "name": "Dense stroke benchmark (1,002,252 tris, Draw)",
+      "claimed": "Reproducible benchmark in TESTING_GUIDE.md",
+      "observed": "median 0.276 ms, p95 0.555 ms (65 dabs, 48 samples)",
+      "note": "8 threads, digest e31270018b50948d"
+    },
+    {
+      "name": "Subdivision level add/switch (5.24M tris, Loop)",
+      "claimed": "~2-4 s add / ~0.7 s switch / ~60 ms UI thread",
+      "observed": "387 ms add (163 ms stack + 224 ms build) / 246 ms switch / 17 ms UI thread",
+      "note": "Level stack COW snapshot measured 1.5 us"
+    },
+    {
+      "name": "Voxel remesh (327k tris in)",
+      "claimed": "~0.3 s @128 / ~2.4 s @512",
+      "observed": "154 ms @128 (154k tris) / 1,121 ms @512 (2.47M tris)",
+      "note": "Decimate 1.31M->131k tris took 290 ms (claimed ~0.7 s)"
+    },
+    {
+      "name": "WASM web preview (oxy-web, dist profile)",
+      "claimed": "WASM browser build",
+      "observed": "16s build, 1.9M raw / 454,116 B gzipped",
+      "note": "Requires exact wasm-bindgen-cli 0.2.130 (34s install)"
+    },
+    {
+      "name": "Sculpt brush count (BrushKind::ALL)",
+      "claimed": "21 sculpting brushes plus mask/paint/cut/primitive tools",
+      "observed": "30 total entries (22 sculpt brushes incl. CurveMove + 8 aux tools)",
+      "note": "Verified in crates/oxy-sculpt/src/lib.rs"
+    },
+    {
+      "name": "MCP server & export formats (327,680 tris)",
+      "claimed": "MCP for AI agents; STL/OBJ/3MF export",
+      "observed": "31 MCP tools; STL 16M, OBJ 22M, 3MF 28M, GLB (meshopt) 1.5M",
+      "note": "3MF validated as OPC ZIP (unit=millimeter, 163,842 verts, 327,680 tris)"
+    },
+    {
+      "name": "Headless software-Vulkan demo screenshot",
+      "claimed": "CI screenshot smoke test",
+      "observed": "1440x900 PNG (440,736 B) in ~3s on Mesa llvmpipe 25.2.8",
+      "note": "Visually verified sculpted sphere, brush shelf, and living strokes panel"
+    }
+  ],
+  "gotchas": [
+    "oxybrush-cli mcp requires LSP-style Content-Length stdio framing instead of bare newline-delimited JSON-RPC: a single bare JSON line exits 0 silently at EOF, and JSON followed by a blank line exits 1 with 'missing Content-Length'.",
+    "3MF exports (via both CLI and MCP) are stored uncompressed in ZIP (compress_type=0, 28.5 MB for 327k tris), compared to 4.0 MB for .oxb and 1.5 MB for meshopt-compressed .glb.",
+    "MCP set_brush size is in logical viewport points rather than world units and silently clamped a requested size of 0.4 to 2 pt.",
+    "The default Cargo release profile keeps debug = 1, producing large binaries (380 MB oxybrush, 103 MB oxybrush-cli); use the dist profile for stripped LTO binaries.",
+    "scripts/build_web_preview.sh requires exact wasm-bindgen-cli 0.2.130, and Cargo.lock pins several dependencies (pin-project-lite 0.2.17, serde 1.0.229, serde_derive 1.0.229, serde_core 1.0.229) flagged as yanked on crates-io.",
+    "integrations/blender/test_bridge.py requires bpy inside headless Blender (4.2+), so it could only be syntax-checked with py_compile in the container without Blender installed."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "apt-get failed with Permission denied on /var/cache/apt/archives/partial and UID 0 could not create /work/apt because --cap-drop=ALL drops DAC override.",
+      "fix": "Recreated the disposable container and directed APT cache/lists to /tmp/apt with -o APT::Sandbox::User=root; ran Rust/Cargo/git commands as UID 1000 owning /work.",
+      "outcome": "All Ubuntu build and Mesa Lavapipe packages installed cleanly in 23s."
+    },
+    {
+      "issue": "Default rustup installer stalled for 5 minutes (official host ~1.7 KB/s) inside the container.",
+      "fix": "Switched rustup download host to the USTC mirror (~36.5 MB/s) and configured Cargo to use the rsproxy-sparse index in /work/.cargo/config.toml.",
+      "outcome": "Rust 1.99.1 with rustfmt, clippy, and wasm32-unknown-unknown installed in 15s."
+    },
+    {
+      "issue": "Direct GitHub HTTPS clone timed out inside the disposable container.",
+      "fix": "Shallow-cloned crisprintsstuff/OxyBrush (--depth 1) locally (49 MB) and streamed the checkout into the container via tar over SSH.",
+      "outcome": "Exact commit 7c93ca843441595e18bb5e838f27799a6496ad35 staged cleanly in /work/OxyBrush."
+    }
+  ]
+}

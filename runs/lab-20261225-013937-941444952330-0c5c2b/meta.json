@@ -1,0 +1,27 @@
+{
+  "run_id": "lab-20261225-013937-941444952330-0c5c2b",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "OxyBrush: open-source Rust 3D digital sculpting application",
+  "post_url": "https://x.com/hsianghui/status/2135899941444952330",
+  "post_author": "hsianghui",
+  "decided_at": "2026-12-24T17:39:01.929Z",
+  "started_at": "2026-12-24T17:39:37.391Z",
+  "deadline_at": "2026-12-24T19:39:01.929Z",
+  "sla_minutes": 120,
+  "pid": 1632,
+  "pgid": 10655,
+  "ego_space_id": null,
+  "screenshots": [
+    "oxybrush_demo.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 10655,
+  "child_pgid": 10655,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-24T18:03:19.028Z",
+  "elapsed_minutes": 24.3
+}

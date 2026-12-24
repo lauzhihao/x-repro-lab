@@ -1,0 +1,222 @@
+{
+  "post": {
+    "url": "https://x.com/hsianghui/status/2135899941444952330",
+    "author": "hsianghui",
+    "datetime": "2026-12-24T00:46:43.000Z",
+    "text": "OxyBrush is an open-source Rust sculpting app: 21 brushes, subdivision levels, retopology, poly editing, print tools (wall-thickness check, hollowing) and STL/OBJ/3MF export. macOS, Windows, Linux and WASM builds, a Blender bridge, and MCP for AI agents.",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/hsianghui",
+      "https://t.co/oohdSgQ4uo",
+      "来自github.com",
+      "https://x.com/hsianghui/status/2135899941444952330",
+      "https://x.com/hsianghui/status/2135899941444952330/analytics",
+      "https://github.com/crisprintsstuff/OxyBrush"
+    ],
+    "linked": [
+      "https://github.com/crisprintsstuff/OxyBrush"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "crisprintsstuff/OxyBrush",
+      "description": "Open-source digital sculpting app in Rust — sculpt 3D models like digital clay. Windows, Linux and MacOS.",
+      "diskUsage": 210163,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "crisprintsstuff/OxyBrush",
+      "primaryLanguage": {
+        "name": "Rust"
+      },
+      "stargazerCount": 70,
+      "readme_excerpt": "<p align=\"center\">\n  <img src=\"docs/images/banner.png\" alt=\"OxyBrush — Open-Source 3D Digital Sculpting App\" width=\"100%\">\n</p>\n\n\n<p align=\"center\">\n  <a href=\"https://github.com/crisprintsstuff/OxyBrush/releases\"><img alt=\"release\" src=\"https://img.shields.io/github/v/release/crisprintsstuff/OxyBrush?include_prereleases&logo=github&label=release\"></a>\n  <a href=\"https://github.com/crisprintsstuff/OxyBrush/actions/workflows/ci.yml\"><img alt=\"CI\" src=\"https://img.shields.io/github/actions/workflow/status/crisprintsstuff/OxyBrush/ci.yml?branch=main&label=CI&logo=githubactions&logoColor=white\"></a>\n  <img alt=\"stage\" src=\"https://img.shields.io/badge/stage-stable-brightgreen\">\n  <a href=\"rust-toolchain.toml\"><img alt=\"language\" src=\"https://img.shields.io/badge/language-Rust%201.99-dea584?logo=rust\"></a>\n  <img alt=\"platform\" src=\"https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-0078d4\">\n  <a href=\"#license\"><img alt=\"license\" src=\"https://img.shields.io/badge/license-MIT%2FApache--2.0-4c1\"></a>\n  <a href=\"https://github.com/crisprintsstuff/OxyBrush/releases\"><img alt=\"downloads\" src=\"https://img.shields.io/github/downloads/crisprintsstuff/OxyBrush/total?label=downloads\"></a>\n</p>\n\n\n<p align=\"center\">\n  <a href=\"https://github.com/crisprintsstuff/OxyBrush/releases/tag/v5.6.1\"><b>Download</b></a> ·\n  <a href=\"https://github.com/crisprintsstuff/OxyBrush/wiki\"><b>Wiki & Docs</b></a> ·\n  <a href=\"https://discord.gg/Vfm7Km7xvG\"><b>Discord</b></a> ·\n  <a href=\"docs/TESTING_GUIDE.md\">Testing guide</a> ·\n  <a href=\"CHANGELOG.md\">Changelog</a> ·\n  <a href=\"docs/ROADMAP.md\">Roadmap</a> ·\n  <a href=\"docs/PLANNED_FEATURES.md\">Coming next</a> ·\n  <a href=\"https://github.com/crisprintsstuff/OxyBrush/issues/new?template=bug_report.yml\">Report a bug</a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://cash.app/$CrisPrintsStuff\">\n    <img src=\"https://img.shields.io/badge/Cash%20App-00C244?style=for-the-badge&logo=cashapp&logoColor=white\" alt=\"Cash App\" />\n  </a>\n  <a href=\"https://venmo.com/CrisPrintsStuff\">\n    <img src=\"https://img.shields.io/badge/Venmo-3D95CE?style=for-the-badge&logo=venmo&logoColor=white\" alt=\"Venmo\" />\n  </a>\n  <a href=\"https://paypal.me/CrisPrintsStuff\">\n    <img src=\"https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white\" alt=\"PayPal\" />\n  </a>\n</p>\n\n![OxyBrush with two pieces: a sculpted sphere and a cube, with the brush shelf on the left, the toolbar on top and the settings panel on the right](docs/images/screenshot.png)\n\nOxyBrush is a free, open-source sculpting app for concept artists, character artists, miniature and 3D-print makers, and students. You shape 3D models like digital clay. The model fills the screen, tools show up when you call for them, and brushes respond immediately, even on dense meshes.\n\n> **OxyBrush 5.6.1** · Reduce idle viewport redraws and turn background listening for Blender sends on or off in Preferences. [Release notes](docs/releases/v5.6.1.md)\n\n**Highlights**\n\n- **21 sculpting brushes** plus masking, painting, cutting and primitive tools, with stroke stabilizer, editable curve strokes, alphas and pen pressure.\n- **Subdivision levels and dynamic detail:** sculpt broad shapes low and fine detail high, or build up a plain sphere as you go. Duplicates share unchanged subdivision data in memory and remain independently editable.\n- **Pieces:** many objects per scene, with voxel remesh, booleans, Join, Split, Symmetrize and decimation.\n- **Retopology:** draw a clean quad mesh over a sculpt and project the detail onto it, or use **Edit active mesh** on an existing piece with up to 100,000 editable faces. **Strip** draws a row of adjacent quads in one stroke. **Strokes** bridges successive freehand boundaries. **Contour** bridges successive cross-section rings with quads. After subdivision, move points at the displayed level or choose **Keep this level only** before changing connectivity.\n- **Poly Edit:** model a low-polygon piece by its faces, edges and points: extrude, inset, bevel, bridge, insert and slide edge loops, close holes, weld points, round picked geometry with **To Circle**, and cut new edges across faces with the **Knife**. Pick with click/paint or **Box** / **Lasso** / **Ellipse** area tools. Area tools select through the piece. Enable **Front only** for visible elements. Close a Knife loop inside a face to create an inset surrounded by quads or larger polygons.\n- **3D printing:** real-world size, volume and weight esti"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "OxyBrush：开源 Rust 3D 数字雕刻与打印工具",
+    "title_en": "OxyBrush: open-source Rust 3D digital sculpting application",
+    "github_repo_slug": "crisprintsstuff/OxyBrush",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "crisprintsstuff/OxyBrush",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone https://github.com/crisprintsstuff/OxyBrush or download the prebuilt v5.6.1 release from GitHub Releases",
+      "Use Rust 1.99 (as indicated by the rust-toolchain.toml badge) to build the application on Windows, Linux, or macOS",
+      "Consult docs/TESTING_GUIDE.md and the repository wiki for testing and usage procedures",
+      "Run OxyBrush to test sculpting, subdivision levels, retopology, poly editing, 3D printing checks, STL/OBJ/3MF export, Blender bridge, and MCP integration"
+    ],
+    "verification_goal_en": "Clone crisprintsstuff/OxyBrush in an isolated container, build it with the specified Rust toolchain, execute available tests or headless CLI/MCP/export checks, and verify core functionality (such as WASM/native build success, mesh/print tool checks, and STL/OBJ/3MF export) without requiring GUI focus stealing.",
+    "detected_requirements_en": [
+      "Rust 1.99 toolchain",
+      "Linux, Windows, or macOS OS",
+      "~210 MB disk space for the repository source"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 30
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3095,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.96,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.91,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.06,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.09,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.1,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.91
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.09
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.1
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
