@@ -342,3 +342,8 @@ REMOTE_DIR_REMOVED
 - The default Cargo release profile keeps debug = 1, producing large binaries (380 MB oxybrush, 103 MB oxybrush-cli); use the dist profile for stripped LTO binaries.
 - scripts/build_web_preview.sh requires exact wasm-bindgen-cli 0.2.130, and Cargo.lock pins several dependencies (pin-project-lite 0.2.17, serde 1.0.229, serde_derive 1.0.229, serde_core 1.0.229) flagged as yanked on crates-io.
 - integrations/blender/test_bridge.py requires bpy inside headless Blender (4.2+), so it could only be syntax-checked with py_compile in the container without Blender installed.
+
+### Quote Tweet Draft
+> OxyBrush gives artists and 3D-print makers a pure-Rust sculpting app on desktop and web. Brush dabs hit 0.25 ms at 1.3M tris and WASM is 454 KB gzipped, though MCP needs Content-Length framing.
+> 
+> Full hands-on test log & gotchas in the reply below.

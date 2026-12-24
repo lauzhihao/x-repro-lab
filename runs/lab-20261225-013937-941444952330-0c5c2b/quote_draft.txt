@@ -1,0 +1,3 @@
+OxyBrush gives artists and 3D-print makers a pure-Rust sculpting app on desktop and web. Brush dabs hit 0.25 ms at 1.3M tris and WASM is 454 KB gzipped, though MCP needs Content-Length framing.
+
+Full hands-on test log & gotchas in the reply below.
