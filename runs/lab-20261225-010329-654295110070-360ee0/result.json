@@ -1,0 +1,84 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Basalt Forge is a Rust/GPUI desktop app (plus embedded Python optimizer) that probes hardware, estimates memory capacity, and benchmarks configurations for Basalt .basalt model packs into isolated run folders without altering basalt_config.json.",
+  "summary_en": "Basalt Forge v0.4.0 Linux release checksums matched SHA256SUMS.txt, all 152 Python optimizer unit tests and --selftest passed, and both the portable binary and AppImage launched cleanly under Xvfb once missing X11/xkb shared libraries were supplied. Connected to Basalt v0.11.0 (cuBLAS 13.11.0) on an RTX 5060 with the 24.48 GB Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt pack, Forge correctly probed hardware, auto-selected ple_io=direct for 16 GiB RAM, generated Quick/Max-context plans and full run-folder artifacts (probe.json, baseline.json, summary.json, trials.jsonl, report.html), and left the sentinel basalt_config.json byte-for-byte unchanged. Live benchmark throughput trials were safely skipped (SKIP_PRED) because an unrelated host TTS service occupied 5,712 MiB of the 8,151 MiB GPU VRAM, leaving 1,722 MiB free versus 3.27 GiB baseline required.",
+  "highlights": [
+    "SHA-256 verification passed for both Linux v0.4.0 release artifacts, and all 152 Python optimizer unit tests passed in 2.942s plus --selftest ok.",
+    "Hardware probing accurately measured RTX 5060 (PCIe 4.0 x8, 14.1 GB/s H2D), RAM bandwidth (46.1 GB/s), engine version 0.11.0, and automatically chose ple_io=direct (8.82 GiB host RAM vs 19.55 GiB for ram mode) to fit inside the 16 GiB container limit.",
+    "Non-destructive workflow confirmed: sentinel basalt_config.json SHA-256 was identical before and after all runs, and Forge wrote complete run artifacts (including standalone 109-line report.html) even when all 4 Quick trials were fit-pruned."
+  ],
+  "metrics": [
+    {
+      "name": "Optimizer unit tests",
+      "claimed": "pass",
+      "observed": "152/152 passed in 2.942s; selftest ok",
+      "note": "Executed on Python 3.12 with numpy from v0.4.0 source tarball"
+    },
+    {
+      "name": "Release SHA-256 verification",
+      "claimed": "matches SHA256SUMS.txt",
+      "observed": "tar.gz OK, AppImage OK",
+      "note": "Basalt-Forge v0.4.0 Linux x86-64 artifacts"
+    },
+    {
+      "name": "Quick preview plan latency",
+      "claimed": "inspect proposed trials without running",
+      "observed": "2.526s (exit 0, 2 planned configs, 5 baseline matches)",
+      "note": "Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt on RTX 5060"
+    },
+    {
+      "name": "Max context capacity preview latency",
+      "claimed": "estimate max context without SSD spill",
+      "observed": "2.609s (exit 0, reported unavailable under 1.567 GiB free VRAM)",
+      "note": "Accurate refusal because host service held 5,712 MiB of 8,151 MiB VRAM"
+    },
+    {
+      "name": "Instant / Quick run behavior under low VRAM",
+      "claimed": "save profile in own run folder without modifying basalt_config.json",
+      "observed": "Instant 4.679s (exit 1, no broken config); Quick 4.906s (exit 1, 4 SKIP_PRED trials, report.html + JSONs saved)",
+      "note": "Sentinel basalt_config.json SHA-256 unchanged"
+    },
+    {
+      "name": "Host RAM planning (Qwen4 STQ 2.000bpw)",
+      "claimed": "avoid SSD spill / honor RAM budget",
+      "observed": "direct: 8.82 GiB (fits 16 GiB); ram: 19.55 GiB (exceeds 16 GiB)",
+      "note": "From probe.json mode_plans.single.ple_hosts"
+    },
+    {
+      "name": "Community baseline matches",
+      "claimed": "compare with community data",
+      "observed": "210 rows for Qwen4-35B-A3B; top RTX 5060 match 83.9% sim (167.9 decode tok/s, NVFP4, Basalt 0.7.3)",
+      "note": "Correctly marked early_stop_eligible=false due to quant/OS/version mismatch"
+    }
+  ],
+  "gotchas": [
+    "Linux AppImage and portable tarball do not bundle libxkbcommon-x11.so.0 or libxcb-xkb.so.1 (packaging/appimage.sh packs only the binary, desktop file, and icons). Both fail with exit 127 on minimal Ubuntu 24.04 environments until those packages are installed.",
+    "Real bug in optimizer/tools/optimize/probe.py scan_metadata() (lines 660-661): a hardcoded 16 MiB cap on the meta section causes --scan-metadata and --scan-vision to silently return [null] on Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt (whose meta section is 23,479,748 bytes / 22.39 MiB), even though _probe_pack() reads it fine.",
+    "When Quick trial t001 (max_context 16384) fails fit pruning due to low VRAM, Quick still generates and fit-skips t002-t004 at max_context 1048576 (larger context) before stopping after four attempts.",
+    "Basalt v0.11.0 Linux release does not bundle CUDA 13 cuBLAS (libcublas.so.13 / libcublasLt.so.13); basalt doctor fails until cuBLAS 13 is installed and placed on the dynamic loader path.",
+    "Live benchmark throughput trials and verify_profile.py could not run on this test host because an unrelated host process (/opt/index-tts) held 5,712 MiB of the 8,151 MiB RTX 5060 VRAM, leaving 1,722 MiB free versus 3.27 GiB baseline needed before expert cache (320 minimum slots)."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "GitHub release downloads stalled inside the container (~1 KB/s).",
+      "fix": "Downloaded Basalt Forge v0.4.0 Linux release archives, SHA256SUMS.txt, and source tarball locally and copied them to the remote work directory.",
+      "outcome": "Verified both Linux SHA-256 checksums OK."
+    },
+    {
+      "issue": "Portable binary and AppImage exited 127 missing libxkbcommon-x11.so.0 and libxcb-xkb.so.1 in minimal Ubuntu 24.04 container.",
+      "fix": "Extracted Ubuntu 24.04 libxkbcommon-x11-0 and libxcb-xkb1 packages in user-space with dpkg-deb -x into /work/tools/sysroot and pointed the dynamic loader to them.",
+      "outcome": "Both portable binary and AppImage ran under Xvfb with zero stderr and wrote forge.lock and settings.json."
+    },
+    {
+      "issue": "Basalt uv sync stalled against the default Python package index and left an orphan uv lock.",
+      "fix": "Cleared the orphan uv process with pkill -x uv, created /work/basalt/.venv cleanly, and installed pyproject.toml deps plus nvidia-cublas [REDACTED_IP] and numpy 2.5.3 from the Tsinghua PyPI mirror.",
+      "outcome": "Completed in 17s; basalt doctor reported no problems found with cuBLAS 13 on the loader path."
+    },
+    {
+      "issue": "Direct huggingface.co downloads timed out from inside the container.",
+      "fix": "Switched to hf-mirror.com with a 16-stream ranged Python downloader script.",
+      "outcome": "Downloaded full 24,484,660,676-byte Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt pack in 435.5s (56.22 MB/s)."
+    }
+  ]
+}

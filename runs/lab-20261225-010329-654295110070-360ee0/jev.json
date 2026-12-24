@@ -1,0 +1,224 @@
+{
+  "post": {
+    "url": "https://x.com/XniX/status/2135871654295110070",
+    "author": "XniX",
+    "datetime": "2026-12-23T22:54:19.000Z",
+    "text": "🔥 Basalt Forge is here!\n\nThe legendary giveen, Basalt maintainer, just dropped a desktop optimizer for our Basalt!\n\n⚡ Auto-tune your hardware\n📊 Benchmark & compare configs\n🧠 Optimize speed, context & GPU usage\n🐧 Linux + 🪟 Windows\n\nGive it a spin! 🚀",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/XniX",
+      "https://t.co/YweVMLUI16",
+      "来自github.com",
+      "https://x.com/XniX/status/2135871654295110070",
+      "https://x.com/XniX/status/2135871654295110070/analytics",
+      "https://github.com/giveen/Basalt.Forge"
+    ],
+    "linked": [
+      "https://github.com/giveen/Basalt.Forge"
+    ]
+  },
+  "github_repos": [
+    {
+      "slug": "giveen/Basalt.Forge",
+      "description": "",
+      "diskUsage": 5172,
+      "isArchived": false,
+      "licenseInfo": null,
+      "nameWithOwner": "giveen/Basalt.Forge",
+      "primaryLanguage": {
+        "name": "Rust"
+      },
+      "stargazerCount": 25,
+      "readme_excerpt": "# Basalt Forge\n\nBasalt Forge is a Linux and Windows desktop app for tuning [Basalt](https://github.com/jesdga95/basalt) model packs on your hardware. Generate a profile from hardware estimates or benchmark several configurations and compare their speed and context limits. Forge saves each profile in its own run folder and leaves your active `basalt_config.json` unchanged.\n\n## Download\n\n| Platform | [Latest release](https://github.com/giveen/Basalt.Forge/releases/latest) |\n| --- | --- |\n| Linux x86-64 | [AppImage](https://github.com/giveen/Basalt.Forge/releases/latest/download/Basalt-Forge-x86_64.AppImage) · [Portable archive](https://github.com/giveen/Basalt.Forge/releases/latest/download/Basalt-Forge-linux-x86_64.tar.gz) |\n| Windows x86-64 | [basalt-forge.exe](https://github.com/giveen/Basalt.Forge/releases/latest/download/basalt-forge.exe) |\n\n[SHA-256 checksums](https://github.com/giveen/Basalt.Forge/releases/latest/download/SHA256SUMS.txt)\n\n**Windows downloads** are unsigned for this release. In a Windows 11 test with the v0.3.0 executable, Edge warned about an uncommon download and showed an unknown publisher. Defender scanned the file on first launch. Prompts can vary. Keep protections enabled. Download the executable and checksum file from the same [release](https://github.com/giveen/Basalt.Forge/releases/latest), then run `Get-FileHash .\\basalt-forge.exe -Algorithm SHA256` in PowerShell and compare the full hash with the Windows entry. A match checks file integrity. It does not identify the publisher. If the hashes differ, do not run the file.\n\nForge includes the optimizer. You’ll need an existing Basalt installation, Python with NumPy, and a `.basalt` model pack. Live benchmarks also require `bin/basalt-bench`.\n\n## Create your first profile\n\n1. **Launch Forge.** On Windows, open `basalt-forge.exe`. On Linux, run `chmod +x Basalt-Forge-x86_64.AppImage` and open the AppImage.\n2. **Check your install.** Choose the Basalt folder and select **Check install**. Set **Models folder** if you store packs elsewhere, then select **Continue to Optimize**.\n3. **Pick a pack.** Start with the **Auto** goal and choose a depth below.\n4. **Review the result.** Open **Profiles & runs** to find the saved profile. Use **Verify profile** to test it locally or **Copy command** to launch Basalt with it.\n\n| Depth | When to use it |\n| --- | --- |\n| **Instant** | Generate a configuration from hardware estimates without benchmarking. |\n| **Quick** | Compare a small set of candidates for a first measured result. |\n| **Full** | Explore more settings with repeated measurements and confirmation. |\n\nWith **Quick** or **Full**, select **Preview plan** to see the proposed trials without running them. Choose **Run this plan** if the model and settings still match, or **Run optimizer** directly from Optimize. Forge asks for confirmation before a live benchmark. For consistent results, leave the GPU idle during the run.\n\nChoose **Max context → Preview capacity** to estimate the largest conversation that fits in GPU and system memory without SSD spill. Forge checks the selected model, allowed GPU layouts and KV formats, context cap and RAM reserve using Basalt's memory planner. It tests the upper limit first and searches in 1,024-token steps if needed. Models without a memory estimate show **Unavailable**. The preview does not constrain later benchmarks or prevent OS paging. Other workloads, vision inputs and concurrent conversations can reduce usable capacity.\n\n![Choose a model, goal and optimization depth in Forge](docs/screenshots/02-optimize.png)\n\n[More screenshots](docs/screenshots) · [Comparing performance](docs/benchmarking.md) · [Build from source](#build-from-source)\n\n## Read and manage results\n\nWhen you request Peer, Split or **One GPU vs peer**, Forge checks placement in a preview first if it has no placement data for this pack. Choose **Run this plan** to benchmark a supported configuration. The reverse order requires stable results and a resident one-GPU configuration.\n\nFor automatic Peer selection, if Basalt rejects the full peer group, Forge checks each peer with the primary GPU and validates the remaining group. If that group also fails, Forge uses the first working pair. When automatic Peer binds to a preview, the run uses the group shown there; **One GPU vs peer** and `gpu_topology` factor overrides probe again at launch and can pick a different group if Basalt's result changes. To choose your own cards, select **Peer**, click the"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "Basalt模型包硬件调优与基准测试桌面应用",
+    "title_en": "Desktop optimizer and benchmark tool for Basalt model packs",
+    "github_repo_slug": "giveen/Basalt.Forge",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "giveen/Basalt.Forge",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Download the Linux x86-64 AppImage (Basalt-Forge-x86_64.AppImage) or portable archive (Basalt-Forge-linux-x86_64.tar.gz), or Windows executable (basalt-forge.exe), along with SHA256SUMS.txt from GitHub releases (or build from source).",
+      "On Linux, run `chmod +x Basalt-Forge-x86_64.AppImage` and launch the AppImage; on Windows, open `basalt-forge.exe`.",
+      "Choose the existing Basalt folder and select Check install; set the Models folder if `.basalt` packs are stored elsewhere, then select Continue to Optimize.",
+      "Pick a `.basalt` model pack, start with the Auto goal, and select an optimization depth: Instant (hardware estimate only), Quick (small set of benchmark candidates), or Full (repeated measurements and confirmation).",
+      "Optionally select Preview plan to inspect proposed trials or Max context -> Preview capacity to estimate the largest conversation fitting in GPU and system memory without SSD spill.",
+      "Select Run this plan or Run optimizer (confirming before a live benchmark) and leave the GPU idle during benchmarking.",
+      "Open Profiles & runs to review the saved profile, run Verify profile locally, or use Copy command to launch Basalt with it without modifying `basalt_config.json`."
+    ],
+    "verification_goal_en": "Deploy Basalt Forge on Linux x86-64 from the release archive or Rust source, verify executable integrity against SHA256SUMS.txt, connect it to a local Basalt installation with Python/NumPy and a `.basalt` model pack, test Instant hardware-estimate profile generation, Max context capacity preview, and (if `bin/basalt-bench` is present) a Quick benchmark run, and confirm each profile is saved in its own run folder while leaving `basalt_config.json` unchanged.",
+    "detected_requirements_en": [
+      "Linux x86-64 or Windows x86-64 operating system",
+      "Existing Basalt installation",
+      "Python with NumPy",
+      "A `.basalt` model pack",
+      "`bin/basalt-bench` (required for live benchmarks)",
+      "GPU for GPU layout estimation and live benchmarking"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3335,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.95,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.12,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.12
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.02
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
