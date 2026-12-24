@@ -1,0 +1,73 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "An agent skill and standalone Remotion project that scrapes a website's logo, accent color, fonts, copy, and desktop/mobile screenshots to render a 7-second, 60 fps pinned-logo launch video with a 30-scene check sheet.",
+  "summary_en": "Tested unmodified in a disposable Ubuntu 24.04 container with Node v22.21.1 against https://vite.dev: npm install finished in 9 s (247 packages), npm run brand extracted logo/accent/3 fonts/5 screenshots in 11 s, npm run render produced a 5.2 MB 1920x1080 60 fps 422-frame (7.03 s) H.264 MP4 in 21 s, and npm run sheet generated a 2416x1640 30-scene contact sheet in 1 s using full static ffmpeg 7.0.2. Initial attempts against https://lucide.dev timed out at 45 s because scripts/brand.mjs uses waitUntil: 'load' and three third-party GitHub avatar PNG requests stayed in-flight.",
+  "highlights": [
+    "Fast end-to-end unmodified pipeline on https://vite.dev: 9 s install, 11 s brand scrape, 21 s 1080p60 render (422 frames), and 1 s contact sheet generation.",
+    "Clean automated brand extraction: correctly pulled Vite's #b39aff accent, flat bolt icon, 3 webfont .woff2 files (APK Protocol 500/700 and Inter 100-900), real headline, '$ npm create vite@latest' command, and desktop/mobile captures.",
+    "Runs unmodified under hardened Docker flags (--cap-drop=ALL --security-opt=no-new-privileges) without requiring custom Chromium --no-sandbox patches."
+  ],
+  "metrics": [
+    {
+      "name": "npm_install_time",
+      "claimed": "not specified",
+      "observed": "9 s (247 packages, 8 s reported by npm)",
+      "note": "With Node v22.21.1 and npm 10.9.4 in Ubuntu 24.04 container"
+    },
+    {
+      "name": "brand_extraction_time",
+      "claimed": "not specified",
+      "observed": "11 s on https://vite.dev (timed out at 45 s on https://lucide.dev)",
+      "note": "After one-time 102.5 MB Chrome Headless Shell download"
+    },
+    {
+      "name": "render_time",
+      "claimed": "not specified",
+      "observed": "21 s",
+      "note": "Unmodified remotion render --crf=13 on 8-vCPU container"
+    },
+    {
+      "name": "video_resolution_and_fps",
+      "claimed": "1920x1080, 60 fps",
+      "observed": "1920x1080, 60/1 fps (h264 High, yuv420p, 6.1 Mbps)",
+      "note": "Verified via ffprobe; 5,360,291 bytes (5.2 MB), silent (no audio stream)"
+    },
+    {
+      "name": "video_duration",
+      "claimed": "7 seconds (7.03 s in SKILL.md)",
+      "observed": "7.033333 s (422 frames)",
+      "note": "Verified via ffprobe"
+    },
+    {
+      "name": "check_sheet_generation",
+      "claimed": "30-scene check sheet via ffmpeg",
+      "observed": "1 s, out/sheet.png 2416x1640 rgb24 (903,865 bytes)",
+      "note": "Requires full ffmpeg with select/tile filters; Remotion bundled ffmpeg n7.1 does not include them"
+    }
+  ],
+  "gotchas": [
+    "scripts/brand.mjs waits on waitUntil: 'load' (45 s timeout) across parallel desktop and mobile contexts; sites with slow third-party assets (observed with three github.com avatar PNGs on https://lucide.dev) fail with TimeoutError even though domcontentloaded completed in 896 ms.",
+    "Remotion's bundled ffmpeg n7.1 only compiles scale and zscale filters (no select or tile), so npm run sheet fails unless a full system/static ffmpeg is installed.",
+    "npm run typecheck fails before npm run brand runs because src/brand.ts imports ./brand.json, which is only generated during brand extraction.",
+    "Auto-populated placeholder text in src/brand.json needs manual editing before publishing: e.g., ends defaults to the product name, short copy repeats across scenes, and the centered logo can slightly overlap underlying text in the closeup and words scenes.",
+    "Output MP4 has no audio track by default (sound is null until a licensed track is supplied), and the opening second flashes rapidly between light and dark frames."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Container image local/claude-tokyo:ubuntu24 had Node v18.19.1 and lacked npm, git, and xz (repo requires Node 22.18+ for native TS stripping in scripts/sheet.mjs).",
+      "fix": "Bootstrapped official Node.js v22.21.1 Linux x64 tarball into /work/.tools/node and fetched the repo archive via curl.",
+      "outcome": "Node v22.21.1 and npm 10.9.4 worked cleanly; repo installed and ran unmodified."
+    },
+    {
+      "issue": "npm run brand -- https://lucide.dev timed out twice at 45 s waiting for the load event due to three in-flight github.com avatar PNG requests.",
+      "fix": "Diagnosed in-flight requests with Playwright and switched the verification target URL to https://vite.dev without modifying repo code.",
+      "outcome": "Unmodified npm run brand -- https://vite.dev succeeded in 11 s."
+    },
+    {
+      "issue": "npm run sheet failed when invoking Remotion's stripped bundled ffmpeg n7.1 (missing select and tile filters).",
+      "fix": "Downloaded static ffmpeg 7.0.2 (extracted via Python tarfile r:xz) into /work/.tools/bin and prepended it to command search path.",
+      "outcome": "Unmodified npm run sheet succeeded in 1 s and produced a valid 2416x1640 30-scene PNG."
+    }
+  ]
+}

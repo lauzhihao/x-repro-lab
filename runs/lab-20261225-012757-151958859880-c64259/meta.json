@@ -1,0 +1,31 @@
+{
+  "run_id": "lab-20261225-012757-151958859880-c64259",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "Agent skill generating a 7-second launch video from a website URL with Remotion",
+  "post_url": "https://x.com/AtharvaXDevs/status/2136141151958859880",
+  "post_author": "AtharvaXDevs",
+  "decided_at": "2026-12-24T17:27:23.385Z",
+  "started_at": "2026-12-24T17:27:57.040Z",
+  "deadline_at": "2026-12-24T19:27:23.385Z",
+  "sla_minutes": 120,
+  "pid": 1632,
+  "pgid": 2586,
+  "ego_space_id": null,
+  "screenshots": [
+    "frame-169-phone.png",
+    "frame-229-laptop.png",
+    "frame-421-final.png",
+    "sheet.png",
+    "vite-logo.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 2586,
+  "child_pgid": 2586,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-24T17:37:29.683Z",
+  "elapsed_minutes": 10.1
+}
