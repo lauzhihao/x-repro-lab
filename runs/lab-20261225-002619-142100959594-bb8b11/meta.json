@@ -1,0 +1,31 @@
+{
+  "run_id": "lab-20261225-002619-142100959594-bb8b11",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "Unlimited Code: Browser-based open-source coding agent",
+  "post_url": "https://x.com/RitOnchain/status/2136126142100959594",
+  "post_author": "RitOnchain",
+  "decided_at": "2026-12-24T16:25:41.432Z",
+  "started_at": "2026-12-24T16:26:19.040Z",
+  "deadline_at": "2026-12-24T18:25:41.432Z",
+  "sla_minutes": 120,
+  "pid": 52435,
+  "pgid": 53461,
+  "ego_space_id": null,
+  "screenshots": [
+    "01-selfhost-workspace.png",
+    "02-ask-mode-diff.png",
+    "03-after-edit-applied.png",
+    "04-context-and-preview.png",
+    "05-hosted-github-pages.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 53461,
+  "child_pgid": 53461,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-24T16:38:06.493Z",
+  "elapsed_minutes": 12.4
+}

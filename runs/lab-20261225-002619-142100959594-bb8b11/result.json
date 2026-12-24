@@ -1,0 +1,84 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Unlimited Code is a browser-based, MIT-licensed coding agent (with a TypeScript/Preact UI, a zero-dependency Node self-host bridge, and Rattle-written engine/server crates) that connects to free keyless gateways, user-supplied provider API keys, or local models to read, edit, preview, and checkpoint projects with no sign-up.",
+  "summary_en": "Built and verified RitOnchain/unlimited-code (commit 9cf5b72) across unit, bridge security, Playwright E2E, and Rust-dialect crate conformance suites: every claimed test count matched and passed (2,613 unit, 112 bridge security, 15 browser E2E, and 229 crate tests). Live hands-on testing with the self-hosted Node bridge and keyless Kilo AI Gateway (Auto Free) successfully read files, showed Ask-mode inline diffs, wrote edited HTML/JS to disk, ran sandboxed check_page, displayed the context meter, and reverted both files byte-for-byte via Undo all. The hosted GitHub Pages deployment also loaded cleanly with no sign-up required.",
+  "highlights": [
+    "All four claimed test suites matched exact counts and passed: 2,613/2,613 Vitest unit tests (4.15s), 112/112 bridge security tests (6.77s), 15/15 Playwright E2E tests across 320px/390px/1280px viewports (23.33s), and 229/229 Rattle crate conformance tests compiled via Rust (6.95s).",
+    "Fast, lightweight builds: production Vite build completed in 181ms (54 files, 2.3M) and single-file build produced a 2.2M HTML bundle (725.46 kB gzip) in 373ms.",
+    "Strong first-run UX on real keyless models: Kilo AI Gateway surfaced 14 free models (plus 9 on BlockRun through the bridge proxy), Auto Free completed a multi-file Ask-mode edit with inline diffs, ran check_page (1.6s), rendered the sandboxed live preview, and reverted cleanly via Undo all."
+  ],
+  "metrics": [
+    {
+      "name": "Vitest unit tests",
+      "claimed": "2,613",
+      "observed": "2,613 passed / 67 files (4.15s)",
+      "note": "Exact match inside node:22-slim"
+    },
+    {
+      "name": "Playwright browser E2E tests",
+      "claimed": "15",
+      "observed": "15 passed / 15 (23.33s)",
+      "note": "Exact match across phone (390px), small phone (320px), and desktop (1280px) against mock LLM"
+    },
+    {
+      "name": "Node bridge security tests",
+      "claimed": "112",
+      "observed": "112 passed / 12 suites (6.77s)",
+      "note": "Exact match; path traversal returns 400 and /api/exec returns 404 unless --shell is enabled"
+    },
+    {
+      "name": "Rattle crate tests (via Rust compiler)",
+      "claimed": "229",
+      "observed": "229 passed (193 conformance + 23 server + 13 uc_json in 6.95s)",
+      "note": "Checked with cargo/rustc 1.100.1; not compiled with the Rattle compiler itself"
+    },
+    {
+      "name": "Provider catalog counts",
+      "claimed": "76 providers, 377 models, 45 web-direct",
+      "observed": "76 providers, 377 models, 47 browser=yes (45 cloud + 2 local: ollama, lmstudio)",
+      "note": "Exact match; overlay.json also lists beatapi and wallaby not in catalog.json"
+    },
+    {
+      "name": "Production & single-file build",
+      "claimed": "Static web build",
+      "observed": "dist: 2.3M / 54 files (181ms Vite); dist-single: 2,215.09 kB / 725.46 kB gzip (373ms)",
+      "note": "TypeScript check (tsc --noEmit) passed in 781ms"
+    },
+    {
+      "name": "Live keyless models discovered (via bridge)",
+      "claimed": "Keyless gateway works with no sign-up",
+      "observed": "14 Kilo AI Gateway + 9 BlockRun models listed; Auto Free completed Ask-mode edit + check_page",
+      "note": "Context meter reported 2.8k / 60k tokens used; Undo all restored files byte-for-byte"
+    }
+  ],
+  "gotchas": [
+    "Dockerfile is FROM scratch and expects a prebuilt static Rattle binary at build/unlimited-code, which is not included in the repo and requires bootstrapping anthropics/rattle on x86-64 Linux (32 GiB RAM, 4-6 hours). For practical self-hosting, use tools/bridge.mjs instead.",
+    "The Rattle crate check script (tools/check-crates-as-rust.py) validates Rattle's Rust dialect using standard cargo/rustc, not the actual Rattle verifier/compiler; it also emitted minor dead_code and unused-dependency warnings.",
+    "The Node self-host bridge authenticates /api/* calls via the custom x-uc-token header (not Authorization: Bearer), and POST /api/exec returns 404 (disabled) unless started with --shell.",
+    "Every keyless model surfaced in the picker is tagged 'may train on prompts' — do not open repositories containing secrets on free third-party hosts.",
+    "The single-file build writes to web/dist-single/index.html rather than web/dist/, while tools/bridge.mjs and the E2E suite expect web/dist/."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "npm ci failed with EACCES inside node:22-slim because /work/repo was extracted by uid 1000 and --cap-drop=ALL drops CAP_DAC_OVERRIDE.",
+      "fix": "Ran node:22-slim with --user 1000:1000 and a writable home directory under /work/.home.",
+      "outcome": "Resolved; npm ci, typecheck, unit tests, bridge tests, and builds all succeeded."
+    },
+    {
+      "issue": "npm command not found inside local/claude-tokyo:ubuntu24 when invoking npm run test:e2e.",
+      "fix": "Invoked the Playwright runner directly with the copied Node 22 binary (node tests/e2e/run.mjs).",
+      "outcome": "Resolved; 15/15 browser E2E tests passed."
+    },
+    {
+      "issue": "Initial Node bridge smoke test received 401 when sending Authorization: Bearer.",
+      "fix": "Inspected tools/bridge.mjs and switched to the required x-uc-token request header.",
+      "outcome": "Resolved; authenticated info/tree/read/exec calls returned 200 and traversal returned 400."
+    },
+    {
+      "issue": "Remote cleanup failed to delete root-owned .node22/bin/node from host user account.",
+      "fix": "Deleted /work/.node22 from inside a disposable node:22-slim container before removing the temp directory.",
+      "outcome": "Resolved; remote temp dir removed and zero labeled containers remain."
+    }
+  ]
+}
