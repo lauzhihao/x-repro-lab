@@ -1,0 +1,3 @@
+Vite+ unifies lint, test, build, and caching into one CLI for web teams. Cached 209-task runs dropped from 0.632s to 0.123s on v1.12.0; on Ubuntu 24.04 run vp env on so system Node 18 won't crash.
+
+Full hands-on test log & gotchas in the reply below.

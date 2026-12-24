@@ -388,3 +388,8 @@ Stopped and removed the disposable container `xrl-lab-20261225-004233-9237420897
 - On Linux, vp upgrade from v1.11.1 to v1.12.0 fails with Text file busy (os error 26) if a background vp dev process from v1.12.0 is still running; stop running vp processes before upgrading.
 - On Linux with XDG directories, the installer places files in ~/.local/share/vite-plus and ~/.config/vite-plus/env rather than ~/.vite-plus.
 - Note on synthetic benchmark scale: our Linux container with warm page cache already completed 209 tasks faster than the post's 25s macOS baseline (0.632s-1.349s on v1.11.1), so absolute times differ while relative speedups (1.26x-5.14x) confirm the optimization.
+
+### Quote Tweet Draft
+> Vite+ unifies lint, test, build, and caching into one CLI for web teams. Cached 209-task runs dropped from 0.632s to 0.123s on v1.12.0; on Ubuntu 24.04 run vp env on so system Node 18 won't crash.
+> 
+> Full hands-on test log & gotchas in the reply below.
