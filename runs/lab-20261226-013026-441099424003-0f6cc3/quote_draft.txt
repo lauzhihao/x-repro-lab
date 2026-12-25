@@ -1,0 +1,3 @@
+For builders needing 30-day topic briefs, last30days-skill installs in 20.21s and pulled HN, GitHub, Polymarket, 878 jobs, and patents in 40.79s. Caveat: keyless Reddit hit 403/429 (0 threads).
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/50

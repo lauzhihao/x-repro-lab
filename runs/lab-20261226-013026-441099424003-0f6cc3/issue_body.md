@@ -292,3 +292,8 @@ uv run --python 3.12 pytest -n auto --dist worksteal
 - If a logged-in GitHub CLI is available on the host, the tool silently detects it to upgrade GitHub queries to the authenticated tier; we restricted the command search path during live runs to test true keyless behavior.
 - Six tests (five in test_star_prompt.py and one in test_grok_audit.py) failed under parallel pytest -n auto on macOS due to subprocess contention, though all six passed when rerun serially.
 - The Python engine does not synthesize final prose itself in zero-config mode; it outputs ranked evidence packs intended for the hosting LLM agent to write the final brief.
+
+### Quote Tweet Draft
+> For builders needing 30-day topic briefs, last30days-skill installs in 20.21s and pulled HN, GitHub, Polymarket, 878 jobs, and patents in 40.79s. Caveat: keyless Reddit hit 403/429 (0 threads).
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/50
