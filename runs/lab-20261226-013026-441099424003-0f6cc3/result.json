@@ -1,0 +1,70 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Multi-source agent skill and zero-dependency Python CLI that gathers, scores, and structures recent (30-day) signals from social, developer, prediction-market, hiring, and patent sources so a hosting LLM agent can synthesize a single brief.",
+  "summary_en": "Project-scoped installation via npx skills add worked cleanly in 20.21s, and strict zero-config live runs pulled real recent data from Hacker News, GitHub unauthenticated REST, Polymarket, OpenAI Ashby jobs (878 roles), and USPTO patents (11 applications, 10 grants) while emitting JSON, compact, Markdown, and local HTML briefs. Automated checks passed strongly (107 passed/2 skipped in tests/eval; 15,607 passed in parallel pytest plus 6/6 parallel subprocess flakes passing on serial rerun), but keyless Reddit was blocked (HTTP 403/429 and throttled web fallbacks) and the bare README example query returned false-positive name collisions without a host-authored plan.",
+  "highlights": [
+    "Zero runtime Python dependencies and clean 20.21s project-scoped npx skills add install; ran cleanly on both Python 3.15.3 and 3.12.12, and auto-installed its checksum-verified 2.0 MB native Rust core (v5.1.2) on the first live run.",
+    "Strong live zero-config coverage on company topics: OpenAI returned 12 HN stories, 10 GitHub issues/PRs, 12 Polymarket markets (e.g., 1.1M liquidity IPO market), 878 Ashby job postings aggregated into Hiring Signals, and 11 USPTO patent applications / 10 grants in 18-41s.",
+    "High test maturity: offline search-quality eval harness passed 107/107 executed tests in 1.57s, and full pytest suite passed 15,607 tests in 110.79s with the 6 parallel subprocess failures all passing 6/6 when rerun serially."
+  ],
+  "metrics": [
+    {
+      "name": "Project-scoped npx skills add install time",
+      "claimed": "One-command install",
+      "observed": "20.21s (exit 0)",
+      "note": "Non-interactive with -p -a codex -y --no-telemetry; copied into ./.agents/skills/last30days"
+    },
+    {
+      "name": "Zero-config live query: Peter Steinberger (JSON)",
+      "claimed": "Searches Reddit, HN, Polymarket, GitHub",
+      "observed": "35.21s wall (26.4s internal), 3 HN items, 0 Reddit/GitHub/Jobs/Web",
+      "note": "First live run also auto-installed 2.0 MB Rust core v5.1.2; all 3 HN hits were first-name 'Peter' collisions without a host --plan"
+    },
+    {
+      "name": "Zero-config live query: OpenAI (--quick vs default, JSON)",
+      "claimed": "Zero-config multi-source + company careers",
+      "observed": "Quick: 22.84s (15 ranked: 6 HN, 9 Jobs from 878); Default: 18.36s (39 ranked: 12 HN, 17 Jobs from 878, 10 GitHub)",
+      "note": "--quick skipped GitHub; Reddit returned 0 (HTTP 403 cached); Wikidata flake skipped Polymarket and Patents in Run 3"
+    },
+    {
+      "name": "Zero-config live query: OpenAI (--search=hackernews,polymarket,github, compact)",
+      "claimed": "Polymarket, patents, and careers pages work keyless",
+      "observed": "40.79s (39.0s internal), 70,147 bytes: 12 HN, 12 Polymarket, 10 GitHub, 878 Jobs, 11 patent apps / 10 grants",
+      "note": "Company resolution succeeded here and automatically activated USPTO patents alongside Polymarket"
+    },
+    {
+      "name": "Local output formats",
+      "claimed": "Synthesized brief output",
+      "observed": "HTML: 12,508 bytes (20.16s); Markdown: 66,867 bytes; Compact: 70,147 bytes",
+      "note": "Engine emits ranked evidence and report instructions; narrative synthesis is performed by the host LLM"
+    },
+    {
+      "name": "Offline eval harness & full pytest suite (Python 3.12)",
+      "claimed": "CI validated",
+      "observed": "eval: 107 passed, 2 skipped (1.57s); full suite: 15,607 passed, 6 failed, 45 skipped (110.79s), 6/6 passed serially (14s)",
+      "note": "All 6 parallel failures were subprocess-contention flakes under -n auto on macOS"
+    }
+  ],
+  "gotchas": [
+    "Keyless Reddit returned 0 threads in every live run from this network: site search hit HTTP 403 (cached as blocked for 6 h), doctor probe hit HTTP 429 twice, and Brave/DDG/Startpage web fallbacks errored or were throttled.",
+    "Running bare without a host-authored --plan caused the canonical 'Peter Steinberger' query to return 3 unrelated HN stories matching only 'Peter' (Peter Thiel, Peter Shor, Peter Scholze), and stderr still printed 'Research quality: 3/4 core sources. Missing: YouTube.'",
+    "Wikidata company lookup intermittently raised a ValueError in Run 3, causing the bare deterministic planner to skip Polymarket and Patents until company resolution succeeded on later runs.",
+    "The first live run automatically downloads a 2.0 MB prebuilt native Rust core binary into the user-local data directory (checksum-verified with Python fallback), which strict or air-gapped environments should account for.",
+    "If a logged-in GitHub CLI is available on the host, the tool silently detects it to upgrade GitHub queries to the authenticated tier; we restricted the command search path during live runs to test true keyless behavior.",
+    "Six tests (five in test_star_prompt.py and one in test_grok_audit.py) failed under parallel pytest -n auto on macOS due to subprocess contention, though all six passed when rerun serially.",
+    "The Python engine does not synthesize final prose itself in zero-config mode; it outputs ranked evidence packs intended for the hosting LLM agent to write the final brief."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Host GitHub CLI auto-detected by diagnose, upgrading GitHub away from strict keyless unauthenticated mode",
+      "fix": "Ran live evaluations with a restricted command search path containing only Python and core Unix utilities so GitHub CLI was excluded",
+      "outcome": "Verified true zero-config unauthenticated GitHub REST behavior (10 OpenAI issues/PRs retrieved)"
+    },
+    {
+      "issue": "Six tests failed during parallel pytest -n auto execution on macOS",
+      "fix": "Re-ran only the 6 failing test cases sequentially without parallel workers",
+      "outcome": "All 6/6 passed in 14s, confirming worker-contention flakiness rather than code failures"
+    }
+  ]
+}
