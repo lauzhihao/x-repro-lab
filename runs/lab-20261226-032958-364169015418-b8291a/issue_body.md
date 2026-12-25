@@ -213,3 +213,8 @@ engineer ec954c2a0852 --fresh --json -o /work/e2e-reengineer (RC=0, 97.02s)
 - The @opencode/cli@2.6.6 package requires its npm postinstall script; invoking npx with --ignore-scripts breaks it and caches a broken copy until ~/.npm/_npx is cleared.
 - The npx skills add kalil0321/reverse-api-engineer command requires git on PATH, which minimal container images may omit.
 - The base PyPI install pulls claude-agent-sdk (151.0 MiB) even if you plan to use OpenCode or another SDK.
+
+### Quote Tweet Draft
+> Turns browser traffic into a typed API client for devs and coding agents. Live generation took 198.47s ($0 via OpenCode) and HAR-only reruns took 97.02s, though default mode requires Node 20.19+.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/52

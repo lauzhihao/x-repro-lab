@@ -1,0 +1,3 @@
+Turns browser traffic into a typed API client for devs and coding agents. Live generation took 198.47s ($0 via OpenCode) and HAR-only reruns took 97.02s, though default mode requires Node 20.19+.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/52
