@@ -139,7 +139,7 @@ export async function enqueueLabQuote({ meta, jevData, issueUrl = '', quoteDraft
   const authorHandle = String(jevData?.post?.author || meta?.post_author || '').replace(/^@/, '').trim();
   const id = `${chosen.date.slice(5).replace('-', '')}-L${shanghaiHmsCompact(chosen.ms)}-${randomUUID().slice(0, 6)}`;
   const zhQuote = (text.match(/[\u4e00-\u9fff]/g) || []).length >= 4;
-  const followupReplyText = issueUrl
+  const followupReplyText = issueUrl && !text.includes(issueUrl)
     ? (zhQuote ? `完整实测命令、指标和踩坑记录：${issueUrl}` : `Full hands-on commands, metrics & gotchas: ${issueUrl}`)
     : '';
 

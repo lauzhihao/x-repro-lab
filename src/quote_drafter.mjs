@@ -75,7 +75,7 @@ export function draftQuote({ post = {}, factCard = {}, resultData = {}, issueUrl
         '- Tie 1-2 real observed metrics from REAL_RESULT to practical developer impact, and mention 1 concrete setup caveat/gotcha if observed.',
         '- Never fabricate numbers or claims. Every number, version note, and caveat MUST come directly from REAL_RESULT.',
         '- Zero QA/fact-checker tone (never say "verified reproducible", "confirmed", or "claims check out").',
-        '- Zero em-dashes (—), zero #hashtags, zero URLs (the test log link goes in the reply below), zero quotes around the output, and zero AI clichés ("game changer", "delve", "seamless", "revolutionary", "unlock", "paradigm"). Output ONLY the tweet text.',
+        '- Zero em-dashes (—), zero #hashtags, zero URLs in the body (the GitHub test log URL is appended automatically as the footer), zero quotes around the output, and zero AI clichés ("game changer", "delve", "seamless", "revolutionary", "unlock", "paradigm"). Output ONLY the tweet text.',
         '',
         'ORIGINAL_POST:',
         origJson,
@@ -104,7 +104,7 @@ export function draftQuote({ post = {}, factCard = {}, resultData = {}, issueUrl
   let body = runModel(prompt);
   if (!body) throw new Error('quote_drafter produced empty output');
 
-  const footer = issueUrl ? (zh ? '\n\n完整实测数据和踩坑记录放评论区。' : '\n\nFull hands-on test log & gotchas in the reply below.') : '';
+  const footer = issueUrl ? (zh ? `\n\n完整实测日志与踩坑：${issueUrl}` : `\n\nFull test log & gotchas: ${issueUrl}`) : '';
   let fullDraft = `${body}${footer}`;
   if (xWeightedLength(fullDraft) > 280) {
     const shortenPrompt = zh
