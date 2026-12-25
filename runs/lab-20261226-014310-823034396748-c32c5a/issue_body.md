@@ -268,3 +268,8 @@ BASH_RENDER: {'exitCode': 1, 'text': 'bwrap: No permissions to create a new name
 - The MCP server extra is not installed by default uv sync (import mcp raises ModuleNotFoundError until the optional mcp extra is installed).
 - CLI status polling returns a terse 'plan_failed' error when API keys are missing, whereas the Web UI /api/sessions endpoint surfaces the full missing-key message.
 - Preferred remote RTX 5060 host failed non-interactive SSH authentication and fallback ARM64 node timed out, so verification ran in a local hardened ARM64 Linux Docker container capped at 2 CPUs.
+
+### Quote Tweet Draft
+> ViMax gives builders a multi-agent studio for AI video planning and rendering. It installs 81 Python deps in 23s and builds the Web UI in 2.51s, though it needs paid API keys (no local GPU).
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/51

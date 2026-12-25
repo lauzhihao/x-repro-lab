@@ -1,0 +1,3 @@
+ViMax gives builders a multi-agent studio for AI video planning and rendering. It installs 81 Python deps in 23s and builds the Web UI in 2.51s, though it needs paid API keys (no local GPU).
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/51
