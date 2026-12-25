@@ -1,0 +1,75 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "ViMax is an MIT-licensed multi-agent video generation studio (v1.5.0) combining a Python 3.12 planning/rendering backend, a CLI/MCP interface, a Terminal UI, and a React Web UI with Adaptive, Workflow, and Code-to-Video modes.",
+  "summary_en": "Cloned HKUDS/ViMax (commit 6deb711) into a hardened ARM64 Linux Docker container, installed all 81 Python packages via uv in 23s, built the production Web UI in 2.51s with the Pi SDK installed, and verified the live Web UI on localhost:4173 with ego-browser. Offline tests passed broadly (Python 292/297, Web 66/67 when pointed at the uv venv Python, TUI 3/3), with every remaining failure caused by bubblewrap user-namespace restrictions inside the hardened container. End-to-end AI video/image generation requires external paid HTTP API keys (defaulting to OpenRouter), and no local GPU inference is performed.",
+  "highlights": [
+    "Fast, clean installation on Python 3.12 ARM64: git clone took 5s (8.0 MB), uv sync --group dev installed 81 packages into a 382 MB venv in 23s, and vimax init creates configs/agent.local.yaml with strict 0600 permissions.",
+    "Polished production Web UI (Vite build 2.51s, 728 KB dist) starts in ~1s and cleanly exposes Adaptive/Workflow/Code-to-Video modes, model/aspect-ratio pickers, prompt skills, OpenRouter settings, and Story/Storyboard/Files/Shot Graph artifacts.",
+    "Built-in safety gate on the CLI rejects planning requests without --confirm (exit code 1, confirmation_required JSON), and offline tests pass solidly (292 Python tests, 75 subtests, 66 Web tests, 3 TUI scripts) with zero mock shortcuts."
+  ],
+  "metrics": [
+    {
+      "name": "Repository clone & size",
+      "claimed": "GitHub repo",
+      "observed": "5s, 8.0 MB (commit 6deb711, v1.5.0)",
+      "note": "Shallow depth-1 clone"
+    },
+    {
+      "name": "Python uv sync (--group dev)",
+      "claimed": "Python 3.12 + uv",
+      "observed": "23s, 81 packages, 382 MB .venv",
+      "note": "Includes opencv-python and faiss-cpu on Linux aarch64"
+    },
+    {
+      "name": "Python pytest suite",
+      "claimed": "Automated test suite",
+      "observed": "292 passed, 5 failed, 3 skipped, 75 subtests passed (13.73s)",
+      "note": "All 5 failures hit bubblewrap user-namespace permission denial under dropped capabilities"
+    },
+    {
+      "name": "Web UI install, build & size",
+      "claimed": "Node.js 22.19+ with optional Pi SDK",
+      "observed": "npm ci 13s (293 MB, Pi SDK installed); vite build 2.51s (728 KB dist)",
+      "note": "Built with Node.js v22.24.0"
+    },
+    {
+      "name": "Web UI Vitest suite",
+      "claimed": "Web tests",
+      "observed": "66 passed, 1 failed (10.07s) with venv Python",
+      "note": "Initial run without pointing to .venv Python failed all 6 experimental.test.mjs cases; remaining 1 failure is bwrap sandbox test"
+    },
+    {
+      "name": "TUI install & tests",
+      "claimed": "Terminal UI",
+      "observed": "npm ci 4s (53 MB); 3/3 test scripts passed in 1s",
+      "note": "lineMapping, slashCommands, workspaceMeta"
+    },
+    {
+      "name": "Web UI startup latency",
+      "claimed": "Local Web server on port 4173",
+      "observed": "HTTP 200 on poll attempt 2 (~1s)",
+      "note": "Clean server log with zero errors"
+    }
+  ],
+  "gotchas": [
+    "No local GPU inference is built in: default configs target paid external OpenRouter endpoints for LLM, image, video, embedding, and reranking (with Yunwu and Google Gemini also supported), so real multi-shot video generation requires user-supplied API keys.",
+    "Local Code-to-Video and Adaptive Mode bash rendering rely on Linux bubblewrap (bwrap) unprivileged user namespaces, which fail with 'No permissions to create a new namespace' inside hardened containers with dropped capabilities and no-new-privileges; renderer_info() still reports FFmpeg as ready because it only checks binary presence.",
+    "Running the Web UI Vitest suite from a uv-managed checkout requires pointing the test process at the .venv Python interpreter; otherwise all 6 experimental.test.mjs tests fall back to system python3 and fail.",
+    "The MCP server extra is not installed by default uv sync (import mcp raises ModuleNotFoundError until the optional mcp extra is installed).",
+    "CLI status polling returns a terse 'plan_failed' error when API keys are missing, whereas the Web UI /api/sessions endpoint surfaces the full missing-key message.",
+    "Preferred remote RTX 5060 host failed non-interactive SSH authentication and fallback ARM64 node timed out, so verification ran in a local hardened ARM64 Linux Docker container capped at 2 CPUs."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Initial docker run failed with exit code 125 because the requested 8 CPUs exceeded the local Docker VM's 2 available CPUs.",
+      "fix": "Inspected Docker daemon limits (2 CPUs, ~4 GB RAM) and restarted the hardened container with --cpus=2.",
+      "outcome": "Container started cleanly with all required tools verified."
+    },
+    {
+      "issue": "Initial npm --prefix web test run failed all 6 experimental.test.mjs tests because web/experimental.test.mjs defaulted to system python3 instead of /work/ViMax/.venv/bin/python.",
+      "fix": "Re-ran npm --prefix web test with the Python command configured to use /work/ViMax/.venv/bin/python.",
+      "outcome": "5 of 6 experimental.test.mjs tests passed immediately (66/67 total Web tests passing); only the bubblewrap namespace test remained failing due to container hardening."
+    }
+  ]
+}

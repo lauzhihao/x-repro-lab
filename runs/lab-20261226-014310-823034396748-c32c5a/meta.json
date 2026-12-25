@@ -1,0 +1,29 @@
+{
+  "run_id": "lab-20261226-014310-823034396748-c32c5a",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "ViMax: Agentic Video Generation",
+  "post_url": "https://x.com/AKhomssi/status/2136288823034396748",
+  "post_author": "AKhomssi",
+  "decided_at": "2026-12-25T17:42:20.907Z",
+  "started_at": "2026-12-25T17:43:10.688Z",
+  "deadline_at": "2026-12-25T19:42:20.907Z",
+  "sla_minutes": 120,
+  "pid": 32053,
+  "pgid": 47792,
+  "ego_space_id": null,
+  "screenshots": [
+    "01-adaptive-home.png",
+    "02-settings-modal.png",
+    "03-workflow-and-artifacts.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 47792,
+  "child_pgid": 47792,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-25T17:55:43.674Z",
+  "elapsed_minutes": 13.4
+}
