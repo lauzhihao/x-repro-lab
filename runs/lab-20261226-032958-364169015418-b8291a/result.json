@@ -1,0 +1,75 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Captures real browser network traffic (via Playwright/Chrome MCP, agent-browser, or manual browsing) to a HAR file and uses a configured LLM agent to generate a typed, runnable HTTP API client for developers and coding agents.",
+  "summary_en": "Installed reverse-api-engineer v0.19.0 from PyPI on Linux x86_64 inside a disposable container, verified the deterministic test suite (2,887 passed, 3 container/extra-related failures) and lint checks, cached the pinned Playwright MCP server in 3.50s, and ran the official zero-credential live E2E pipeline using opencode/big-pickle ($0 cost). Both initial browser-capture client generation (198.47s, fresh nonce replay verified) and browser-free HAR re-engineering via engineer <run_id> (97.02s) succeeded cleanly.",
+  "highlights": [
+    "Official zero-credential live E2E (generation_e2e.py) captured 3 HAR entries (5.9 KB) via Playwright MCP, generated a typed requests-based api_client.py in 198.47s using free opencode/big-pickle ($0.0), and passed mutated-nonce live replay (RC=0, fresh_response_verified=true).",
+    "Browser-free HAR re-engineering (engineer ec954c2a0852 --fresh --json) succeeded in 97.02s ($0.0), regenerating api_client.py (2,649 bytes) and README.md (1,368 bytes) solely from the saved capture.",
+    "Pinned Playwright MCP server (rae-playwright-mcp@0.0.9) installed cleanly under ~/.reverse-api/node in 3.50s (19 MB) and resolved directly to Node.js bypassing npx overhead; PyPI wheel install brought cryptography 51.0.1 with no source build.",
+    "Strong developer ergonomics for scripting and coding agents: --json / --dry-run / list / show subcommands, explicit non-TTY exit code 2 guard, ruff clean, and 2,887/2,890 pytest tests passing even without optional codex extra."
+  ],
+  "metrics": [
+    {
+      "name": "PyPI uv tool install time",
+      "claimed": "Lightweight base install",
+      "observed": "75.78s (51 packages, includes 151.0 MiB claude-agent-sdk)",
+      "note": "RC=0; prebuilt cryptography==51.0.1 wheel on Linux x86_64"
+    },
+    {
+      "name": "Source uv sync --locked --extra manual",
+      "claimed": "Python 3.11+ with optional [manual] Playwright extra",
+      "observed": "49.48s (67 packages, CPython 3.13.18)",
+      "note": "RC=0; installs playwright==1.64.1 and cryptography==50.0.1"
+    },
+    {
+      "name": "Pytest suite & ruff lint",
+      "claimed": "CI checks across Linux/macOS/Windows",
+      "observed": "2,887 passed, 3 failed, 34 skipped in 105.97s; ruff All checks passed",
+      "note": "2 failures tied to container PID 1 orphan reaping; 1 failure because optional codex extra was not installed"
+    },
+    {
+      "name": "Playwright MCP cache install",
+      "claimed": "Installed once per pinned version under ~/.reverse-api/node",
+      "observed": "3.50s (19 MB, rae-playwright-mcp@0.0.9)",
+      "note": "Direct node invocation verified via reverse_api.system.node.node_command"
+    },
+    {
+      "name": "Live E2E capture + generate + replay",
+      "claimed": "Website traffic -> HAR -> typed API client",
+      "observed": "198.47s, RC=0, 3 HAR entries (5.9 KB), 10 browser calls, 29,754 in / 2,642 out tokens, $0.0",
+      "note": "opencode/big-pickle; mutated server nonce matched live replay output (fresh_response_verified=true)"
+    },
+    {
+      "name": "HAR re-engineering (engineer --fresh)",
+      "claimed": "Re-run generation on a previous HAR capture",
+      "observed": "97.02s, RC=0, 36,477 in / 4,592 out tokens, $0.0",
+      "note": "Produced fresh api_client.py (2,649 bytes) and README.md (1,368 bytes) with no browser opened"
+    }
+  ],
+  "gotchas": [
+    "k2s1/reverse-api-engineer is an identical, unmodified fork of kalil0321/reverse-api-engineer (11,279 stars, MIT, v0.19.0).",
+    "Default agent mode requires Node.js 20.19+ (base container image shipped Node 18.19.1, requiring upgrade to Node 22 LTS) and a configured LLM provider (defaults to sdk=claude, agent_provider=chrome-mcp).",
+    "Running headless Google Chrome inside unprivileged containers (--cap-drop=ALL, no-new-privileges) crashes with exit code 134 unless --no-sandbox and --disable-dev-shm-usage are supplied (supported by rae-playwright-mcp via --no-sandbox and --executable-path).",
+    "The @opencode/cli@2.6.6 package requires its npm postinstall script; invoking npx with --ignore-scripts breaks it and caches a broken copy until ~/.npm/_npx is cleared.",
+    "The npx skills add kalil0321/reverse-api-engineer command requires git on PATH, which minimal container images may omit.",
+    "The base PyPI install pulls claude-agent-sdk (151.0 MiB) even if you plan to use OpenCode or another SDK."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Container base image lacked uv, npm, npx, git, and xz, and shipped Node.js v18.19.1 (below 20.19+ requirement).",
+      "fix": "Installed uv 0.14.0 into user-space and extracted verified Node.js v22.24.0 (.tar.xz) into /work/tools/node22 using Python tarfile (r:xz).",
+      "outcome": "Resolved; uv 0.14.0, Node v22.24.0, npm/npx 10.9.9 worked cleanly."
+    },
+    {
+      "issue": "Headless Google Chrome crashed (RC=134) under container --cap-drop=ALL and no-new-privileges due to setuid/namespace sandbox restrictions.",
+      "fix": "Created /work/tools/chrome-nosandbox wrapping /usr/bin/google-chrome with --no-sandbox --disable-dev-shm-usage and configured Playwright MCP executable-path and no-sandbox options.",
+      "outcome": "Resolved; Chrome returned RC=0 and Playwright MCP captured full HAR traffic."
+    },
+    {
+      "issue": "Warming @opencode/cli@2.6.6 with --ignore-scripts cached an uninitialized binary that failed postinstall checks during generation_e2e.py.",
+      "fix": "Removed ~/.npm/_npx and re-warmed npx --yes @opencode/cli@2.6.6 --version with install scripts enabled (matching CI).",
+      "outcome": "Resolved; opencode v2.6.6 warmed in 5.44s and completed both E2E and engineer runs."
+    }
+  ]
+}
