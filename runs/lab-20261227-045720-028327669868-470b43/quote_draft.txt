@@ -1,0 +1,3 @@
+For Python devs automating web tasks, browser-use drives real Chrome with 665.6ms cold starts and 0 leaked processes. Gotcha: default Agent() needs a cloud key unless you pass a local browser and LLM.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/56

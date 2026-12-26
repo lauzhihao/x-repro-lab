@@ -338,3 +338,8 @@ Removed `/tmp/xrl-lab-20261227-045720-028327669868-470b43` on the remote host an
 - One idle headless Google Chrome 157 instance already consumed 182 container threads/PIDs (out of a 256-PID limit) with a 64 MB /dev/shm mount, causing renderer tab crashes and REPL worker BlockingIOError under heavy multi-tab tests; raise container PID limit and /dev/shm for production CI/agents.
 - Dependency drift between PyPI 1.0.12 (pydantic-ai-slim==2.66.0, genai-prices==0.2.1) and the main branch pyproject.toml (pydantic-ai-slim==2.80.0 noting CVE fixes, genai-prices==0.2.4).
 - Running pytest on tests/ci from source requires python -m pytest (otherwise tests package fails to import) and installing optional dev dependency pyyaml for test_workflows.py.
+
+### Quote Tweet Draft
+> For Python devs automating web tasks, browser-use drives real Chrome with 665.6ms cold starts and 0 leaked processes. Gotcha: default Agent() needs a cloud key unless you pass a local browser and LLM.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/56
