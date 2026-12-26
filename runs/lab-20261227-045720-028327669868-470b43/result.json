@@ -1,0 +1,72 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "MIT-licensed Python browser automation agent and MCP/CLI toolkit that drives real Chrome/Chromium via a persistent Python REPL, browser-harness helpers, and raw Chrome DevTools Protocol (CDP).",
+  "summary_en": "Installed pinned browser-use==1.0.12 in an isolated Ubuntu 24.04 container with Google Chrome 157 and verified CLI, MCP stdio server, domain restrictions, keep-alive persistence, secret redaction, typed structured output, and a multi-step local interactive booking workflow using a deterministic local OpenAI-compatible endpoint. Cold Chrome startup took 665.6 ms, the 3-step E2E workflow completed in 1562.1 ms with zero leaked processes, and 1067 of 1147 official CI tests passed, though default Agent() usage requires a Browser Use Cloud key unless local browser and LLM objects are explicitly passed and hardened 256-PID Docker containers hit Chrome thread exhaustion during multi-tab suites.",
+  "highlights": [
+    "Lightweight install and runtime: 67 packages installed in 50.90s into a 142 MB venv, cold headless Chrome 157 startup in 665.6 ms with automatic temp-profile cleanup and 0 leaked processes, peak Python RSS 155.77 MB.",
+    "Full REPL + CDP workflow works reliably end-to-end: 3-step catalog filter, AX tree lookup, coordinate click, native select change event, secret typing, two CDP screenshots, cross-cell variable persistence, and Pydantic structured output finished in 1562.1 ms with the secret redacted even when read back from the DOM.",
+    "Clean MCP stdio surface and guardrails: browser-use --cli-mcp completed handshake and tools/list in 611.6 ms (4 tools), allowed_domains blocked unauthorized navigation with PermissionError, and keep_alive=True preserved REPL state and open tabs across follow-up tasks."
+  ],
+  "metrics": [
+    {
+      "name": "Package install time (uv pip install)",
+      "claimed": "not specified",
+      "observed": "50.90s (67 packages, 142 MB venv)",
+      "note": "Resolve 40.43s, prepare 10.33s, link 40ms"
+    },
+    {
+      "name": "Headless Chrome 157 cold start",
+      "claimed": "not specified",
+      "observed": "665.6 ms",
+      "note": "Browser('chromium', headless=True) with zero leaked processes after stop"
+    },
+    {
+      "name": "3-step local interactive E2E workflow",
+      "claimed": "REPL + CDP executes multi-step navigation, clicks, forms, and finish()",
+      "observed": "1562.1 ms (3 steps, 155.77 MB peak RSS)",
+      "note": "Includes table filter, AX lookup, CDP click, native select, secret redaction, 2 screenshots, structured output"
+    },
+    {
+      "name": "Public page JS extraction (example.com)",
+      "claimed": "navigates real websites and extracts info",
+      "observed": "1581.1 ms (2 steps)",
+      "note": "Extracted title 'Example Domain' and JS-injected IANA link; live page no longer has an h1 element"
+    },
+    {
+      "name": "MCP stdio handshake + tools/list",
+      "claimed": "serves 4 tools via --cli-mcp",
+      "observed": "611.6 ms (4 tools)",
+      "note": "browser_exec, browser_screenshot, browser_login, browser_feedback"
+    },
+    {
+      "name": "Official tests/ci pytest suite",
+      "claimed": "not specified",
+      "observed": "1067 passed, 76 failed, 4 skipped (797.75s)",
+      "note": "Most failures traced to thread exhaustion under the 256-PID container limit (182 threads used by 1 idle Chrome 157)"
+    }
+  ],
+  "gotchas": [
+    "Default Agent(task) targets Browser Use Cloud (bu-4.0) and raises MissingAPIKeyError without a key; local free execution requires explicitly passing browser=Browser('chromium') and a custom LLM such as ChatOpenAI(model, base_url=..., api_key=...).",
+    "One idle headless Google Chrome 157 instance already consumed 182 container threads/PIDs (out of a 256-PID limit) with a 64 MB /dev/shm mount, causing renderer tab crashes and REPL worker BlockingIOError under heavy multi-tab tests; raise container PID limit and /dev/shm for production CI/agents.",
+    "Dependency drift between PyPI 1.0.12 (pydantic-ai-slim==2.66.0, genai-prices==0.2.1) and the main branch pyproject.toml (pydantic-ai-slim==2.80.0 noting CVE fixes, genai-prices==0.2.4).",
+    "Running pytest on tests/ci from source requires python -m pytest (otherwise tests package fails to import) and installing optional dev dependency pyyaml for test_workflows.py."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Base container image (local/claude-tokyo:ubuntu24) lacked pip, uv, and git.",
+      "fix": "Installed standalone uv into /work/.local/bin and unpacked the official 1.0.12 release tarball via curl and tar.",
+      "outcome": "Resolved cleanly; venv created and browser-use==1.0.12 installed in 50.90s."
+    },
+    {
+      "issue": "SSH to remote build host failed with agent refusal and too many authentication failures.",
+      "fix": "Disabled SSH agent forwarding lookup on all ssh and scp commands.",
+      "outcome": "Resolved cleanly; all remote container and artifact transfer commands succeeded."
+    },
+    {
+      "issue": "Initial pytest tests/ci collection failed on missing tests package import and missing pyyaml module.",
+      "fix": "Installed pyyaml==6.0.3 into /work/.venv and invoked pytest via python -m pytest.",
+      "outcome": "Collection succeeded; full suite executed (1067 passed, 76 failed, 4 skipped)."
+    }
+  ]
+}

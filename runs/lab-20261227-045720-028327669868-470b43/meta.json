@@ -1,0 +1,28 @@
+{
+  "run_id": "lab-20261227-045720-028327669868-470b43",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "browser-use: open-source browser agent infrastructure for AI agents",
+  "post_url": "https://x.com/kelvin_sznx/status/2136747028327669868",
+  "post_author": "kelvin_sznx",
+  "decided_at": "2026-12-26T20:56:40.009Z",
+  "started_at": "2026-12-26T20:57:20.021Z",
+  "deadline_at": "2026-12-26T22:56:40.009Z",
+  "sla_minutes": 120,
+  "pid": 78826,
+  "pgid": 97477,
+  "ego_space_id": null,
+  "screenshots": [
+    "01_initial_page.png",
+    "02_form_submitted.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 97477,
+  "child_pgid": 97477,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-26T21:23:25.383Z",
+  "elapsed_minutes": 26.8
+}
