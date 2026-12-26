@@ -1,0 +1,3 @@
+Cinetic 3.1 gives coding-agent devs a local way to code 1080p60 launch videos. My 4s clip with audio rendered in 2.85s (84.21 fps) at -14.6 LUFS; just add libegl1 on minimal Ubuntu.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/55

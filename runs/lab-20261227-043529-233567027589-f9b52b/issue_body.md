@@ -269,3 +269,8 @@ Removed the remote temporary workspace and confirmed zero leftover containers la
 - evals/studio.py and 5 unit tests in evals/ look only for DejaVuSans.ttf, Arial.ttf, or Windows arial.ttf when --font is omitted; hosts with only Liberation Sans must pass --font explicitly to evals/studio.py.
 - lettering.py enforces a strict regular/medium weight policy and rejects bold fonts (e.g., LiberationSans-Bold.ttf raises ValueError: Liberation Sans at 700. Use regular or medium for new copy.).
 - review.py treats missing audio as an error by default; pass --silent when reviewing intentionally silent renders such as examples/jump/ink.py.
+
+### Quote Tweet Draft
+> Cinetic 3.1 gives coding-agent devs a local way to code 1080p60 launch videos. My 4s clip with audio rendered in 2.85s (84.21 fps) at -14.6 LUFS; just add libegl1 on minimal Ubuntu.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/55
