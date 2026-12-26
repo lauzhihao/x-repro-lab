@@ -1,0 +1,67 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Typer is a Python CLI library built on type hints (using Pydantic and Rich in 0.30.0) that turns functions and scripts into self-documenting command-line apps with automatic validation and help text.",
+  "summary_en": "Installed Typer 0.30.0 in an isolated Python 3.12.3 environment inside a disposable Linux container, verified the README `typer main.py run` flow (median 0.107s cold start), and tested 27+ `Literal`-in-`list`/`tuple` option, argument, legacy typing, and edge-case scenarios. Whereas Typer 0.29.5 immediately raises `AssertionError` for both `list[Literal[...]]` and `tuple[Literal[...], ...]`, Typer 0.30.0 validates valid/invalid inputs, preserves Python types (including int and mixed literals), and renders choice metadata in `--help`, with all 106 relevant upstream pytest cases passing in 0.37s.",
+  "highlights": [
+    "Direct before/after delta confirmed: Typer 0.29.5 crashes with `AssertionError` at startup for `list[Literal[...]]` and `tuple[Literal[...], ...]`, while 0.30.0 validates both cleanly via PR #2068 (`typer/_param_types.py` + `typer/core.py`).",
+    "Works across CLI options, positional arguments, script runner (`typer literal_script.py run`), legacy `typing.List`/`typing.Tuple`, heterogeneous fixed-length tuples (e.g., `tuple[Literal['http', 'https'], str, int]`), `case_sensitive=False`, `show_choices=False`, int literals, and mixed-type literals while preserving runtime Python types.",
+    "Fast install and runtime: `uv sync` completed in 1.253s via mirror (216ms wheel prep, 6ms install), minimal `typer main.py run Camila` ran in 0.104-0.109s (median 0.107s), and 106 upstream pytest tests passed in 0.37s (1 skipped, 1 xfailed)."
+  ],
+  "metrics": [
+    {
+      "name": "Install time (uv sync, Typer 0.30.0)",
+      "claimed": "not specified",
+      "observed": "1.253s (6ms install of 13 packages)",
+      "note": "Measured via Tsinghua PyPI mirror after 12 of 14 packages were already cached from the timed-out default PyPI attempt"
+    },
+    {
+      "name": "Minimal CLI cold-start (`typer main.py run Camila`)",
+      "claimed": "not specified",
+      "observed": "0.104s, 0.107s, 0.109s (median 0.107s)",
+      "note": "Exit code 0, stdout `Hello Camila`"
+    },
+    {
+      "name": "Typer 0.29.5 baseline (`list[Literal]` & `tuple[Literal]`)",
+      "claimed": "not supported before 0.30.0",
+      "observed": "exit 1 (`AssertionError: List/Tuple types with complex sub-types are not currently supported`)",
+      "note": "Fails even on `--help` before parsing any arguments"
+    },
+    {
+      "name": "Upstream pytest (`test_type_conversion.py` + `test_tutorial005.py`)",
+      "claimed": "passes",
+      "observed": "106 passed, 1 skipped, 1 xfailed in 0.37s",
+      "note": "With 200-column terminal width to prevent Rich line-wrapping test assertions"
+    },
+    {
+      "name": "Typer 0.30.0 runtime dependency count",
+      "claimed": "not specified",
+      "observed": "5 declared deps (`pydantic>=2.5.3`, `shellingham>=1.3.0`, `rich>=13.8.0`, `annotated-doc>=0.0.2`, `colorama` on Windows)",
+      "note": "No `click` dependency in 0.30.0"
+    }
+  ],
+  "gotchas": [
+    "Typer 0.30.0 has a bug with equal-value, different-type Literals such as `list[Literal[1, True]]`: `--vals 1 --vals True` rejects `'1'` as `not one of 'True'` (exit 2). Typer 0.30.1 (released ~78 minutes after 0.30.0, PR #2070) fixes this, so prefer `>=0.30.1`.",
+    "Variadic tuples `tuple[Literal['x', 'y'], ...]` are not handled as variadic: `--help` displays `<x|y,Ellipsis>...` and `--vals x --vals y` fails with `BadParameter: Value ('x', '--vals') is not a valid tuple.` (while `--vals z` asks for 2 arguments).",
+    "Nested complex container types such as `list[tuple[Literal['get', 'post'], str]]` still raise `AssertionError: List types with complex sub-types are not currently supported`.",
+    "`list[Literal[True, False]]` matches Python bool repr case-sensitively by default (`true`/`false` fail with `'true' is not one of 'True', 'False'`, while `True`/`False` succeed unless `case_sensitive=False` is set).",
+    "Running `tests/test_type_conversion.py` at 80 or 100 columns causes 1 unrelated Rich line-wrap assertion mismatch (`test_tuple_wrong_arity` or `test_bool_convert_invalid_envvar`); use a wide terminal (200 columns) to get 106/106 passing."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "`uv`, `pip`, and `git` were not pre-installed in `local/claude-tokyo:ubuntu24`.",
+      "fix": "Installed `uv 0.14.0` into `/work/.local/bin` via the official installer script and inspected the `0.30.0` source and diffs via GitHub API and tag tarball using `curl`.",
+      "outcome": "All installation, CLI testing, source diff inspection, and pytest runs succeeded without modifying host files."
+    },
+    {
+      "issue": "Default `uv add typer==0.30.0` stalled after 120s downloading `pydantic-core` and `pygments` from `files.pythonhosted.org` inside the container.",
+      "fix": "Stopped the stalled container and re-ran `uv sync` with `--default-index https://pypi.tuna.tsinghua.edu.cn/simple` (0.101s probe latency).",
+      "outcome": "Completed resolution and installation in 1.253s."
+    },
+    {
+      "issue": "Upstream `pytest` had 1 line-wrap assertion failure at 80-column and 100-column terminal widths.",
+      "fix": "Re-ran `pytest` with a 200-column terminal width.",
+      "outcome": "All 106 tests passed (1 skipped, 1 xfailed) in 0.37s."
+    }
+  ]
+}
