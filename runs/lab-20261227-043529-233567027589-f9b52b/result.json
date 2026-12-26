@@ -1,0 +1,78 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Cinetic Studio 3.1 is an MIT-licensed motion design skill for coding agents that bundles Python/Skia/FFmpeg animation, sound-mastering, and review utilities alongside offline HTML timing and study tools to produce editable 1080p60 launch videos.",
+  "summary_en": "Cloned Leonxlnx/cinetic v3.1.0 (37 files, 1.0M skill folder), verified both direct-copy and npx skills CLI discovery, installed the Python/FFmpeg stack in an isolated Ubuntu 24.04 container, and passed the full evals/studio.py check in 5s plus byte-identical release archive verification. Rendered the bundled 5s 1080p60 Jump Coral example in 31s (9.68 fps, 5.6M) and built an original 4s 1080p60 launch brief with synthesized 48 kHz stereo audio in 2.85s (84.21 fps, -14.6 LUFS, 0 review errors). Both offline browser tools (phrasing.html and studies.html) worked cleanly in Chromium with live font loading, WAV waveform scrubbing, and Python code generation.",
+  "highlights": [
+    "Fast deterministic local rendering: original 4s 1920x1080@60fps launch brief rendered in 2.85s (84.21 effective fps) and bundled 5s Jump Coral demo with up to 10x shutter sampling rendered in 31s (9.68 fps).",
+    "Built-in broadcast-grade QA and mastering: stage.finish() hit -14.6 LUFS integrated and -4.9 dBTP true peak on the first attempt, and review.py --strict-cadence validated exact 60/1 fps, bt709 tv range, 0.0 ms A/V offset, and auto-generated contact sheets.",
+    "Reproducible, self-contained packaging: evals/studio.py and evals/release.py produced byte-identical cinetic-studio.zip and cinetic-studio.skill archives (identical SHA-256), and npx skills add --list cleanly discovered both cinetic and cinetic-studio.",
+    "Polished offline browser workflow: phrasing.html loaded a local TTF font and 48 kHz WAV waveform offline, updated word-start frames via keyboard nudging, and emitted valid kinetic.Phrase Python code."
+  ],
+  "metrics": [
+    {
+      "name": "Skill folder size & files",
+      "claimed": "Portable standalone folder",
+      "observed": "1.0M (37 files; 18 scripts, 8 HTML assets, 8 references)",
+      "note": "Repo shallow clone took 4s (9.8M total, v3.1.0)."
+    },
+    {
+      "name": "Python pip dependency install",
+      "claimed": "numpy, scipy, skia-python, uharfbuzz, opencv-python-headless",
+      "observed": "117s (numpy 2.5.5, scipy 1.18.1, skia-python 144.1, uharfbuzz 0.57.0, opencv-python-headless [REDACTED_IP])",
+      "note": "Installed into Python 3.12.3 venv using uv."
+    },
+    {
+      "name": "Official eval suite (evals/studio.py)",
+      "claimed": "Passes offline packaging, lettering, encode, and review checks",
+      "observed": "EXIT 0 in 5s (with --font LiberationSans-Regular.ttf)",
+      "note": "Verified 120 progressive frames, stereo AAC, and byte-identical archive SHA-256."
+    },
+    {
+      "name": "Unit tests (unittest discover -s evals)",
+      "claimed": "Test suite passes",
+      "observed": "100/105 passed in 4.401s (5 errors from missing DejaVuSans.ttf)",
+      "note": "All 5 errors came from example_font(None) not finding DejaVuSans.ttf or Arial.ttf."
+    },
+    {
+      "name": "Bundled 5s 1080p60 render (examples/jump/ink.py --ink Coral)",
+      "claimed": "300 silent frames at 1920x1080, 60 fps",
+      "observed": "31s wall time (9.68 fps), 5.6M (9.31 Mbps), H.264 yuv420p bt709",
+      "note": "Adaptive 1x-10x shutter sampling; passed review.py --strict-cadence --silent with 0 errors."
+    },
+    {
+      "name": "Sample 4s 1080p60 launch brief (Pulse)",
+      "claimed": "Code generation + local video export with ffprobe",
+      "observed": "2.85s render (84.21 fps), 4s total, 358K, -14.6 LUFS, -4.9 dBTP, 0.0 ms A/V offset",
+      "note": "Uses Phrase.read, g.expose, g.Wipe (3x shutter), stereo 48 kHz AAC; passed review.py --launch --strict-cadence."
+    }
+  ],
+  "gotchas": [
+    "Minimal Ubuntu containers require libegl1/libegl-mesa0 (noted in docs/studio.md); importing skia-python fails with ImportError: libEGL.so.1 until installed or extracted into LD_LIBRARY_PATH.",
+    "evals/studio.py and 5 unit tests in evals/ look only for DejaVuSans.ttf, Arial.ttf, or Windows arial.ttf when --font is omitted; hosts with only Liberation Sans must pass --font explicitly to evals/studio.py.",
+    "lettering.py enforces a strict regular/medium weight policy and rejects bold fonts (e.g., LiberationSans-Bold.ttf raises ValueError: Liberation Sans at 700. Use regular or medium for new copy.).",
+    "review.py treats missing audio as an error by default; pass --silent when reviewing intentionally silent renders such as examples/jump/ink.py."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "GitHub archive tarball and BtbN FFmpeg release downloads timed out from inside the remote container.",
+      "fix": "Transferred the locally cloned repository tarball over SSH and installed static Linux FFmpeg 7.0.2 (with libx264 and ffprobe) from johnvansickle.com in 5s.",
+      "outcome": "Resolved; repo and FFmpeg/ffprobe 7.0.2 verified cleanly."
+    },
+    {
+      "issue": "skia-python failed to import due to missing libEGL.so.1 in the minimal Ubuntu container without root apt install permissions.",
+      "fix": "Downloaded libegl1 and libegl-mesa0 with apt-get download and extracted them via dpkg-deb -x into a userspace /work/.sysroot directory added to LD_LIBRARY_PATH.",
+      "outcome": "Resolved; all 5 Python dependencies imported cleanly."
+    },
+    {
+      "issue": "evals/studio.py raised RuntimeError requesting a local sans font because DejaVuSans.ttf was not installed.",
+      "fix": "Passed --font /usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf.",
+      "outcome": "Resolved; evals/studio.py exited 0 in 5s with byte-identical archive match."
+    },
+    {
+      "issue": "sample_launch.py hit ValueError in lettering.py when passing LiberationSans-Bold.ttf (weight 700) to kt.title.",
+      "fix": "Switched kt.title calls to LiberationSans-Regular.ttf (weight 400).",
+      "outcome": "Resolved; rendered 4s 1080p60 MP4 cleanly with 0 review errors."
+    }
+  ]
+}

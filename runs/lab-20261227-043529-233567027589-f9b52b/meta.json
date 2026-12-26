@@ -1,0 +1,33 @@
+{
+  "run_id": "lab-20261227-043529-233567027589-f9b52b",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "Cinetic Studio motion design skill for coding agents",
+  "post_url": "https://x.com/LexnLin/status/2136901233567027589",
+  "post_author": "LexnLin",
+  "decided_at": "2026-12-26T20:34:51.857Z",
+  "started_at": "2026-12-26T20:35:29.082Z",
+  "deadline_at": "2026-12-26T22:34:51.857Z",
+  "sla_minutes": 120,
+  "pid": 78826,
+  "pgid": 79891,
+  "ego_space_id": null,
+  "screenshots": [
+    "Coral-270.png",
+    "overview.png",
+    "phrasing-editor.png",
+    "sample-frame-lockup.png",
+    "sample-frame-mid.png",
+    "sample-frame-wipe.png",
+    "studies-stagger.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 79891,
+  "child_pgid": 79891,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-26T20:54:38.788Z",
+  "elapsed_minutes": 19.8
+}
