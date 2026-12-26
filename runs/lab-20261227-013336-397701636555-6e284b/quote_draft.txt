@@ -1,0 +1,3 @@
+affectUI gives React 19 builders 75 single-file UI pieces for AI agent apps, with 0 emitted .css files in a 735ms Vite build. Gotcha: shadcn@4.24.1 corrupts SVGs if cssVariables is false.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/54

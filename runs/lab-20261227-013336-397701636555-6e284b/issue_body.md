@@ -334,3 +334,8 @@ Both screenshots were retrieved locally, `/tmp/xrl-lab-20261227-013336-397701636
 - Several flagship showcase items shown in the README (Agent Tree, Trace Waterfall, Context Map, Agent Handoff) are Pro-only (263 items outside this repo), not included in the MIT repository.
 - Minor audit exceptions: 6 static component files (empty-state, kbd, separator in both clean/classic variants) lack prefers-reduced-motion rules, and 3 files (spinner-clean.tsx, spinner.tsx, illustrations/side-folder.tsx) lack dark-mode selectors.
 - In headless Chrome, ToolCallCard with openOnError and initial status='error' rendered collapsed on initial mount (whereas defaultOpen rendered expanded), and DecisionInbox rendered slightly narrower than its parent panel width.
+
+### Quote Tweet Draft
+> affectUI gives React 19 builders 75 single-file UI pieces for AI agent apps, with 0 emitted .css files in a 735ms Vite build. Gotcha: shadcn@4.24.1 corrupts SVGs if cssVariables is false.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/54
