@@ -1,0 +1,46 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "MIT-licensed library of 75 self-contained single-file React 19 UI components, blocks, illustrations, and motion primitives for AI agents and SaaS apps, with zero Tailwind, CSS setup, or external runtime dependencies.",
+  "summary_en": "Audited all 128 .tsx files in flohoeller/affectui (75 unique free items), verified the live shadcn registry, llms.txt, and hosted MCP server, and built a zero-CSS React 19.3.1 + Vite 6.4.6 + strict TypeScript 5.9.3 demo that compiled in 735ms with 0 emitted .css files and 0 Chrome console/page errors. Core zero-dependency and dark-mode claims hold completely, but shadcn@4.24.1 silently corrupted SVG viewBox/path strings and .join(\" \") calls when components.json used cssVariables: false (setting cssVariables: true fixed it to an exact byte-for-byte match).",
+  "highlights": [
+    "Static audit of all 128 .tsx files confirmed zero non-React imports (only 'react'), zero .css files in the repo, and exact alignment with the claimed 75 free base items (51 components, 2 blocks, 18 illustrations, 4 motion).",
+    "Strict TypeScript check passed in 906ms and Vite production build finished in 735ms (508ms internal) emitting 0 .css assets and a 278.15 kB (83.88 kB gzip) JS bundle with 4 deduplicated runtime <style> tags (32,268 bytes total across 10 component instances).",
+    "Headless Chrome CDP verification confirmed 0 console errors, 0 page errors, 0 failed requests, valid light/dark switching (rgb(255,255,255) vs rgb(28,28,30)), and interactive Retry/timer/ticker/phase transitions.",
+    "Live ecosystem endpoints work out of the box: registry JSON matches repo source byte-for-byte, llms.txt returns HTTP 200 (87,354 bytes), and the hosted MCP endpoint responds HTTP 200 exposing 4 tools (search_components, list_components, get_component, get_source)."
+  ],
+  "metrics": [
+    { "name": "unique_free_items", "claimed": "75 free items", "observed": "75 unique base items (128 .tsx files incl. clean/classic variants)", "note": "51 components, 2 blocks, 18 illustrations, 4 motion" },
+    { "name": "non_react_imports", "claimed": "0 (no Tailwind, CSS, or animation library)", "observed": "0 across 128 .tsx files (unique imports: ['react'])", "note": "0 .css/.scss/.sass/.less files in repository" },
+    { "name": "tool_call_card_clean_size", "claimed": "single .tsx file", "observed": "34,065 bytes / 990 lines", "note": "Median repo .tsx is 16,864 bytes / 433 lines; max is 163,101 bytes (illustrations/region-dach.tsx)" },
+    { "name": "emitted_css_assets", "claimed": "0 (styles inside component)", "observed": "0 .css files, 0 <link rel='stylesheet'>, 4 injected <style> tags (32,268 bytes)", "note": "Single JS bundle: 278.15 kB (83.88 kB gzip)" },
+    { "name": "build_and_typecheck_time", "claimed": "React 19 + TS compatible", "observed": "tsc --noEmit: 906 ms; npm run build: 735 ms (Vite 508 ms)", "note": "React 19.3.1, Vite 6.4.6, TypeScript 5.9.3" },
+    { "name": "shadcn_install_time", "claimed": "install via shadcn CLI", "observed": "2,447 ms (direct URL) / 4,053 ms (@affectui namespace)", "note": "Requires components.json with cssVariables: true to avoid CLI string corruption" },
+    { "name": "mcp_endpoint", "claimed": "hosted MCP server", "observed": "HTTP 200, 4 tools", "note": "search_components, list_components, get_component, get_source" },
+    { "name": "llms_txt", "claimed": "available", "observed": "HTTP 200, 87,354 bytes", "note": "Documents both free items and paid Pro tier" }
+  ],
+  "gotchas": [
+    "shadcn@4.24.1 silently corrupts installed .tsx files when a minimal Tailwind-free components.json sets cssVariables: false — deduplicating space-separated strings turns viewBox='0 0 16 16' into viewBox='0 16', corrupts SVG path d attributes, and turns .join(' ') into .join(''). Workaround: set cssVariables: true in components.json (verified byte-for-byte identical) or copy files directly from the repo.",
+    "Running npx shadcn@latest add <url> --yes without an existing components.json still triggers interactive init prompts (creating components.json and picking Base UI/React Aria/UI SDK/Radix UI); it does not perform a zero-config install.",
+    "Several flagship showcase items shown in the README (Agent Tree, Trace Waterfall, Context Map, Agent Handoff) are Pro-only (263 items outside this repo), not included in the MIT repository.",
+    "Minor audit exceptions: 6 static component files (empty-state, kbd, separator in both clean/classic variants) lack prefers-reduced-motion rules, and 3 files (spinner-clean.tsx, spinner.tsx, illustrations/side-folder.tsx) lack dark-mode selectors.",
+    "In headless Chrome, ToolCallCard with openOnError and initial status='error' rendered collapsed on initial mount (whereas defaultOpen rendered expanded), and DecisionInbox rendered slightly narrower than its parent panel width."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "node:22-slim container lacked outbound network access inside the isolated sandbox",
+      "fix": "Switched to local/claude-tokyo:ubuntu24 and extracted Node v22.14.0 linux-x64 unprivileged under /work/tools/node22",
+      "outcome": "Resolved; node v22.14.0, npm 10.9.2, npx 10.9.2 and outbound HTTPS all worked cleanly"
+    },
+    {
+      "issue": "npx consumed remaining stdin lines when running inline via bash -s",
+      "fix": "Wrote step5.sh and step6.sh to /work and redirected stdin from /dev/null on npx commands",
+      "outcome": "Resolved; all CLI tests and Chrome CDP verification completed deterministically"
+    },
+    {
+      "issue": "shadcn@4.24.1 corrupted SVG viewBox/path strings and .join(' ') when components.json used cssVariables: false",
+      "fix": "Tested cssVariables: true in components.json and re-installed both registry items",
+      "outcome": "Resolved; both tool-call-card-clean.tsx and thinking-loader-clean.tsx matched upstream repo byte-for-byte with 0 invalid SVG viewBoxes"
+    }
+  ]
+}

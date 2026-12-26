@@ -1,0 +1,28 @@
+{
+  "run_id": "lab-20261227-013336-397701636555-6e284b",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "affectUI: React UI components for AI agents",
+  "post_url": "https://x.com/stopslopai/status/2136758397701636555",
+  "post_author": "stopslopai",
+  "decided_at": "2026-12-26T17:32:46.773Z",
+  "started_at": "2026-12-26T17:33:36.100Z",
+  "deadline_at": "2026-12-26T19:32:46.773Z",
+  "sla_minutes": 120,
+  "pid": 31299,
+  "pgid": 32656,
+  "ego_space_id": null,
+  "screenshots": [
+    "demo-after-retry.png",
+    "demo-light-dark.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 32656,
+  "child_pgid": 32656,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-26T17:47:12.722Z",
+  "elapsed_minutes": 14.4
+}

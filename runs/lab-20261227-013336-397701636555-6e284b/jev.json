@@ -1,0 +1,270 @@
+{
+  "post": {
+    "url": "https://x.com/stopslopai/status/2136758397701636555",
+    "author": "stopslopai",
+    "datetime": "2026-12-26T09:37:55.000Z",
+    "text": "Your agent can be a motion studio. It just needs these 20 repos 👇\n\n1. \nhttps://\ngithub.com/flohoeller/aff\nectui\n…\n2. \nhttps://\ngithub.com/greensock/GSAP\n3. \nhttps://\ngithub.com/openai/plugins\n/tree/main/plugins/remotion\n…\n4. \nhttps://\ngithub.com/openai/whisper\n5. \nhttps://\ngithub.com/mrdoob/three.js\n6. \nhttps://\ngithub.com/openai/skills/\ntree/main/skills/.curated/hatch-pet\n…\n7. \nhttps://\ngithub.com/LottieFiles/mo\ntion-design-skill\n…\n8. \nhttps://\ngithub.com/openai/codex\n9. \nhttps://\ngithub.com/openai/plugins\n/tree/main/plugins/game-studio\n…\n10. \nhttps://\ngithub.com/motiondivision\n/motion\n…\n11. \nhttps://\ngithub.com/openai/openai-\nfm\n…\n12. \nhttps://\ngithub.com/openai/skills/\ntree/main/skills/.system/imagegen\n…\n13. \nhttps://\ngithub.com/remotion-dev/r\nemotion\n…\n14. \nhttps://\ngithub.com/openai/plugins\n/tree/main/plugins/figma\n…\n15. \nhttps://\ngithub.com/openai/shap-e\n16. \nhttps://\ngithub.com/openai/openai-\nsora-sample-app\n…\n17. \nhttps://\ngithub.com/openai/plugins\n18. \nhttps://\ngithub.com/openai/skills/\ntree/main/skills/.curated/speech\n…\n19. \nhttps://\ngithub.com/openai/plugins\n/tree/main/plugins/hyperframes\n…\n20. \nhttps://\ngithub.com/openai/openai-a",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/stopslopai",
+      "https://t.co/QSWXKhd9XF",
+      "https://github.com/flohoeller/affectui…",
+      "https://t.co/yzAwGfvjMV",
+      "https://github.com/greensock/GSAP",
+      "https://t.co/JqI50GmJ75",
+      "https://github.com/openai/plugins/tree/main/plugins/remotion…",
+      "https://t.co/7Q9vFrdDco",
+      "https://github.com/openai/whisper",
+      "https://t.co/OIqsSRE8av",
+      "https://github.com/mrdoob/three.js",
+      "https://t.co/m9b8Q3JKKZ",
+      "https://github.com/openai/skills/tree/main/skills/.curated/hatch-pet…",
+      "https://t.co/CitmbhUzGc",
+      "https://github.com/LottieFiles/motion-design-skill…",
+      "https://t.co/14Ircv2gOR",
+      "https://github.com/openai/codex",
+      "https://t.co/A3Nf6bSBTG",
+      "https://github.com/openai/plugins/tree/main/plugins/game-studio…",
+      "https://t.co/k0qnmGg4Do",
+      "https://github.com/motiondivision/motion…",
+      "https://t.co/vrJ1wuxKjN",
+      "https://github.com/openai/openai-fm…",
+      "https://t.co/YJw9Mj2c5w",
+      "https://github.com/openai/skills/tree/main/skills/.system/imagegen…",
+      "https://t.co/ifnT1W2kZ9",
+      "https://github.com/remotion-dev/remotion…",
+      "https://t.co/EC4bL6ijVz",
+      "https://github.com/openai/plugins/tree/main/plugins/figma…",
+      "https://t.co/oyc0V0BlIN",
+      "https://github.com/openai/shap-e",
+      "https://t.co/w3e1Z9dQ3Q",
+      "https://github.com/openai/openai-sora-sample-app…",
+      "https://t.co/GZDd4Sp8t1",
+      "https://github.com/openai/plugins",
+      "https://t.co/rIQWGZbQvv",
+      "https://github.com/openai/skills/tree/main/skills/.curated/speech…",
+      "https://t.co/hll7Nkob09",
+      "https://github.com/openai/plugins/tree/main/plugins/hyperframes…",
+      "https://t.co/0fHl5udbVo",
+      "https://github.com/openai/openai-a",
+      "https://x.com/stopslopai/status/2136758397701636555",
+      "https://x.com/stopslopai/status/2136758397701636555/analytics"
+    ],
+    "linked": []
+  },
+  "github_repos": [
+    {
+      "slug": "flohoeller/affectui",
+      "description": "UI for AI agents. React components for what agents do – agent trees, tool calls, traces, handoffs and approvals – and for the rest of your app. One file each, install with shadcn or via MCP. Free and open source.",
+      "diskUsage": 20655,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "flohoeller/affectui",
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 2531,
+      "readme_excerpt": "<p align=\"center\">\n  <a href=\"https://www.affectui.com\">\n    <picture>\n      <source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/assets/banner-dark.png\">\n      <source media=\"(prefers-color-scheme: light)\" srcset=\"./.github/assets/banner-light.png\">\n      <img alt=\"affectUI: UI for AI agents. React components for what agents do, and for the rest of your app.\" src=\"./.github/assets/banner-light.png\" width=\"100%\">\n    </picture>\n  </a>\n</p>\n\n<p align=\"center\">\n  <a href=\"./LICENSE\"><img alt=\"License: MIT\" src=\"https://img.shields.io/badge/license-MIT-111111?style=flat-square\"></a>\n  <a href=\"https://www.affectui.com/docs\"><img alt=\"shadcn registry\" src=\"https://img.shields.io/badge/shadcn-registry-111111?style=flat-square\"></a>\n  <img alt=\"React 19\" src=\"https://img.shields.io/badge/React-19-111111?style=flat-square\">\n  <img alt=\"75 free items\" src=\"https://img.shields.io/badge/free%20items-75-2f6bff?style=flat-square\">\n  <a href=\"https://github.com/flohoeller/affectui/stargazers\"><img alt=\"GitHub stars\" src=\"https://img.shields.io/github/stars/flohoeller/affectui?style=flat-square&color=111111\"></a>\n</p>\n\n<p align=\"center\">\n  <a href=\"https://www.affectui.com\"><b>Website</b></a>\n  &nbsp;·&nbsp;\n  <a href=\"https://www.affectui.com/components\"><b>Browse components</b></a>\n  &nbsp;·&nbsp;\n  <a href=\"https://www.affectui.com/docs\"><b>Docs</b></a>\n  &nbsp;·&nbsp;\n  <a href=\"#install\"><b>Install</b></a>\n  &nbsp;·&nbsp;\n  <a href=\"https://www.affectui.com/pricing\"><b>Pro</b></a>\n</p>\n\n**UI for AI agents.** affectUI is a library of React components for what agents do – runs, tool calls, traces, handoffs, approvals and context – and for the rest of your app: inputs, menus, charts, screens, illustrations and motion. Every item is **one `.tsx` file with its styles inside**: no Tailwind, no CSS setup, no animation library. Install it with the shadcn CLI, or let Claude Code, Cursor or Codex add it through the MCP server, and it is source you own.\n\n<p align=\"center\">\n  <picture>\n    <source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/assets/trust-dark.png\">\n    <img alt=\"Used by developers at Teamworks, RedNote, Cloudforce, Moonshot AI, Terminal49, Meitu and Beacons\" src=\"./.github/assets/trust-light.png\" width=\"100%\">\n  </picture>\n</p>\n\n## Showcase\n\nAgent components, recorded live from [affectui.com](https://www.affectui.com). Items marked <sup>Pro</sup> are part of [affectUI Pro](https://www.affectui.com/pricing) and are not in this repository; everything else installs from here for free.\n\n<table>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://www.affectui.com/components/agent-tree\"><picture>\n<source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/assets/showcase/agent-tree-dark.webp\">\n<img alt=\"Agent Tree: Who started whom – an orchestrator and its sub-agents as a live tree, with status, cost and time on every card, costs rolling up each branch, and branches that fold to one line\" src=\"./.github/assets/showcase/agent-tree-light.webp\" width=\"100%\">\n</picture></a>\n<br><a href=\"https://www.affectui.com/components/agent-tree\"><b>Agent Tree</b></a> <sup><a href=\"https://www.affectui.com/pricing\">Pro</a></sup><br>\n<sub>Who started whom</sub>\n</td>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://www.affectui.com/components/tool-call-card\"><picture>\n<source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/assets/showcase/tool-call-card-dark.webp\">\n<img alt=\"Tool Call Card: An agent's tool call in one line – live timer, status and summary, folds open to highlighted arguments and result with copy, retry on errors and a group that sums them up\" src=\"./.github/assets/showcase/tool-call-card-light.webp\" width=\"100%\">\n</picture></a>\n<br><a href=\"https://www.affectui.com/components/tool-call-card\"><b>Tool Call Card</b></a><br>\n<sub>An agent's tool call in one line</sub>\n</td>\n</tr>\n<tr>\n<td width=\"50%\" valign=\"top\">\n<a href=\"https://www.affectui.com/components/trace-waterfall\"><picture>\n<source media=\"(prefers-color-scheme: dark)\" srcset=\"./.github/assets/showcase/trace-waterfall-dark.webp\">\n<img alt=\"Trace Waterfall: Where the time and money of an agent run go – every LLM call, tool call and sub-agent as a bar on a live timeline, with cost per step and the slowest call marked\" src=\"./.github/assets/showcase/trace-waterfall-light.webp\" width=\"100%\">\n</picture></a>\n<br><a href=\"https://www.affectui.com/components/trace-waterfall\"><b>Trace Waterfall</b></a> <sup><a href=\"https://www.affectui.com/pricing\">Pr"
+    },
+    {
+      "slug": "greensock/GSAP",
+      "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin.",
+      "diskUsage": 14943,
+      "isArchived": false,
+      "licenseInfo": null,
+      "nameWithOwner": "greensock/GSAP",
+      "primaryLanguage": {
+        "name": "JavaScript"
+      },
+      "stargazerCount": 33080,
+      "readme_excerpt": "# GSAP (GreenSock Animation Platform)\n\n[![GSAP - Animate anything](https://gsap.com/GSAP-share-image.png)](https://gsap.com)\n\nGSAP is a 100% free **framework-agnostic** JavaScript animation library that turns developers into animation superheroes. Build high-performance animations that work in **every** major browser. Animate CSS, SVG, canvas, React, Vue, WebGL, colors, strings, motion paths, generic objects... anything JavaScript can touch! GSAP's <a href=\"https://gsap.com/docs/v3/Plugins/ScrollTrigger/\">ScrollTrigger</a> plugin delivers jaw-dropping scroll-based animations with minimal code. <a href=\"https://gsap.com/docs/v3/GSAP/gsap.matchMedia()\">gsap.matchMedia()</a> makes building responsive, accessibility-friendly animations a breeze.\n\nNo other library delivers such advanced sequencing, reliability, and tight control while solving real-world problems on over 12 million sites. GSAP works around countless browser inconsistencies; your animations ***just work***. At its core, GSAP is a high-speed property manipulator, updating values over time with extreme accuracy.\n\nGSAP is completely flexible; sprinkle it wherever you want. **Zero dependencies.**\n\nThere are many optional <a href=\"https://gsap.com/docs/v3/Plugins\">plugins</a> and <a href=\"https://gsap.com/docs/v3/Eases\">easing</a> functions for achieving advanced effects easily like <a href=\"https://gsap.com/docs/v3/Plugins/ScrollTrigger/\">scrolling</a>, <a href=\"https://gsap.com/docs/v3/Plugins/MorphSVGPlugin\">morphing</a>, [text splitting](https://gsap.com/docs/v3/Plugins/SplitText), animating along a <a href=\"https://gsap.com/docs/v3/Plugins/MotionPathPlugin\">motion path</a> or <a href=\"https://gsap.com/docs/v3/Plugins/Flip/\">FLIP</a> animations. There's even a handy <a href=\"https://gsap.com/docs/v3/Plugins/Observer/\">Observer</a> for normalizing event detection across browsers/devices. \n\n## GSAP is FREE!\n\nThanks to [Webflow](https://webflow.com), GSAP is now **100% FREE** including ALL of the bonus plugins like [SplitText](https://gsap.com/docs/v3/Plugins/SplitText), [MorphSVG](https://gsap.com/docs/v3/Plugins/MorphSVGPlugin), and all the others that were exclusively available to Club GSAP members. That's right - the entire GSAP toolset is FREE, even for commercial use! 🤯  Read more [here](https://webflow.com/blog/gsap-becomes-free)\n\n\n### Get Started\n\n[![Get Started with GSAP](https://gsap.com/_img/github/get-started.jpg)](https://gsap.com/get-started)\n\n\n## Docs &amp; Installation\n\nView the <a href=\"https://gsap.com/docs\">full documentation here</a>, including an <a href=\"https://gsap.com/install\">installation guide</a>.\n\n### CDN\n\n```html\n<script src=\"https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js\"></script>\n```\n\nSee <a href=\"https://www.jsdelivr.com/gsap\">JSDelivr's dedicated GSAP page</a> for quick CDN links to the core files/plugins. There are more <a href=\"https://gsap.com/install\">installation instructions</a> at gsap.com.\n\n**Every major ad network excludes GSAP from file size calculations** and most have it on their own CDNs, so contact them for the appropriate URL(s). \n\n### NPM\nSee the <a href=\"https://gsap.com/install\">guide to using GSAP via NPM here</a>.\n\n```javascript\nnpm install gsap\n```\n\nGSAP's core can animate almost anything including CSS and attributes, plus it includes all of the <a href=\"https://gsap.com/docs/v3/GSAP/UtilityMethods\">utility methods</a> like <a href=\"https://gsap.com/docs/v3/GSAP/UtilityMethods/interpolate()\">interpolate()</a>, <a href=\"https://gsap.com/docs/v3/GSAP/UtilityMethods/mapRange()\">mapRange()</a>, most of the <a href=\"https://gsap.com/docs/v3/Eases\">eases</a>, and it can do snapping and modifiers. \n\n```javascript\n// typical import\nimport gsap from \"gsap\";\n\n// get other plugins:\nimport ScrollTrigger from \"gsap/ScrollTrigger\";\nimport Flip from \"gsap/Flip\";\nimport Draggable from \"gsap/Draggable\";\n\n// or all tools are exported from the \"all\" file:\nimport { gsap, ScrollTrigger, Draggable, MotionPathPlugin } from \"gsap/all\";\n\n// don't forget to register plugins\ngsap.registerPlugin(ScrollTrigger, Draggable, Flip, MotionPathPlugin); \n```\n\nThe NPM files are ES modules, but there's also a /dist/ directory with <a href=\"https://www.davidbcalhoun.com/2014/what-is-amd-commonjs-and-umd/\">UMD</a> files for extra compatibility.\n\n### ScrollTrigger &amp; ScrollSmoother\n\nIf you're looking for scroll-driven animations, GSAP's <a href=\"https://gsap.com/docs/v3/Plugins/ScrollTrigger/\">ScrollTrigger</a> plugin is the standard"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "affectUI 面向 AI 智能体的开源 React 组件库",
+    "title_en": "affectUI: React UI components for AI agents",
+    "github_repo_slug": "flohoeller/affectui",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "flohoeller/affectui",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the repository https://github.com/flohoeller/affectui or browse the component registry.",
+      "Install individual single-file .tsx components using the shadcn CLI or via the MCP server with Claude Code, Cursor, or Codex.",
+      "Import and render free agent components such as Tool Call Card in a React 19 application without Tailwind, external CSS setup, or an animation library."
+    ],
+    "verification_goal_en": "Clone flohoeller/affectui into a disposable container, set up a minimal React 19 project, install and render a sample free component (e.g., Tool Call Card) via the shadcn registry or local source file, and verify build success and zero dependency on Tailwind or external CSS setup.",
+    "detected_requirements_en": [
+      "Node.js and npm",
+      "React 19",
+      "TypeScript",
+      "shadcn CLI (for registry installation)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3035,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.96,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.91,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.91
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
