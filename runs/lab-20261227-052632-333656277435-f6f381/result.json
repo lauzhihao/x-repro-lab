@@ -1,0 +1,90 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "rea-video is an open-source Python CLI and agent skill that reverse-engineers videos shot by shot using deterministic CV, OCR, and local audio-separation models, outputting a layered VIDEO.md package plus human-readable HTML/PDF reports and remake plans.",
+  "summary_en": "Installed JuneYaooo/rea-video (v0.1.0) in an isolated Ubuntu 24.04 Python 3.12 container with ffmpeg and ran a full offline breakdown on a synthetic 12.0s 4-shot 720p30 MP4 with no external video-model API key. It detected all 4 shots, separated 4 audio stems and 2 SFX clips, detected 6/6 OCR text cues, measured 120.2 BPM against a 120.0 BPM track, and generated valid VIDEO.md (passing videomd check), report.html (45,347 bytes), and report.pdf (810,981 bytes) in 60.9s with stems (19.3s with --no-stems). Core claims held, with practical container gotchas around opencv dual-install, headless Chrome PDF flags, and thread usage under a 256-PID cap.",
+  "highlights": [
+    "Offline decompose completed cleanly without any VLM API key in 60.9s (19.3s with --no-stems) on a 12.0s 720p30 4-shot MP4, detecting 4/4 shot boundaries and flagging the low-confidence shot (shot_002, 39%) for review.",
+    "Both rea-video videomd --check and standalone videomd check passed ('conforms to VIDEO.md 1'); layered markdown slices (timeline.md ~354 tokens, shot 01 ~349 tokens) are far smaller than raw breakdown.json (85,174 bytes / ~21,296 tokens).",
+    "Audio separation produced 4 stems (original, vocals, music, effects) plus 2 SFX clips and detected 120.2 BPM (0.17% off synthesized 120.0 BPM), while offline review, models, and plan commands all ran with exit code 0."
+  ],
+  "metrics": [
+    {
+      "name": "pip install [ocr] duration",
+      "claimed": "Python >=3.10 + ffmpeg",
+      "observed": "2.71s (22 packages via mirror) + 0.20s opencv fix",
+      "note": "Python 3.12.3 in Ubuntu 24.04 container using uv"
+    },
+    {
+      "name": "Full offline decompose runtime (12.0s 720p30)",
+      "claimed": "~1 min for 30s video without VLM",
+      "observed": "60.9s internal / 61.20s wall",
+      "note": "Includes UVR MDX-Net + BandIt v2 CPU separation; auto-downloaded 228 KB face model"
+    },
+    {
+      "name": "No-stems decompose runtime (12.0s 720p30)",
+      "claimed": "not specified",
+      "observed": "19.3s internal / 19.43s wall",
+      "note": "Run with thread cap of 2 and --workers 1; stem/SFX separation adds ~41.6s on CPU"
+    },
+    {
+      "name": "Shot boundary detection",
+      "claimed": "shot-by-shot breakdown",
+      "observed": "4/4 shots (0.00-3.00, 3.00-6.00, 6.00-9.233, 9.233-12.00)",
+      "note": "Transitions detected: start, cut, cut, dissolve; shot_002 flagged uncertain"
+    },
+    {
+      "name": "Audio tempo accuracy",
+      "claimed": "beat and audio analysis",
+      "observed": "120.2 BPM (synthesized 120.0 BPM)",
+      "note": "4 WAV stems + 2 extracted SFX clips generated"
+    },
+    {
+      "name": "OCR cue detection",
+      "claimed": "subtitle/overlay detection",
+      "observed": "6/6 lines detected (conf 0.935-0.999)",
+      "note": "2 tight uppercase lines lost spaces under default Chinese+English OCR"
+    },
+    {
+      "name": "VIDEO.md conformance",
+      "claimed": "VIDEO.md layered breakdown",
+      "observed": "PASS (VIDEO.md 1, 5,744 bytes + video/ dir)",
+      "note": "timeline.md 354 tokens, shots/01.md 349 tokens vs breakdown.json 21,296 est. tokens"
+    },
+    {
+      "name": "HTML & PDF report generation",
+      "claimed": "report.html and PDF report",
+      "observed": "report.html 45,347 bytes (14 imgs); report.pdf 810,981 bytes (%PDF-1.4)",
+      "note": "Stock rea-video pdf failed in hardened container; direct headless Chrome flags succeeded"
+    }
+  ],
+  "gotchas": [
+    "Installing the [ocr] extra on Python 3.12 pulls both opencv-python ([REDACTED_IP]) and opencv-python-headless ([REDACTED_IP]); uninstall opencv-python and reinstall opencv-python-headless as documented in the repo.",
+    "Stock rea-video pdf invokes Chrome without container flags (--no-sandbox, --disable-dev-shm-usage, --disable-software-rasterizer, --user-data-dir), causing zygote sandbox exit 82 inside hardened Linux containers with dropped capabilities; adding --no-sandbox plus --ozone-platform=headless hung to timeout, whereas passing --disable-software-rasterizer and a dedicated profile dir succeeded immediately.",
+    "Running decompose --no-stems under a 256-PID container limit on a 16-vCPU host hit pthread_create() Resource temporarily unavailable; capping thread pools to 2 threads with --workers 1 fixed it.",
+    "Default Chinese+English OCR collapsed word spaces on two tight all-caps English headings (use English-only OCR mode for English videos).",
+    "Audio separation requires ~206 MB of ONNX weights (UVR MDX-Net 64 MB + BandIt v2 142 MB, SHA-256 verified) from GitHub Releases; pre-staging them avoids slow release-asset downloads on throttled networks."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "GitHub Releases assets (~5-8 KB/s) and default PyPI index (~7.8 KB/s) were severely throttled inside the remote Tokyo container, stalling the initial uv download at 3.2 MB after 600s.",
+      "fix": "Installed Python packages from the Tsinghua PyPI mirror (7.67 MB/s), fetched rea-video source inside the container from GitHub codeload (3.67 MB/s), and staged uv, static ffmpeg/ffprobe (master GPL build after n7.1 returned 404), and SHA-256-verified ONNX models downloaded from local macOS (2.58-4.27 MB/s) into /work via scp.",
+      "outcome": "Resolved; rea-video verified model checksums and installed all 22 packages in 2.71s."
+    },
+    {
+      "issue": "Optional [ocr] install pulled opencv-python [REDACTED_IP] alongside opencv-python-headless 4.14.0.94.",
+      "fix": "Uninstalled opencv-python and reinstalled opencv-python-headless>=4.8,<5 without deps (0.20s).",
+      "outcome": "Resolved; cv2 4.14.0 imported cleanly."
+    },
+    {
+      "issue": "Stock rea-video pdf failed in the --cap-drop=ALL container (zygote sandbox exit 82); --no-sandbox alone failed aura init; --no-sandbox + --disable-dev-shm-usage + --ozone-platform=headless timed out at 120s.",
+      "fix": "Invoked headless Chrome directly with --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --disable-software-rasterizer and a writable user-data directory on the expanded .report_print.html.",
+      "outcome": "Resolved; generated valid 810,981-byte report.pdf (%PDF-1.4)."
+    },
+    {
+      "issue": "decompose --no-stems failed with ffmpeg pthread_create() Resource temporarily unavailable under the 256-PID container limit on a 16-vCPU host.",
+      "fix": "Capped native numeric/OpenMP thread pools to 2 threads and passed --workers 1.",
+      "outcome": "Resolved; --no-stems run finished cleanly in 19.3s (19.43s wall)."
+    }
+  ]
+}
