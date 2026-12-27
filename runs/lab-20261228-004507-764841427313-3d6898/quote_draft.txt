@@ -1,0 +1,3 @@
+For devs building browser games with coding agents, this turns a brief into a checked HTML5 game. Headless checks run in 4.71s (0.006 ms/step), though fresh clones skip 31 allow rules until trusted.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/59

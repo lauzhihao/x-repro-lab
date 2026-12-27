@@ -250,3 +250,8 @@ All saved under `/tmp/xrl-lab-20261228-004507-764841427313-3d6898/out/screenshot
 - skill-lint.sh requires an explicit skill name (e.g. `skill-lint.sh prototype`); `--all` exits 2.
 - one-shot-check.sh accurately flagged a real brief-vs-feature mismatch when Your systems marked Catch log as thin stand-in without '(thin stand-in)' on the Features line.
 - In the generated figures sheet, the Pier Angler hat silhouette blended against the dark card backdrop, and the horizontal tension bar differed from the brief's 'curved tension gauge' wording (logged honestly as broken on M3).
+
+### Quote Tweet Draft
+> For devs building browser games with coding agents, this turns a brief into a checked HTML5 game. Headless checks run in 4.71s (0.006 ms/step), though fresh clones skip 31 allow rules until trusted.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/59
