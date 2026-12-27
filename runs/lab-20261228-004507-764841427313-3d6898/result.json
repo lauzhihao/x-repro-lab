@@ -1,0 +1,70 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "A template repository of 49 agent definitions, 78 workflow skills, 69 genre chipsets, 18 hooks, and 54 deterministic bash verification scripts that guide coding agents from a one-page game brief to a checked playable browser prototype.",
+  "summary_en": "Cloned at commit abc0de7 (v1.3.0) in 5.53s and audited all scripts, hooks, and skills cleanly. Direct headless Claude Code CLI invocation hit a local 401 authentication error ('API key is disabled') and surfaced a workspace-trust warning ignoring 31 permissions.allow entries from .claude/settings.json; following the exact /prototype workflow rules with the repo's unmodified scripts (yaml-helper.sh, one-shot-new.sh, one-shot-check.sh, page-shot.sh, one-shot-share.sh) produced a working Dusk Cast HTML5 fishing game, caught brief/evidence inconsistencies automatically, generated check-run.yaml and a 3-file dist/ export, and passed live ego-browser input verification with zero errors.",
+  "highlights": [
+    "one-shot-check.sh runs full headless Chrome gameplay verification (boots, scripted input diff, step-time benchmark, canvas text size/contrast/overlap checks, emoji scan, brief-word coverage, and system-vs-feature conflict detection) in 4.71-4.84s with zero extra setup beyond Chrome and bash.",
+    "Dusk Cast simulated at mean 0.006 ms/step (slowest 0.300 ms across 270 steps), exported cleanly via one-shot-share.sh to a 3-file dist/ bundle (stripping brief.md and evidence/), and responded to Enter/ArrowRight/Space in ego-browser with pixel hash change (1455478059 -> 1887356860) and 0 errors.",
+    "Repo diagnostics (skill-lint.sh, page-shot.sh --which, session-start.sh, detect-gaps.sh, yaml-helper.sh) all exited 0 out of the box on macOS with built-in Chrome, jq, bash, and Python 3."
+  ],
+  "metrics": [
+    {
+      "name": "shallow_clone_time_s",
+      "claimed": "template repo",
+      "observed": "5.53s (12,136 KB)",
+      "note": "Cloned HEAD abc0de7 (v1.3.0)"
+    },
+    {
+      "name": "agents_and_skills_count",
+      "claimed": "49 agents, 75 workflow skills",
+      "observed": "49 agents, 78 skills, 18 hooks, 54 scripts, 69 genre chipsets",
+      "note": "3 more SKILL.md files than GitHub description"
+    },
+    {
+      "name": "claude_cli_headless_turn1",
+      "claimed": "/prototype runs in Claude Code CLI",
+      "observed": "exit 1 after 193.54s (401 API key is disabled)",
+      "note": "Local host auth issue; also printed workspace-trust warning"
+    },
+    {
+      "name": "one_shot_check_runtime_s",
+      "claimed": "fast headless browser check",
+      "observed": "4.84s (run 1), 4.71s (run 2)",
+      "note": "HeadlessChrome/[REDACTED_IP]; figures screenshot via page-shot.sh took 1.02s"
+    },
+    {
+      "name": "simulation_step_time_ms",
+      "claimed": "under 16.7 ms for 60 fps",
+      "observed": "0.006 ms mean, 0.300 ms slowest (270 steps)",
+      "note": "Measured by one-shot-check.sh on Dusk Cast"
+    },
+    {
+      "name": "generated_prototype_size",
+      "claimed": "double-click playable browser game",
+      "observed": "index.html 1,146 lines (47,193 B), config.js 18 tuning keys, dist/ 3 files",
+      "note": "Zero uncaught errors in both HeadlessChrome and ego-browser"
+    }
+  ],
+  "gotchas": [
+    "In non-interactive headless Claude Code runs inside a freshly cloned repo, 31 permissions.allow entries from .claude/settings.json are ignored until the workspace is explicitly trusted.",
+    "Local claude CLI reported loggedIn via oauth_token yet failed live `claude -p` with HTTP 401 ('API key is disabled'), blocking end-to-end automated slash-command execution in this environment.",
+    "evidence/brief-words.tsv requires shot paths relative to the prototype folder (evidence/play.png rather than bare play.png), otherwise one-shot-check.sh emits 'no shot at play.png'.",
+    "one-shot-check.sh caps a check round at two runs; --record trusts the current evidence/brief-words.tsv on disk and wrote check-run.yaml cleanly after updating the path.",
+    "skill-lint.sh requires an explicit skill name (e.g. `skill-lint.sh prototype`); `--all` exits 2.",
+    "one-shot-check.sh accurately flagged a real brief-vs-feature mismatch when Your systems marked Catch log as thin stand-in without '(thin stand-in)' on the Features line.",
+    "In the generated figures sheet, the Pier Angler hat silhouette blended against the dark card backdrop, and the horizontal tension bar differed from the brief's 'curved tension gauge' wording (logged honestly as broken on M3)."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "claude -p returned exit 1 with 'Failed to authenticate. API Error: 401 API key is disabled' and local codex CLI was not logged in.",
+      "fix": "Executed the /prototype one-shot workflow rules directly from the repo's Markdown templates (game-brief.md, fishing.md, one-shot-lean/) and ran every deterministic repo script unmodified (yaml-helper.sh, one-shot-new.sh, one-shot-check.sh, page-shot.sh, one-shot-share.sh).",
+      "outcome": "Full end-to-end prototype generation, headless verification, check-run.yaml recording, dist/ export, and live ego-browser testing completed with zero errors."
+    },
+    {
+      "issue": "one-shot-check.sh run 1 flagged 'briefword 2D unlisted' and a Catch log 'thin stand-in' conflict between Your systems and Features.",
+      "fix": "Added standalone '2D' row in evidence/brief-words.tsv with path evidence/play.png and appended '(thin stand-in)' to feature F5 in design/game-brief.md and prototypes/dusk-cast/brief.md.",
+      "outcome": "Conflict cleared and one-shot-check.sh --record exited 0, generating valid evidence/check-run.yaml."
+    }
+  ]
+}

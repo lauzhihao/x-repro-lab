@@ -1,0 +1,30 @@
+{
+  "run_id": "lab-20261228-004507-764841427313-3d6898",
+  "status": "completed",
+  "node": "prompt_cli",
+  "title": "Claude Code Game Studios",
+  "post_url": "https://x.com/Shoumya23/status/2137164764841427313",
+  "post_author": "Shoumya23",
+  "decided_at": "2026-12-27T16:44:11.625Z",
+  "started_at": "2026-12-27T16:45:07.201Z",
+  "deadline_at": "2026-12-27T18:44:11.625Z",
+  "sla_minutes": 120,
+  "pid": 12113,
+  "pgid": 29068,
+  "ego_space_id": null,
+  "screenshots": [
+    "01-title.png",
+    "02-gameplay.png",
+    "03-repo-oneshot-play.png",
+    "04-repo-figures.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 29068,
+  "child_pgid": 29068,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-27T16:57:07.213Z",
+  "elapsed_minutes": 12.9
+}
