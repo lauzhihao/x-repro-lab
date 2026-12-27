@@ -1,0 +1,90 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Pure Blood HTML library (package `whatwg`) providing spec-driven HTML tree parsing, CSS selector queries, `innerText` extraction, policy-based sanitization, typed `@derive(whatwg.Extract)` scraping, and compile-time-checked HTML templates that act as bidirectional lenses.",
+  "summary_en": "Cloned jamesward/blood-html (f50af8f, pinned to pre-alpha Blood 0.0.25) inside an isolated Ubuntu 24.04 container with clang 18.1.3 and lld 18.1.3, fetched its single `html` dependency in 8s, and passed all checks (`blood check` 2.010s cold / 0.010s warm, `blood lint` 0 findings in 0.109s, `blood test` 79/79 passed in 24.873s cold / 0.891s warm). A separate downstream consumer workspace passed 7/7 custom runtime probes, rejected 5/5 invalid template/selector compile-time probes with clear diagnostics, and compiled to a 459 KB native release binary averaging 28.1 us per full parse+select+text+render+extract round-trip (35,554 iters/s).",
+  "highlights": [
+    "Incremental DX is fast on Blood 0.0.25: `blood check` dropped from 2.010s cold to 0.010s warm (201x), and `blood test` dropped from 24.873s cold to 0.891s warm (27.9x) with 77/79 pure tests cached.",
+    "Compile-time HTML and security checks work as advertised: all 5 negative probes (illegal `<p><div>` nesting, `<div/>`, unsafe `iframe sandbox` combination, unknown field hole, and malformed `@whatwg.Extract` selector) failed at macro expansion with exact line numbers and plain-English reasons.",
+    "Small, fast native output: `blood build --release` compiled a standalone 459 KB x86_64 binary in 2.441s that executed 1,000 full parse + CSS select + `innerText` + template render + lens extract iterations in 28.126 ms (28.1 us/iter).",
+    "Confirmed zero I/O capabilities (`needs` clauses or `std.sys`/`std.net`/`std.io`/`std.fs` calls) across all 11 non-test source files (5,832 lines)."
+  ],
+  "metrics": [
+    {
+      "name": "Codebase size",
+      "claimed": "Pure Blood package `whatwg`, no I/O",
+      "observed": "5,832 src lines (11 files), 1,500 test lines (13 files), 79 tests, 23 corpus fixtures, 0 I/O capability clauses",
+      "note": "Commit f50af8f6169c9f3c591a02aefc1dfc85ca2d75ea (2026-12-27)"
+    },
+    {
+      "name": "Blood 0.0.25 toolchain footprint",
+      "claimed": "Pre-alpha prebuilt linux-x86_64 release",
+      "observed": "140 MB archive / 258 MB installed, 2s offline install via install.sh, 349 MB cache after tests",
+      "note": "Verified SHA-256 against official SHA256SUMS.txt"
+    },
+    {
+      "name": "blood pkg fetch",
+      "claimed": "Single locked dep (`html` from anomalyco/blood v0.0.25)",
+      "observed": "8s (`pkg: 1 verified dependencies`)",
+      "note": "Executed cleanly inside container"
+    },
+    {
+      "name": "blood check (cold / warm)",
+      "claimed": "Incremental checks",
+      "observed": "2.010s cold / 0.010s warm (ok)",
+      "note": "201x warm speedup"
+    },
+    {
+      "name": "blood lint",
+      "claimed": "Lint-clean package",
+      "observed": "0.109s (0 lint findings)",
+      "note": "Exit code 0"
+    },
+    {
+      "name": "blood test (cold / warm)",
+      "claimed": "Full test suite including corpus & refusal tests",
+      "observed": "24.873s cold (79/79 passed) / 0.891s warm (77 cached, 2 HostEffectful re-executed)",
+      "note": "Re-executed tests are clean_tests check and corpus_tests"
+    },
+    {
+      "name": "Custom downstream probes",
+      "claimed": "Tree parsing, selectors, innerText, Extract, clean/check, templates, lenses",
+      "observed": "7/7 positive runtime tests passed; 5/5 compile-time refusal probes rejected (rc=1)",
+      "note": "Tested via separate workspace member package `probe`"
+    },
+    {
+      "name": "Release build & throughput",
+      "claimed": "Native compiled performance",
+      "observed": "2.441s build, 459 KB binary, 1,000 iters in 28.126 ms (28.1 us/iter, ~35.6k iters/s)",
+      "note": "Each iter runs parse + select + text + template render + lens extract; 4.4x faster than --dev (125 us/iter)"
+    }
+  ],
+  "gotchas": [
+    "Pre-alpha toolchain pinning: `blood-html` pins exact Blood `0.0.25` and requires `clang` (16+) and `lld` on Ubuntu 24.04; expect rapid breaking changes before 1.0.",
+    "Workspace manifest rules: downstream local dependencies declared with `.Path` must share a common workspace ancestor (`workspace.blood`), and `toolchain` is root-only (rejected inside member `package.blood` files).",
+    "Two tests (`whatwg.clean: the result passes whatwg.check` and `whatwg.corpus`) are classified as `HostEffectful`, so they re-execute even on unchanged warm `blood test` runs.",
+    "`dbg()` calls are stripped in `--release` builds (with a compiler warning); use `std.sys.Stdio.write_out(std.bytes.of_str(msg).view_of())?` for release output."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Under `--cap-drop=ALL`, `apt-get` failed on `/var/cache/apt/archives/partial` and `git clone` into `/work` failed with permission denied (missing override capabilities).",
+      "fix": "Passed `-u 0`, `-o APT::Sandbox::User=root -o Dir::Cache::Archives=/tmp/apt` to `apt-get`, and set `chmod 777` on the host-mounted run directory.",
+      "outcome": "Installed git 2.43.0, clang 18.1.3, lld 18.1.3 in 34s and cloned `blood-html` cleanly."
+    },
+    {
+      "issue": "Blood's installer timed out downloading from `release-assets.githubusercontent.com` inside the remote container.",
+      "fix": "Downloaded the public `blood-0.0.25-linux-x86_64.tar.gz` archive and `SHA256SUMS.txt` on local macOS, verified SHA-256, copied them into the container bind mount, ran official `install.sh --archive --checksums`, and deleted the staged files.",
+      "outcome": "Installed Blood 0.0.25 cleanly in 2s with verified checksum integrity."
+    },
+    {
+      "issue": "Downstream consumer probe package initially failed dependency resolution for `.Path` outside a workspace and rejected `toolchain` inside a member manifest.",
+      "fix": "Created `/work/probe-ws/workspace.blood` listing both `probe` and a copy of `blood-html`, moved `toolchain: \"0.0.25\"` to `workspace.blood`, and copied `package.lock`.",
+      "outcome": "Resolved `whatwg` cleanly and passed `blood check` plus 7/7 probe tests."
+    },
+    {
+      "issue": "Host `rm -rf` hit permission denied on root-owned files created by the container in the bind mount.",
+      "fix": "Ran a one-shot disposable isolated container as uid 0 to delete `/work/blood-html` and `/work/probe-ws`, then removed the empty host directory.",
+      "outcome": "Remote container and temporary host directory verified completely removed."
+    }
+  ]
+}

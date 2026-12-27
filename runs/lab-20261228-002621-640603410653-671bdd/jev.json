@@ -1,0 +1,264 @@
+{
+  "post": {
+    "url": "https://x.com/JamesWard/status/2137184640603410653",
+    "author": "JamesWard",
+    "datetime": "2026-12-27T13:51:39.000Z",
+    "text": "Been a crazy past 4 days with \n@blood_lang\n! Here are the libraries I’ve built so far:\n\n🌐 Web\n• blood-html: read HTML like a browser does, write it with templates checked at compile time\n\nhttp://\ngithub.com/jamesward/bloo\nd-html\n…\n• blood-fetch: fetch untrusted URLs safely, with SSRF checks and limits\n\nhttp://\ngithub.com/jamesward/bloo\nd-fetch\n…\n• blood-feed: RSS and Atom\n\nhttp://\ngithub.com/jamesward/bloo\nd-feed\n…\n• blood-jwt: RSA and ECDSA signatures, JWK Sets with key rotation\n\nhttp://\ngithub.com/jamesward/bloo\nd-jwt\n…\n\n🤖 AI\n• blood-mcp: MCP servers and clients\n\nhttp://\ngithub.com/jamesward/bloo\nd-mcp\n…\n• blood-open-responses: Open Responses client and server, including Amazon Bedrock\n\nhttp://\ngithub.com/jamesward/bloo\nd-open-responses\n…\n\n🛠️ Dev tools\n• blood-testcontainers: Docker containers in your tests\n\nhttp://\ngithub.com/jamesward/bloo\nd-testcontainers\n…\n• blood-githttp: read remote git repos without git\n\nhttp://\ngithub.com/jamesward/bloo\nd-githttp\n…\n• blood-in-blood: run Blood code you don't trust\n\nhttp://\ngithub.com/jamesward/bloo\nd-in-blood\n…\n• bloodstain: syntax-highlighted Blood as HTML\n\nhttp://\ngithub.com/jamesward/bloo\ndstain\n…\n• buildpack-blood: deploy Blood apps to Heroku\n\nhttp://\ngithub.com/jamesward/buil\ndpack-blood\n…\n\n🧊 3D printing\n• blood-solid: model shapes as code, get STL or 3MF\n\nhttp://\ngithub.com/jamesward/bloo\nd-solid\n…\n• bloodletter: a slicer that also runs in the browser\n\nhttp://\ngithub.com/jamesward/bloo\ndletter\n…",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/JamesWard",
+      "https://x.com/blood_lang",
+      "https://t.co/DFnsMgXu6C",
+      "http://github.com/jamesward/blood-html…",
+      "https://t.co/xhjVGnZ5tE",
+      "http://github.com/jamesward/blood-fetch…",
+      "https://t.co/GbmmYzcvQ3",
+      "http://github.com/jamesward/blood-feed…",
+      "https://t.co/WuARNC8ZmY",
+      "http://github.com/jamesward/blood-jwt…",
+      "https://t.co/ADhFcL5B64",
+      "http://github.com/jamesward/blood-mcp…",
+      "https://t.co/IUupIBfzy1",
+      "http://github.com/jamesward/blood-open-responses…",
+      "https://t.co/7koJ9OOeoh",
+      "http://github.com/jamesward/blood-testcontainers…",
+      "https://t.co/b4hi3WRbMc",
+      "http://github.com/jamesward/blood-githttp…",
+      "https://t.co/ERo0ZgNVZJ",
+      "http://github.com/jamesward/blood-in-blood…",
+      "https://t.co/Wjt8Fk05se",
+      "http://github.com/jamesward/bloodstain…",
+      "https://t.co/gaSpQUtkIW",
+      "http://github.com/jamesward/buildpack-blood…",
+      "https://t.co/kQTEAXq9ur",
+      "http://github.com/jamesward/blood-solid…",
+      "https://t.co/62ZxXcG1MW",
+      "http://github.com/jamesward/bloodletter…",
+      "https://t.co/M4oEZmt5TK",
+      "来自github.com",
+      "https://x.com/JamesWard/status/2137184640603410653",
+      "https://x.com/JamesWard/status/2137184640603410653/analytics"
+    ],
+    "linked": []
+  },
+  "github_repos": [
+    {
+      "slug": "jamesward/blood-html",
+      "description": "HTML for Blood: text and references read as browsers do, and templates checked when compiled for writing it",
+      "diskUsage": 773,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "jamesward/blood-html",
+      "primaryLanguage": {
+        "name": "HTML"
+      },
+      "stargazerCount": 6,
+      "readme_excerpt": "# blood-html\n\nHTML for [Blood](https://github.com/anomalyco/blood), read and written, with one description of\nHTML behind both: `spec.blood`, which says for each element where it may stand, what it may\nhold and which attributes it may carry, with what values. Package and namespace `whatwg`. Pure\nBlood, no I/O.\n\n- **Reading:** `whatwg.parse` builds a tree by HTML's rules; `whatwg.text` gives the text a browser\n  shows; selectors find elements; `@derive(whatwg.Extract)` reads a typed struct from a page, its\n  selectors checked when compiled; `whatwg.clean` makes markup safe to show by a policy that's an\n  enum.\n- **Writing:** templates on structs, checked when compiled against the spec and the struct's\n  fields, every value escaped; `whatwg.check` holds any markup to the same rules.\n- **Both:** every template is a lens: it reads back the page it renders.\n\n> Blood is pre-alpha, and so is this library.\n\n## Reading HTML\n\n### `whatwg.parse(src)`\n\nA document as a tree (`whatwg.Doc`), built the way HTML's tree construction builds one, as far as\nthe elements in `spec.blood` go: void elements; the end tags a start tag implies (a block closes\nan open `p`, an `li` the open `li`, a `dd` or `dt` the open one, a heading an open heading, an\n`option` the open option); the `tbody` and `tr` that rows and cells are put in, and content\nmisplaced in a table moved before it; `head` and `body` made when they're missing; raw text in\n`script` and `style`; `textarea` and `title` holding text only; SVG and MathML, with their names'\ncase. CR LF reads as LF.\n\n```blood\nlet d = whatwg.parse(\"<ul id=\\\"menu\\\"><li>Home<li><a href=\\\"/about\\\">About</a></ul>\")\nlet menu = d.first(\"ul\") ?? return\nlet items = d.children(menu)        // the two li elements\nlet link = d.select_first(\"li > a[href]\") ?? return\nlet href = d.attr(link, \"href\")     // .Some(\"/about\")\nlet markup = d.outer_html(menu)     // \"<ul id=\\\"menu\\\"><li>Home</li><li><a href=\\\"/about\\\">About</a></li></ul>\"\n```\n\nNode `0` is the root. `d.node(id)` is an `whatwg.Node` (its `kind`, `name`, `attrs`, `text`,\n`parent`, `children`); `d.name`, `d.attr`, `d.children`, `d.parent`, `d.descendants`,\n`d.elements`, `d.first(name)`, `d.body()`, `d.inner_html` and `d.outer_html` read it.\n\n### `whatwg.text(src)`\n\nThe text a browser shows: HTML's `innerText`, with what's a block taken from the content models:\n\n- Elements that stand in flow content but not phrasing content (`p`, `div`, `li`, `h2`,\n  `blockquote`, `table`, ...) are on lines of their own, and a `p` has a blank line before and\n  after it. `br` is a newline. A table's cells are separated by tabs and its rows by newlines.\n- Runs of whitespace are one space, and spaces at a line's start and end go, except in `pre`,\n  `textarea` and `listing`, whose text is kept as written.\n- What isn't rendered is left out: `head`, `script`, `style`, `template`, `noscript`,\n  `datalist`, images and other embedded content, SVG, elements with `hidden`, and a closed\n  `details` but its `summary`. Of an element that isn't rendered itself (a `title`),\n  `d.text(id)` gives its text content.\n\n```blood\nlet text = whatwg.text(\"<p>Hello <b>world</b> &amp; friends</p><p>again</p>\")\n// \"Hello world & friends\\n\\nagain\"\nlet line = whatwg.line(\"<p>Hello <b>world</b></p><p>again</p>\")\n// \"Hello world again\"\n```\n\n`whatwg.line` is the same text on one line. `d.text(id)` is one node's.\n\n### Selectors\n\n`d.select(sel)` answers the elements CSS selector `sel` matches, in document order;\n`d.select_in(id, sel)` those under `id`, and `d.select_first(sel)` the first. Supported: type\n(`p`, `*`), `#id`, `.class`, attribute tests (`[href]`, `[rel=alternate]`, `~=`, `^=`, `$=`, `*=`,\n`|=`, quoted or bare values), `:first-child`, `:last-child`, `:only-child`, `:nth-child(n)`,\n`:empty`, combinators (descendant, `>`, `+`, `~`), lists (`a, b`), and a leading `>` for\nchildren of where it's run (`> li`). `whatwg.Selector.parse(s)` answers why a selector isn't one.\n\n### `@derive(whatwg.Extract)`: typed queries\n\nA struct whose fields say what to read from a page, each with a selector:\n\n```blood\n@derive(whatwg.Extract)\npub struct readme.Blog {\n    @whatwg.Extract(select: \"head > title\")\n    title: Option<str>\n    @whatwg.Extract(select: \"link[rel=alternate]\", attr: \"href\")\n    feeds: Vec<html.Url>\n    @whatwg.Extract(select: \"article\")\n    posts: Vec<readme.Post>\n}\n\n@derive(whatwg.Extract)\npub struct readme.Post {\n    @whatwg.Extract(select: \"h2\")\n    title: str\n    @whatwg.Extract(select: \"time\", attr: \"d"
+    },
+    {
+      "slug": "jamesward/blood-fetch",
+      "description": "Fetching untrusted URLs in Blood: SSRF checks, redirects, size and time limits, and its own TLS 1.2 client for hosts without TLS 1.3",
+      "diskUsage": 79,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "jamesward/blood-fetch",
+      "primaryLanguage": {
+        "name": "Shell"
+      },
+      "stargazerCount": 2,
+      "readme_excerpt": "# blood-fetch\n\nFetching URLs that someone else chose (a feed, a link preview, a webhook target) with\n[Blood](https://github.com/anomalyco/blood), without letting them aim your server at itself or\nyour network. Hosts that don't speak TLS 1.3, which is all Blood's TLS speaks, are read with this\npackage's own TLS 1.2 client. Package and namespace `fetch`.\n\n> Blood is pre-alpha, and so is this library.\n\n```blood\nprovide { fetch.Client = fetch.Client.Live(fetch.Config { user_agent: \"myapp/1.0\" }) } {\n    let r = fetch.Client.get(\"https://example.com/feed.xml\")?\n    let text = r.text()     // the body; r.body has the bytes\n    let url = r.url         // where it ended up, after redirects\n}\n```\n\n## What it refuses\n\n- Schemes other than `http` and `https` (`https` alone with `allow_http: false`), URLs with\n  credentials (`https://user:pass@host/`), and anything that isn't an absolute URL.\n  `fetch.check_url(text)` applies these rules alone.\n- Hosts that resolve to loopback, private, link-local, shared (`[REDACTED_IP]/10`) or other\n  non-global addresses, on every hop, checked on the address connected to, so DNS rebinding\n  between check and connect doesn't get through. `allow_private: true` turns this off, for tests.\n- More than `max_redirects` redirects (5), bodies over `max_bytes` (5 MiB), connections slower\n  than `connect_ms` (16 s), and fetches longer than `timeout_ms` (20 s) in all.\n\nA redirect is followed to wherever it points, under the same rules, relative or not. A final\nresponse that isn't a 2xx is an error.\n\n## Errors\n\n`fetch.Error` is `Invalid`, `Blocked`, `Unreachable`, `Status { status }`, `TooLarge` or\n`TooManyRedirects`, each naming the URL asked for. `e.message()` says what went wrong in a\nsentence, and `e.transient()` whether trying later might help: unreachable, 5xx, or 429.\n\n## TLS 1.2 hosts\n\nBlood's TLS speaks TLS 1.3 alone. When a host refuses that handshake for its version, the hop\nis tried again with this package's own TLS 1.2 client, `fetch.Tls12` (`tls12_fallback`, on by\ndefault), plugged into Blood's HTTP client as its TLS (`fetch.Tls12.Live`, an `http.Tls`). The\nconnection is still dialed and checked by `pkg/http`, so every rule above holds, and redirects,\nlimits and the response are handled the same way. `Response.tls12` says which way the last hop\nwent.\n\n`fetch.Tls12` takes the narrowest profile such hosts accept:\n\n- ECDHE over X25519, P-256 or P-384, signed by the certificate's RSA (PKCS #1 v1.5 or PSS),\n  ECDSA or Ed25519 key, with AES-GCM or ChaCha20-Poly1305. No RSA key exchange, finite-field\n  DHE, CBC or compression.\n- The extended master secret (RFC 7627) and secure renegotiation (RFC 5746) are required.\n  Renegotiation is refused, and no session is resumed.\n- A ServerHello carrying TLS 1.3's downgrade mark (RFC 8446 §4.1.3) is refused, so an attacker\n  who blocks TLS 1.3 can't talk a TLS 1.3 server down to TLS 1.2.\n- Certificates are checked by `pkg/tls` against the system's roots (`std.sys.TlsRoots`), as\n  TLS 1.3 connections are, and a connection closed without `close_notify` is an error.\n\n`fetch.Client.Live` remembers up to 1,000 hosts that needed TLS 1.2, so later fetches of them\nskip the TLS 1.3 attempt; one that has since moved to TLS 1.3 is forgotten and read over TLS 1.3.\n`fetch.get(config, url, mut hosts)` is the same without the service: pass the list yourself,\nand it adds and removes hosts as it learns.\n\nAny `pkg/http` request can speak TLS 1.2 the same way: provide `fetch.Tls12.Live` (with\n`http.DnsLookup`) where it would provide `http.tls.Live`. `fetch.Tls12` itself is sans-I/O\n(`new`, `feed`, `seal`, `close_notify`), for other transports.\n\nA client certificate is never sent: when a server asks for one, it gets an empty Certificate.\n\n### Review\n\n`fetch.Tls12` is new, hand-written TLS. It is built on `pkg/tls`'s certificate and signature\nchecks and `std.crypto`'s ciphers, which Blood marks as pre-alpha and unaudited.\n\nIt had an independent review against RFC 5246, 5288, 5746, 7627, 7905, 8422 and 8446 §4.1.3.\nThe review found nothing critical or high, and its findings were fixed:\n\n- a descriptor closed after a failed `connect`, which the caller still owned;\n- a remembered TLS 1.2 host that moved to TLS 1.3 only staying unreachable;\n- a fallback that could outlast `timeout_ms`;\n- smaller robustness and hygiene fixes.\n\nNot done, as in Blood's TLS 1.3: certificate revocation (OCSP, CRLs) and Certificate\nTransparency.\n\n## Config\n\n| Field | Default | |\n|---|---|---|\n| `max_bytes` | "
+    }
+  ],
+  "fact_card": {
+    "title_zh": "基于Blood语言的HTML解析与编译期模板库",
+    "title_en": "blood-html: HTML parser and compile-time templates for Blood",
+    "github_repo_slug": "jamesward/blood-html",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "jamesward/blood-html",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the jamesward/blood-html repository from GitHub.",
+      "Install or build the Blood compiler/runtime from https://github.com/anomalyco/blood (pre-alpha).",
+      "Compile and run the pure Blood package (`whatwg`) with no I/O.",
+      "Test reading HTML using `whatwg.parse(src)` to build a `whatwg.Doc` tree and query nodes with `first`, `children`, `select`, `select_in`, `select_first`, and `attr`.",
+      "Test text extraction with `whatwg.text(src)` and `whatwg.line(src)`.",
+      "Test typed extraction with `@derive(whatwg.Extract)` structs and compile-time checked HTML templates."
+    ],
+    "verification_goal_en": "Clone jamesward/blood-html, set up the pre-alpha Blood toolchain in an isolated Ubuntu container, compile the `whatwg` package, and run tests covering HTML tree parsing, CSS selector queries, `innerText` extraction (`whatwg.text`/`whatwg.line`), `@derive(whatwg.Extract)` typed queries, and compile-time template rendering/checking.",
+    "detected_requirements_en": [
+      "Blood programming language compiler/runtime (https://github.com/anomalyco/blood, pre-alpha)",
+      "Git to clone the repository"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3123,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.9,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.07,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.14,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.9
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.07
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.14
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
