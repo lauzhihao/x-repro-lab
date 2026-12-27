@@ -1,0 +1,3 @@
+For Blood devs parsing HTML, blood-html catches bad markup at compile time and builds a 459 KB binary at 28.1 us per round-trip. It pins Blood 0.0.25 and requires clang 16+ and lld.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/58

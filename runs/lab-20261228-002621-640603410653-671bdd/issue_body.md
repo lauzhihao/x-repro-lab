@@ -269,3 +269,8 @@ Release performance summary:
 - Workspace manifest rules: downstream local dependencies declared with `.Path` must share a common workspace ancestor (`workspace.blood`), and `toolchain` is root-only (rejected inside member `package.blood` files).
 - Two tests (`whatwg.clean: the result passes whatwg.check` and `whatwg.corpus`) are classified as `HostEffectful`, so they re-execute even on unchanged warm `blood test` runs.
 - `dbg()` calls are stripped in `--release` builds (with a compiler warning); use `std.sys.Stdio.write_out(std.bytes.of_str(msg).view_of())?` for release output.
+
+### Quote Tweet Draft
+> For Blood devs parsing HTML, blood-html catches bad markup at compile time and builds a 459 KB binary at 28.1 us per round-trip. It pins Blood 0.0.25 and requires clang 16+ and lld.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/58
