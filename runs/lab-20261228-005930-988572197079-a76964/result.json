@@ -1,0 +1,75 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "MIT-licensed Python 3.10+ CLI that gives local AI agents unified JSON-formatted read-only search and reading across 14 web and social platforms with an installable agent skill.",
+  "summary_en": "Agent-Reach v1.6.3 (commit af15a76) installed cleanly from source in a Python 3.12 container, passed all 744 unit tests in 17.71s, and returned fast structured JSON without API keys for GitHub (538-1484ms), Bilibili hot/search/read (564-888ms), Xueqiu quotes/search (279-332ms via Tencent), Exa web search (968ms), and XiaoHongShu public-web fallback (1007ms). However, setup failed on Ubuntu 24.04 system Python without ensurepip/python3-venv and took 313.9s (~5m14s) after switching to uv-managed Python 3.12.16, while unadded browser-backed channels (reddit, twitter) silently triggered a pip install of cloakbrowser during ordinary queries and timed out at 60s.",
+  "highlights": [
+    "744/744 unit tests passed in 17.71s with consistent schema_version=1 JSON output and built-in UPSTREAM_BROKEN circuit breaker (94ms fast-fail on repeated YouTube calls).",
+    "Zero-key public reads worked out of the box across GitHub (538-1484ms, full 12,140-char README and URL auto-routing), Bilibili hot/search/read (564-888ms), Xueqiu quotes/search (279-332ms), and Exa web search (968ms).",
+    "Clean login boundary handling on Bilibili subtitles (returned NEED_LOGIN in 649ms with QR login guidance rather than crashing or attempting automated login)."
+  ],
+  "metrics": [
+    {
+      "name": "pytest unit test suite",
+      "claimed": "not specified",
+      "observed": "744 passed in 17.71s",
+      "note": "Editable [dev] install on Python 3.12.3"
+    },
+    {
+      "name": "Initial setup duration (5/5 default channels)",
+      "claimed": "one-command local install",
+      "observed": "313.9s (5m14s); 399 MB tools + 130 MB cache",
+      "note": "After switching to uv-managed Python 3.12.16; installs imageio-ffmpeg 0.8.2 and bili-cli 0.6.2 via pip"
+    },
+    {
+      "name": "GitHub search / read / URL auto-route",
+      "claimed": "zero API fees",
+      "observed": "538ms / 1484ms / 835ms (ok=true, github-api)",
+      "note": "Returned 3 search items and full 12,140-char README without gh CLI"
+    },
+    {
+      "name": "Bilibili hot / search / read / subtitle (no login)",
+      "claimed": "search & info without login; subtitles need QR login",
+      "observed": "703ms / 888ms / 564ms (ok=true, bili-cli); subtitle 649ms (NEED_LOGIN)",
+      "note": "Matches README claim cleanly"
+    },
+    {
+      "name": "Xueqiu quote AAPL / SH600519 / search",
+      "claimed": "quotes without login",
+      "observed": "283ms / 279ms / 332ms (ok=true, tencent)",
+      "note": "Worked even without running agent-reach add xueqiu"
+    },
+    {
+      "name": "Web search (Exa) & XiaoHongShu public-web fallback",
+      "claimed": "zero API fees web search and public fallback",
+      "observed": "968ms (exa, 3 items) / 1007ms (public-web/exa, 2 items)",
+      "note": "XiaoHongShu fallback flagged completeness_verified=false and returned loosely matched off-topic notes for query 'python'"
+    },
+    {
+      "name": "Unadded reddit / twitter CLI calls",
+      "claimed": "ordinary queries never change dependencies; public-web first",
+      "observed": "TIMEOUT at 60s (created .agent-reach/tools/cloakbrowser)",
+      "note": "Call chain silently invokes tools.ensure('cloakbrowser') via pip install inside worker thread"
+    }
+  ],
+  "gotchas": [
+    "PyPI name collision: docs/install.md warns the PyPI package named 'agent-reach' is unrelated; install only from the GitHub release zip or source.",
+    "agent_reach/runtime/tools.py:332 runs [sys.executable, '-m', 'venv', ...] instead of uv; on Ubuntu 24.04 without python3.12-venv/ensurepip, setup fails and leaves broken skeleton venvs that crash reruns with 'No module named pip' until manually deleted.",
+    "First-time setup takes ~5m14s and ~529 MB (.agent-reach + cache) because pip installs imageio-ffmpeg 0.8.2 and bilibili-cli 0.6.2 in separate private venvs.",
+    "Despite SKILL_en.md stating ordinary queries never change dependencies, unadded browser-backed channels (reddit subreddit/search, twitter search) silently triggered cloakbrowser pip installation via browser.ensure_running() and timed out at 60s.",
+    "In this sandbox's direct outbound network, v2ex, youtube (yt-dlp), and r.jina.ai failed with Network is unreachable or Connection reset by peer (confirmed via curl), so V2EX and YouTube live reads could not be verified end-to-end.",
+    "XiaoHongShu unadded public-web fallback via Exa returned 2 unrelated notes for query 'python' (flagged completeness_verified=false)."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Container lacked uv, git, and pip3",
+      "fix": "Installed uv 0.14.0 into user-space /work[REDACTED_PATH]/bin and downloaded the GitHub main.tar.gz source archive via curl",
+      "outcome": "Resolved; editable [dev] install completed in 59.6s"
+    },
+    {
+      "issue": "agent-reach setup failed on youtube (ffmpeg:venv) and bilibili (bili-cli:venv) because system Python 3.12.3 lacked ensurepip, leaving partial skeleton venvs that failed with 'No module named pip' on rerun",
+      "fix": "Installed uv-managed standalone CPython 3.12.16 (with ensurepip), removed the broken skeleton tool venvs, recreated /work/venv, and reran agent-reach setup",
+      "outcome": "Resolved; all 5/5 default channels reported ok=true (ffmpeg 0.8.2 and bili-cli 0.6.2 installed)"
+    }
+  ]
+}
