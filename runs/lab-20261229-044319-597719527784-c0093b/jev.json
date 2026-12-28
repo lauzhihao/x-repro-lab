@@ -1,0 +1,221 @@
+{
+  "post": {
+    "url": "https://x.com/max_grev/status/2137625597719527784",
+    "author": "max_grev",
+    "datetime": "2026-12-28T19:03:52.000Z",
+    "text": "Introducing Kirinki Global, a 135 MB, 12-language open-source speech-to-text model that removes fillers, runs offline in mobile keyboards, and beats Whisper large-v3 (4.96% WER).\n\nWeights & benchmarks: \nhttps://\nhuggingface.co/FeanorLabs/Kir\ninki-Global\n…\nSDK: \nhttps://\ngithub.com/Feanor-Labs/ki\nrinki\n…\nTry it in Auri Keyboard: \nhttps://\nauri.ai",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/max_grev",
+      "https://t.co/w9zbU0seFb",
+      "https://t.co/16aSLkRSSY",
+      "https://github.com/Feanor-Labs/kirinki…",
+      "https://t.co/XWbu9lX2D7",
+      "https://x.com/max_grev/status/2137625597719527784",
+      "https://x.com/max_grev/status/2137625597719527784/analytics",
+      "https://x.com/max_grev/status/2137625597719527784/quotes"
+    ],
+    "linked": []
+  },
+  "github_repos": [
+    {
+      "slug": "Feanor-Labs/kirinki",
+      "description": "Sub-140 MB on-device speech recognition & disfluency-cleaning models + native Swift/Core ML and Python SDK (Kirinki-Global & Kirinki-110M)",
+      "diskUsage": 7732,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "Feanor-Labs/kirinki",
+      "primaryLanguage": {
+        "name": "C++"
+      },
+      "stargazerCount": 14,
+      "readme_excerpt": "![Kirinki: On-device speech recognition and dictation cleanup SDK by Feanor Labs](assets/kirinki_banner.png)\n\n# Kirinki\n\n**Kirinki** is an open-source SDK and family of compact on-device speech-to-text and dictation cleanup models for iPhone, iOS keyboard extensions, Android (`arm64-v8a` / `x86_64`), macOS, Linux, Python, ONNX, and WebAssembly, built by [Feanor Labs](https://huggingface.co/FeanorLabs) for [Auri](https://auri.ai). Choose between **`Kirinki-Global` (`135 MB` Core ML / `133 MB` `.kbin`, 12 languages, Apache-2.0)** for multilingual accuracy with single-pass filler removal, or **`Kirinki-110M + Edit-14M` (`74 MB` Core ML / `76 MB` `.kbin`, English)** for `500×` speed, deterministic self-correction, and cross-platform deployment.\n\n[![Kirinki-Global HF](https://img.shields.io/badge/Kirinki--Global-135%20MB%20%C2%B7%2012%20Languages-0D9488?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-Global)\n[![Kirinki-110M HF](https://img.shields.io/badge/Kirinki--110M-74%20MB%20%C2%B7%20English-0F766E?style=flat-square)](https://huggingface.co/FeanorLabs/Kirinki-110M)\n[![SwiftPM](https://img.shields.io/badge/SwiftPM-iOS%2017%2B%20%7C%20macOS%2014%2B-F05138?style=flat-square)](#1-swift-package-ios-ios-keyboard-extensions--macos)\n[![Android C++20/NEON](https://img.shields.io/badge/Android-C%2B%2B20%20NEON%20%7C%20Kotlin-3DDC84?style=flat-square)](#3-android-sdk--portable-c20--arm64-neon-runtime)\n[![Live WASM Demo](https://img.shields.io/badge/Live%20Demo-In--Browser%20WASM-4F46E5?style=flat-square)](https://huggingface.co/spaces/FeanorLabs/Kirinki-110M-Demo)\n\n## Choose Your Model\n\nModel weights live in separate Hugging Face repositories and download on demand. Adopting one model never pulls the other.\n\n| Spec | [Kirinki-Global](https://huggingface.co/FeanorLabs/Kirinki-Global) | [Kirinki-110M + Edit-14M](https://huggingface.co/FeanorLabs/Kirinki-110M) |\n| :--- | :--- | :--- |\n| **Best for** | Multilingual apps (12 languages), pure Apache-2.0, single-pass filler removal | Ultra-small `500×` English dictation, deterministic self-correction, ONNX & browser WASM |\n| **Core ML / Portable `.kbin` download** | **135 MB** Core ML · **133 MB** `.kbin` ZIP (`139 MB` `.kbin`) | **74 MB** Core ML · **76 MB** `.kbin` ZIP (`82 MB` `.kbin`) |\n| **Languages** | 12: English, Spanish, French, German, Italian, Portuguese, Polish, Chinese, Japanese, Korean, Arabic, Vietnamese (auto-detect) | English |\n| **Formats** | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), Hugging Face Safetensors (`transformers >= 5.27.0`) | Core ML, Portable `.kbin` v1 (Android/C++20 NEON), INT8 ONNX Runtime, NVIDIA NeMo, Safetensors, WebAssembly |\n| **Open ASR English (with LibriSpeech)** | **4.96%** (matches `2.51 GB` Parakeet v3 at `4.94%`, beats `3.09 GB` Whisper large-v3 at `6.04%`) | **6.72%** (beats `3.09 GB` Whisper large-v3 on SPGISpeech, AMI, and VoxPopuli) |\n| **Open ASR v1.18 English** | **6.27%** (beats Parakeet v3 `6.38%`, Qwen3-ASR `6.60%`, Whisper large-v3 `7.84%`) | 8.68% |\n| **12-language FLEURS avg** | **5.39%** (`0` empty transcripts across `8,897` clips) | — |\n| **Dictation cleanup (DisfluencySpeech)** | **9.10%** (`93%` of fillers removed in one pass) | **10.08%** (zero-hallucination word tagger + self-corrections in `1.1 ms`) |\n| **VoiceArena Dictation / Entity ASR** | **8.50%** / **14.56%** (`-25.8%` vs. 110M across 7 accents) | **8.69%** / 19.62% |\n| **Speed (Mac / iPhone 15 Pro / 11 Pro)** | `128×` / `104×` app (`34×` keyboard) / `17×` | **`514×`** / **`507×`** / **`72×`** |\n| **Peak RAM** | `56 MB` iOS keyboard · `53 MB` Mac app (`267 MB` total) · `77 MB` iPhone 11 Pro | **`27 MB`** Mac app (`121 MB` total) · `39 MB` CPU |\n| **License (commercial OK)** | **Apache-2.0** | **CC BY 4.0** (ASR) + **Apache-2.0** (Edit-14M, ITN & SDK) |\n| **Deep dive** | [Kirinki-Global Architecture](docs/kirinki-global-architecture.md) · [HF Card](https://huggingface.co/FeanorLabs/Kirinki-Global) | [Kirinki-110M Architecture](docs/kirinki-110m-architecture.md) · [HF Card](https://huggingface.co/FeanorLabs/Kirinki-110M) |\n\n![Size vs English Accuracy — Kirinki Family vs Open-Weight Peers](assets/pareto_size_vs_accuracy.png)\n\n## Quickstart\n\n### 1. Swift Package (iOS, iOS Keyboard Extensions & macOS)\n\nAdd `https://github.com/Feanor-Labs/kirinki` in Xcode or `Package.swift`:\n\n```swift\ndependencies: [\n    .package(url: \"https://github.com/Feanor-Labs/kirinki.git\", from: \"0.2.0\")\n]\n```\n\n```swift\nimport Kirinki\n\n// Kirinki-Global — Main app (uses Neur"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "135MB开源多语言端侧语音转文字与口吃清理SDK",
+    "title_en": "Compact on-device speech-to-text and disfluency cleanup SDK",
+    "github_repo_slug": "Feanor-Labs/kirinki",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "Feanor-Labs/kirinki",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone https://github.com/Feanor-Labs/kirinki or add it as a Swift Package dependency (from 0.2.0) in Xcode or Package.swift",
+      "Download model weights on demand from Hugging Face (FeanorLabs/Kirinki-Global or FeanorLabs/Kirinki-110M)",
+      "Run speech-to-text inference using one of the supported runtimes: Swift/Core ML (iOS 17+ / macOS 14+), Android C++20/NEON, Linux/Python, ONNX Runtime, Hugging Face Safetensors (transformers >= 5.27.0), or WebAssembly"
+    ],
+    "verification_goal_en": "Clone Feanor-Labs/kirinki locally, download the Kirinki-Global weights (~133-135 MB) or Kirinki-110M weights (~74-76 MB) from Hugging Face, and run local speech-to-text inference and filler-removal verification using the Python/C++20/ONNX or Safetensors runtime on sample audio clips to measure transcription output, speed, and peak RAM.",
+    "detected_requirements_en": [
+      "Git to clone https://github.com/Feanor-Labs/kirinki",
+      "Network access to download model weights from Hugging Face (133-135 MB for Kirinki-Global or 74-76 MB for Kirinki-110M)",
+      "Compatible runtime depending on selected backend: SwiftPM on iOS 17+/macOS 14+ for Core ML, C++20 toolchain for portable .kbin runtime, or Python with transformers >= 5.27.0 for Safetensors"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3219,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.94,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.08,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.94
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.08
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

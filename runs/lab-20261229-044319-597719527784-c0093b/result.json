@@ -1,0 +1,86 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Compact open-source on-device speech-to-text and dictation-cleanup SDK shipping 12-language Kirinki-Global (133 MB .kbin / 846 MiB Safetensors) and English Kirinki-110M + Edit-14M + ITN (76 MB .kbin) across Swift/Core ML, zero-dependency C++20, Android, and Transformers.",
+  "summary_en": "Cloned Feanor-Labs/kirinki (v0.2.0, commit ce75215b) in a disposable Linux container, built and tested both the portable C++20 .kbin runtime (2/2 ctest) and Python SDK (13/13 pytest), and verified SHA-256 checksums for both Hugging Face .kbin bundles. Both models matched README memory footprints verbatim (132.13 MiB mmap / 73.32 MiB scratch for Global 15s, 28.59 MiB scratch for 5s keyboard, 78.51 MiB / 40.90 MiB for 110M) and ran accurately across English, Chinese, Spanish, and Japanese clips. On x86_64 CPU the C++20 engine runs in scalar fallback (1.80-3.66x uncontended RTFx), while Kirinki-Global FP16 CUDA via transformers 5.27.1 reached 16.6-51.7x RTFx at 978.6 MiB peak allocated VRAM on an RTX 5060.",
+  "highlights": [
+    "Exact weight integrity and tiny memory footprint: both portable .kbin ZIPs and extracted files matched registry.py byte counts and SHA-256 digests verbatim, and Global 5s keyboard profile cut dirty RSS by 58% (75.55 MiB down to 31.92 MiB) and scratch heap by 61% (73.32 MiB down to 28.59 MiB).",
+    "Zero-hallucination cleanup and auto-LID work offline as claimed: Kirinki-Global clean mode stripped all 5 fillers ('Um', 'uh', 'uh', 'I mean', 'you know') on a disfluent English clip while keeping JFK's 'for you,' intact and auto-detecting Chinese, Spanish, and Japanese cleanly; Kirinki-110M + Edit-14M + ITN executed self-corrections ('7 -> 8:30', '4.2 -> 4.3') offline.",
+    "Strong RTX 5060 GPU DX and fast unit tests: kirinki[transformers,dev] installed cleanly with torch 2.16.0+cu132 and transformers 5.27.1 (Blackwell sm_120 worked out of the box), pytest passed 13/13 in 0.73s, and ctest passed 2/2 in 0.07s with libkirinki.so at 713 KB unstripped."
+  ],
+  "metrics": [
+    {
+      "name": "Kirinki-Global .kbin ZIP / .kbin size",
+      "claimed": "133 MB ZIP / 139 MB .kbin (133,233,274 / 138,551,104 B)",
+      "observed": "133,233,274 B ZIP / 138,551,104 B .kbin (exact SHA-256 match)",
+      "note": "Verified against python/kirinki/registry.py and --verify-sha256."
+    },
+    {
+      "name": "Kirinki-110M .kbin ZIP / .kbin size",
+      "claimed": "76 MB ZIP / 82 MB .kbin (75,714,552 / 82,320,960 B)",
+      "observed": "75,714,552 B ZIP / 82,320,960 B .kbin (exact SHA-256 match)",
+      "note": "Verified against python/kirinki/registry.py and --verify-sha256."
+    },
+    {
+      "name": "Global 15s C++20 memory (mmap / scratch / dirty / RSS)",
+      "claimed": "132.1 MiB mmap / 73.3 MiB scratch / 82.0 MiB dirty (ARM64 ref)",
+      "observed": "132.13 MiB mmap / 73.32 MiB scratch / 75.43-75.55 MiB dirty / 211.87-212.06 MiB RSS",
+      "note": "Measured on x86_64 Linux via /proc/self/status."
+    },
+    {
+      "name": "Global 5s keyboard C++20 memory (mmap / scratch / dirty / RSS)",
+      "claimed": "132.1 MiB mmap / 28.6 MiB scratch / 33.5 MiB dirty (ARM64 ref)",
+      "observed": "132.13 MiB mmap / 28.59 MiB scratch / 31.92 MiB dirty / 168.26-168.31 MiB RSS",
+      "note": "58% lower dirty RSS and 61% lower scratch vs 15s profile."
+    },
+    {
+      "name": "110M + Edit-14M + ITN C++20 memory",
+      "claimed": "78.5 MiB mmap / 40.9 MiB scratch / 48.1 MiB dirty (ARM64 ref)",
+      "observed": "78.51 MiB mmap / 40.90 MiB scratch / 42.32-42.65 MiB dirty / 123.50-123.73 MiB RSS",
+      "note": "Uncontended jfk.wav and en_disfluent.wav runs."
+    },
+    {
+      "name": "C++20 .kbin speed on x86_64 (uncontended scalar)",
+      "claimed": "ARM64 NEON: 42.64x Global 15s / 35.13x Global 5s / 158.30x 110M (no x86 claim)",
+      "observed": "Global 15s: 2.24-2.25x (jfk), 1.93-1.94x (es), 2.15-2.16x (ja); Global 5s: 1.80x (23.93s); 110M: 3.50-3.66x (Edit-14M 52.7-67.8 ms, standalone 94.9 ms)",
+      "note": "Runs isa=scalar on x86_64 (no AVX2/x86 SIMD kernels yet)."
+    },
+    {
+      "name": "Kirinki-Global transformers 5.27.1 FP16 on RTX 5060",
+      "claimed": "Supports transformers >= 5.27.0 (model.safetensors 887 MB)",
+      "observed": "Load 2.952 s; 16.58-46.44x avg (up to 51.72x best) RTFx; 900.83 MiB post-load / 978.59 MiB peak alloc / 1044.0 MiB peak reserved VRAM",
+      "note": "11 warm runs across English, Chinese, Spanish, and Japanese clips."
+    },
+    {
+      "name": "Unit test suites & native binary sizes",
+      "claimed": "ctest & pytest suites included; compact native library",
+      "observed": "ctest 2/2 passed (0.07s); pytest 13/13 passed (0.73s); libkirinki.so.1.0.0 713 KB, libkirinki.a 921 KB, kirinki_cli 748 KB (unstripped)",
+      "note": "Built with GCC 15.3.0 Release mode."
+    }
+  ],
+  "gotchas": [
+    "GCC 15.3.0 fails default CMake build with -Werror=extra at cpp/tools/kirinki_cli.cpp:281 (enum vs unsigned literal in ternary); pass -DKIRINKI_ENABLE_WERROR=OFF on GCC.",
+    "Portable C++20 runtime runs isa=scalar on x86_64 Linux (detected=0x300, compiled=0x0, active=0x0) because SIMD kernels are ARM64 NEON-only, limiting CPU speed to ~1.8-3.7x RTFx on Intel Core i5-14400F.",
+    "On Linux, Python CLI 'kirinki transcribe --model 110m' is Core ML-only and 'kirinki edit' without '--itn-only' attempts to download the Core ML ZIP instead of failing fast; use '--itn-only' for 0 MB offline ITN or the C++20 CLI for 110M/Edit-14M on Linux.",
+    "2-chunk boundary stitching in C++ 15s mode on a 23.93s English clip duplicated 'Warm up pass. We plan to ship' in Global and 'We, we' in 110M verbatim; Global 5s (6 chunks) avoided duplication but inserted choppy mid-sentence periods, while transformers decoded the 23.93s clip in one pass cleanly.",
+    "Kirinki-110M Edit-14M produced a false-positive deletion of 'for you,' on jfk.wav in clean mode ('ask not what your country can do ask what you can do for your country.'), left a stray 'point' in 'version point 4.3', and missed one 'eight' in '882014' (which Global transcribed accurately).",
+    "Loading FeanorLabs/Kirinki-Global in transformers 5.27.1 prints 15 MISSING alignment_head.* keys (newly initialized) and two processor/generation kwargs warnings, though transcription output matches C++ .kbin on single-chunk clips."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Static archive link step for libkirinki.a failed in conda-forge toolchain because unprefixed ar/ranlib were absent.",
+      "fix": "Re-ran CMake pointing archiver and ranlib cache flags to conda-forge's gcc-ar and gcc-ranlib binaries.",
+      "outcome": "libkirinki.a, libkirinki.so.1.0.0, kirinki_cli, and tests linked successfully."
+    },
+    {
+      "issue": "GCC 15.3.0 rejected cpp/tools/kirinki_cli.cpp:281 under default -Werror (-Werror=extra enum/uint ternary mismatch).",
+      "fix": "Reconfigured CMake with -DKIRINKI_ENABLE_WERROR=OFF.",
+      "outcome": "Full C++20 build completed with one warning and 2/2 ctest passed."
+    },
+    {
+      "issue": "Direct requests to huggingface.co timed out inside the disposable container.",
+      "fix": "Transferred the two portable .kbin ZIPs after downloading them externally and fetched the Safetensors snapshot via a Hugging Face mirror endpoint.",
+      "outcome": "All weights verified with exact byte counts and SHA-256 digests against registry.py."
+    }
+  ]
+}
