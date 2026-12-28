@@ -1,0 +1,77 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "SQLModel is a Python library layered on Pydantic and SQLAlchemy that lets developers define SQL tables and validation models with one type-annotated class, simplifying database code in FastAPI and Python apps.",
+  "summary_en": "In an isolated Ubuntu 24.04 container with Python 3.12.3 and uv 0.14.0, `uv add sqlmodel` installed SQLModel 0.0.54 along with Pydantic 2.14.4, SQLAlchemy 2.1.10, and typing-extensions 4.16.0, and the README Hero CRUD example ran against SQLite in 47.61 ms. An A/B test confirmed PR #2177: SQLModel 0.0.53 silently dropped an added window-function column in `Session.exec()`, while 0.0.54 returned `Row((Hero(...), 1))` for both `Hero` and `aliased(Hero)`. The upstream `scripts/test.sh` suite passed 340/340 tests with 99% coverage in 11.171 s (pytest phase 8.46 s).",
+  "highlights": [
+    "PR #2177 bug fix verified empirically: `select(entity).add_columns(func.count().over())` drops the added column on 0.0.53 (returns `Hero`) and preserves it on 0.0.54 (returns `Row((Hero, 1))`) for both `Hero` and `aliased(Hero)`.",
+    "Clean single-command `uv add sqlmodel` resolved and installed 8 packages cleanly (2 ms wheel install phase; README Hero SQLite create/insert/query/filter/update/validate/delete cycle finished in 47.61 ms with an 8,192-byte DB).",
+    "Full upstream `bash scripts/test.sh` passed 340 tests with 0 failures and 99% coverage (8,744 statements, 58 missed) in 11.171 s; `ty check` (targeted lint set) and `ruff check` both passed."
+  ],
+  "metrics": [
+    {
+      "name": "Installed version & core deps",
+      "claimed": "sqlmodel 0.0.54 with auto-installed Pydantic and SQLAlchemy",
+      "observed": "sqlmodel==0.0.54, pydantic==2.14.4, pydantic-core==2.50.5, SQLAlchemy==2.1.10, typing-extensions==4.16.0",
+      "note": "Requires Python >=3.11; tested on Python 3.12.3"
+    },
+    {
+      "name": "uv add sqlmodel wall time",
+      "claimed": "Not specified",
+      "observed": "111.869 s total (24.12 s resolve, 1m 27s download/prepare, 2 ms install)",
+      "note": "Cold cache over container outbound link; uv bootstrap took 4.775 s"
+    },
+    {
+      "name": "README Hero SQLite CRUD demo",
+      "claimed": "Create hero table, insert 3 rows, query SQLite",
+      "observed": "47.61 ms wall time, 8,192-byte SQLite file, all assertions passed",
+      "note": "Tested insert, ordered select, filter (age >= 40), update, JSON dump, Pydantic ValidationError, and delete"
+    },
+    {
+      "name": "PR #2177 A/B regression check",
+      "claimed": "Bug fix release 0.0.54 (preserves added columns in Session.exec())",
+      "observed": "0.0.53 -> Hero (dropped column); 0.0.54 -> Row((Hero, 1)) for both Hero and aliased(Hero)",
+      "note": "Executed against in-memory SQLite with func.count().over()"
+    },
+    {
+      "name": "Upstream test suite (scripts/test.sh)",
+      "claimed": "Repository test suite passes",
+      "observed": "340 passed, 0 failed, 41 warnings, 99% coverage (8,744 stmts, 58 missed) in 11.171 s (pytest: 8.46 s)",
+      "note": "Run after uv sync --no-default-groups --group tests (24.458 s, 48 packages from uv.lock)"
+    },
+    {
+      "name": "Static type check on add_columns() (ty 1.0.0)",
+      "claimed": "Not claimed",
+      "observed": "error[no-matching-overload] on session.exec(select(entity).add_columns(...))",
+      "note": "Runtime behavior is fixed in 0.0.54, while Session.exec() overloads still lag behind"
+    }
+  ],
+  "gotchas": [
+    "Static typing lags the PR #2177 runtime fix: `ty check` reports `error[no-matching-overload]` on `session.exec(select(entity).add_columns(func.count().over()))` without an ignore comment (SQLModel's own `tests/test_query.py` uses `# ty: ignore[no-matching-overload]`).",
+    "Running the repo test suite directly with `pytest` outside `scripts/test.sh` fails in subprocess/teardown tutorial tests unless the `coverage/` directory exists and the virtualenv's `bin/` directory (with `coverage`) is on the binary search path.",
+    "The repository's `.python-version` pins `3.11`, so `uv run --no-sync` under Python 3.12.3 logs a Python version mismatch warning even though all 340 tests pass.",
+    "Running `uv sync --group tests` without `--no-default-groups` pulls the entire 92-package docs/dev toolchain (e.g., `zensical`, `zizmor`, `prek`, `pillow`); pass `--no-default-groups --group tests` for faster test-only setup."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Disposable container image lacked uv, pip, and git.",
+      "fix": "Bootstrapped uv 0.14.0 into `/work/.bin` via the official installer script and downloaded the `0.0.54` source tarball via `curl`.",
+      "outcome": "Resolved; uv installed in 4.775 s and tarball extracted in 2.395 s."
+    },
+    {
+      "issue": "Inline version check failed with `AttributeError` on `typing_extensions.__version__`.",
+      "fix": "Switched version reporting to `importlib.metadata.version(...)`.",
+      "outcome": "Resolved; verified all 5 core package versions cleanly."
+    },
+    {
+      "issue": "`uv sync --group tests` pulled the full 92-package default dev/docs group slowly.",
+      "fix": "Cancelled and re-ran with `uv sync --python /usr/bin/python3 --no-default-groups --group tests`.",
+      "outcome": "Resolved; installed 48 test-group packages in 24.458 s."
+    },
+    {
+      "issue": "Bare `pytest tests` failed at teardown due to missing `coverage/` directory, and `.venv/bin/pytest` failed subprocess calls because `coverage` was not on the binary search path.",
+      "fix": "Created `coverage/`, prepended `/work/sqlmodel/.venv/bin` to the binary search path, and ran upstream `bash scripts/test.sh`.",
+      "outcome": "Resolved; exit code 0 with 340 passed, 41 warnings, and 99% coverage."
+    }
+  ]
+}
