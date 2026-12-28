@@ -305,3 +305,8 @@ REMAINING_CONTAINERS=0
 - Running the repo test suite directly with `pytest` outside `scripts/test.sh` fails in subprocess/teardown tutorial tests unless the `coverage/` directory exists and the virtualenv's `bin/` directory (with `coverage`) is on the binary search path.
 - The repository's `.python-version` pins `3.11`, so `uv run --no-sync` under Python 3.12.3 logs a Python version mismatch warning even though all 340 tests pass.
 - Running `uv sync --group tests` without `--no-default-groups` pulls the entire 92-package docs/dev toolchain (e.g., `zensical`, `zizmor`, `prek`, `pillow`); pass `--no-default-groups --group tests` for faster test-only setup.
+
+### Quote Tweet Draft
+> SQLModel lets FastAPI and Python devs define SQL tables and validation models in one class. 0.0.54 keeps add_columns() in Session.exec() (340 tests, 99% cov), but ty still needs an ignore comment.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/61

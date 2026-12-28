@@ -1,0 +1,3 @@
+SQLModel lets FastAPI and Python devs define SQL tables and validation models in one class. 0.0.54 keeps add_columns() in Session.exec() (340 tests, 99% cov), but ty still needs an ignore comment.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/61
