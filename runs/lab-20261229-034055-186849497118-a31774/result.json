@@ -1,0 +1,80 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Packages 4 agent skills, 41 design prompts/examples, 76 hosted background video links, 58 technique recipes, and helper scripts that guide coding agents to build cinematic scroll, walk-in, 3D, and editorial landing pages.",
+  "summary_en": "Cloned Motionsites-AI/claude-skill (v3.2.0, 33.64 MB, 113 files) and verified all 4 SKILL.md files, both JSON manifests, 76 live CloudFront background MP4 links (3/3 sampled HTTP/2 200), 58 technique recipes, and JS/Python helper syntax checks. Because standalone claude and codex CLIs failed auth in this shell, two isolated fresh-context subagents executed the cinematic-scroll-websites skill end-to-end: HeliosPulse (pure-code WebGL2 energy-fibres archetype, 119 KB) and KuroRamen (no-video-tool Canvas2D burger-stack fallback, 91 KB + 10 KB shot-list.md). Both loaded in ego-browser with zero console errors, zero brand leaks, loaded Google Fonts, and zero horizontal overflow on desktop and mobile, though 23/25 non-Web-Builder prompts require external media/models and 9/10 cinematic-scroll prompts assume local assets not bundled in the repo.",
+  "highlights": [
+    "All 4 skills, plugin manifests (v3.2.0), 58 technique recipes, 76 unique CloudFront background video URLs (3/3 sampled HTTP/2 200), and external walk-in/3D demo asset URLs (3/3 sampled HTTP/2 200) are intact and well-structured; scrub.js, stage.js, and shoot.py pass syntax checks.",
+    "Pure-code energy-fibres archetype produced a 119 KB single-file WebGL2 scroll experience (HeliosPulse) with bloomed amber fibres transitioning into a tabbed telemetry console in ~346s, zero console errors, zero horizontal overflow (1440/1440 and 390/390), and zero leftover Ambrel branding.",
+    "No-video-tool fallback on burger-stack produced a clean 91 KB procedural Canvas2D exploded 6-layer ramen page (KuroRamen) with Lenis smooth scroll, dynamic leader lines, and a 94-line shot-list.md (5 chained stills, 3 start/end-frame clip prompts, ffmpeg encode commands) in ~317s."
+  ],
+  "metrics": [
+    {
+      "name": "Clone time & repo size",
+      "claimed": "One free install",
+      "observed": "22.10s shallow clone, 113 files, 33.64 MB working tree (67 MB with .git)",
+      "note": "Mostly preview WebPs (31) and contact-sheet JPGs (8) plus markdown specs."
+    },
+    {
+      "name": "Skills count & plugin version",
+      "claimed": "4 skills",
+      "observed": "4 SKILL.md files (v3.2.0), valid marketplace.json and plugin.json",
+      "note": "cinematic-scroll-websites, walk-in, 3d-website-builder, motionsites-web-builder."
+    },
+    {
+      "name": "Design prompts count",
+      "claimed": "39 designs",
+      "observed": "41 markdown files (10 + 7 + 8 + 16), 40 unique file stems",
+      "note": "moss-island.md overlaps across two skills; freight-* and *vhs* are parallel variants."
+    },
+    {
+      "name": "Background videos & techniques",
+      "claimed": "76 free background videos, 55+ technique recipes",
+      "observed": "76 unique background MP4 URLs (3/3 sampled HTTP/2 200), 58 technique recipes",
+      "note": "86 total unique MP4 URLs in MEDIA.md; sampled clips are 7.69-13.16 MB each."
+    },
+    {
+      "name": "Pure-code vs asset-dependent prompts (25 non-Web-Builder)",
+      "claimed": "Films need a picture/video tool or your own clips",
+      "observed": "2 pure-code (8%), 23 asset-dependent (92%)",
+      "note": "9/10 cinematic-scroll prompts assume local assets/ absent from this repo; 11 walk-in/3D prompts link live external assets."
+    },
+    {
+      "name": "Test A (HeliosPulse, WebGL2 pure-code)",
+      "claimed": "Self-contained scroll film ending in dashboard",
+      "observed": "119,253 B (3,422 lines), 346s build, 0 console errors, 0 overflow, WebGL2 true, dashOpacity 1 at 96%",
+      "note": "45% scroll frame hit an inter-scene text fade gap showing beam only."
+    },
+    {
+      "name": "Test B (KuroRamen, no-video fallback)",
+      "claimed": "Working coded/drawn site + shot list",
+      "observed": "90,772 B index.html + 10,183 B shot-list.md, 317s build, 0 console errors, 0 overflow, Lenis loaded",
+      "note": "Clean procedural Canvas2D exploded 6-layer bowl, visually illustrated rather than photorealistic video."
+    },
+    {
+      "name": "Bundled scripts/shoot.py",
+      "claimed": "Screenshots + QA report",
+      "observed": "exit=0 in 11s (desktop.png 1.5M, mobile.png 396K) via headless Chrome fallback",
+      "note": "No QA report emitted without Playwright installed."
+    }
+  ],
+  "gotchas": [
+    "23 of 25 prompts across cinematic-scroll-websites (9/10), walk-in (7/7), and 3d-website-builder (7/8) require external video, image, or 3D model assets; 9/10 cinematic-scroll prompts reference local assets/ files not shipped in this repo, so without an image/video generator you only get coded/illustrated fallbacks plus a shot list.",
+    "Mixed license: skills/code/prompts are MIT, except motionsites-web-builder/examples and media (plus linked videos/images) which are copyrighted by MotionSites (usable in client websites, not redistributable as a collection); LICENSE paragraph 1 omits explicitly naming the 3D prompts even though README calls them MIT.",
+    "Bundled scripts/shoot.py requires Playwright for its JSON QA report (console errors, failed requests, overflow); without Playwright it silently falls back to headless Chrome screenshots only.",
+    "README says '39 designs' while the repo contains 41 prompt/example markdown files (40 unique stems) due to overlapping moss-island.md and parallel freight/VHS variants.",
+    "Generated HeliosPulse demo showed a sparse inter-scene text gap at exactly 45% scroll and tight top-edge logo padding on 390x844 mobile, confirming manual visual review across multiple scroll stops is still necessary."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "First claude -p invocation exited 1 (0.16s) because variadic --allowedTools swallowed the positional prompt string.",
+      "fix": "Inserted -- separator before the prompt string.",
+      "outcome": "CLI parsed prompt cleanly on retry."
+    },
+    {
+      "issue": "claude -p returned HTTP 401 (API key disabled) after ~337s and fallback codex exec exited 1 (2.0s) due to missing provider credentials in this shell session.",
+      "fix": "Switched to two isolated fresh-context subagents following the repo README's agent-agnostic SKILL.md workflow, keeping all reasoning local.",
+      "outcome": "Both HeliosPulse and KuroRamen builds completed cleanly (~346s and ~317s) and passed live ego-browser QA."
+    }
+  ]
+}

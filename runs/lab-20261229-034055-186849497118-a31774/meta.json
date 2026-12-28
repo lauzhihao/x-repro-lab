@@ -1,0 +1,32 @@
+{
+  "run_id": "lab-20261229-034055-186849497118-a31774",
+  "status": "completed",
+  "node": "prompt_cli",
+  "title": "MotionSites Cinematic Web Builder Claude Skills",
+  "post_url": "https://x.com/ivy0xbt/status/2137549186849497118",
+  "post_author": "ivy0xbt",
+  "decided_at": "2026-12-28T19:40:03.086Z",
+  "started_at": "2026-12-28T19:40:55.004Z",
+  "deadline_at": "2026-12-28T21:40:03.086Z",
+  "sla_minutes": 120,
+  "pid": 19191,
+  "pgid": 7297,
+  "ego_space_id": null,
+  "screenshots": [
+    "01-heliospulse-hero-desktop.png",
+    "02-heliospulse-mid-scroll.png",
+    "03-heliospulse-end-dashboard.png",
+    "04-heliospulse-mobile.png",
+    "05-kuroramen-hero-desktop.png",
+    "06-kuroramen-mid-scroll.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 7297,
+  "child_pgid": 7297,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-28T19:59:40.073Z",
+  "elapsed_minutes": 19.6
+}
