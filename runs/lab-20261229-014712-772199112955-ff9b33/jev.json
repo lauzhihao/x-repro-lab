@@ -1,0 +1,269 @@
+{
+  "post": {
+    "url": "https://x.com/0x_meden/status/2137559772199112955",
+    "author": "0x_meden",
+    "datetime": "2026-12-28T14:42:18.000Z",
+    "text": "16 open-source repos to give your robot a voice:\n\n1. \nhttps://\ngithub.com/dscripka/openW\nakeWord\n…\n2. \nhttps://\ngithub.com/snakers4/siler\no-vad\n…\n3. \nhttps://\ngithub.com/openai/whisper\n4. \nhttps://\ngithub.com/ggml-org/whisp\ner.cpp\n…\n5. \nhttps://\ngithub.com/SYSTRAN/faster\n-whisper\n…\n6. \nhttps://\ngithub.com/k2-fsa/sherpa-\nonnx\n…\n7. \nhttps://\ngithub.com/ollama/ollama\n8. \nhttps://\ngithub.com/ggml-org/llama\n.cpp\n…\n9. \nhttps://\ngithub.com/resemble-ai/ch\natterbox\n…\n10. \nhttps://\ngithub.com/OHF-Voice/pipe\nr1-gpl\n…\n11. \nhttps://\ngithub.com/hexgrad/kokoro\n12. \nhttps://\ngithub.com/fishaudio/fish\n-speech\n…\n13. \nhttps://\ngithub.com/kyutai-labs/mo\nshi\n…\n14. \nhttps://\ngithub.com/pipecat-ai/pip\necat\n…\n15. \nhttps://\ngithub.com/huggingface/sp\neech-to-speech\n…\n16. \nhttps://\ngithub.com/pollen-robotic\ns/reachy_mini_conversation_app\n…\n\nsave this for later",
+    "article_body": "",
+    "quote_text": "16 open-source repos to give your robot eyes:\n\n1. \nhttps://\ngithub.com/opencv/opencv\n2. \nhttps://\ngithub.com/facebookresear\nch/sam3\n…\n3. \nhttps://\ngithub.com/IDEA-Research/\nGrounded-SAM-2\n…\n4. \nhttps://\ngithub.com/IDEA-Research/\nGroundingDINO\n…\n5. \nhttps://\ngithub.com/DepthAnything/\nDepth-Anything-V2\n…\n6. \nhttps://\ngithub.com/apple-aiml-res\nearch/ml-depth-pro\n…\n7. \nhttps://\ngithub.com/NVlabs/Foundat\nionStereo\n…\n8. \nhttps://\ngithub.com/facebookresear\nch/vggt\n…\n9. \nhttps://\ngithub.com/naver/mast3r\n10. \nhttps://\ngithub.com/NVlabs/Foundat\nionPose\n…\n11. \nhttps://\ngithub.com/facebookresear\nch/co-tracker\n…\n12. \nhttps://\ngithub.com/facebookresear\nch/dinov3\n…\n13. \nhttps://\ngithub.com/UZ-SLAMLab/ORB\n_SLAM3\n…\n14. \nhttps://\ngithub.com/introlab/rtabm\nap\n…\n15. \nhttps://\ngithub.com/isl-org/Open3D\n16. \nhttps://\ngithub.com/nvidia-isaac/n\nvblox\n…\n\nsave this for later",
+    "links": [
+      "https://x.com/0x_meden",
+      "https://t.co/X6gi5Zqbup",
+      "https://github.com/dscripka/openWakeWord…",
+      "https://t.co/gmKqrur7gw",
+      "https://github.com/snakers4/silero-vad…",
+      "https://t.co/uQnMqNVRtp",
+      "https://github.com/openai/whisper",
+      "https://t.co/A3YyTsN9cc",
+      "https://github.com/ggml-org/whisper.cpp…",
+      "https://t.co/pDCOgDYimf",
+      "https://github.com/SYSTRAN/faster-whisper…",
+      "https://t.co/IcYHUTu1Hv",
+      "https://github.com/k2-fsa/sherpa-onnx…",
+      "https://t.co/iz9X8wQJVW",
+      "https://github.com/ollama/ollama",
+      "https://t.co/97Al2oTMvv",
+      "https://github.com/ggml-org/llama.cpp…",
+      "https://t.co/GVGnmPXOK4",
+      "https://github.com/resemble-ai/chatterbox…",
+      "https://t.co/7AdYCrq9VD",
+      "https://github.com/OHF-Voice/piper1-gpl…",
+      "https://t.co/UpGvRwYuwP",
+      "https://github.com/hexgrad/kokoro",
+      "https://t.co/T2VzshX75s",
+      "https://github.com/fishaudio/fish-speech…",
+      "https://t.co/H4WHQiYcd5",
+      "https://github.com/kyutai-labs/moshi…",
+      "https://t.co/CFwzSQi1rE",
+      "https://github.com/pipecat-ai/pipecat…",
+      "https://t.co/gQUrKseyFs",
+      "https://github.com/huggingface/speech-to-speech…",
+      "https://t.co/Hz1StwVkbT",
+      "https://github.com/pollen-robotics/reachy_mini_conversation_app…",
+      "https://x.com/0x_meden/status/2137559772199112955",
+      "https://x.com/0x_meden/status/2137559772199112955/analytics",
+      "https://x.com/0x_meden/status/2137264730008175047",
+      "Martin@0x_meden·22小时翻译自英语16个开源仓库，让你的机器人拥有视觉：1.https://github.com/opencv/opencv2.https://github.com/facebookresearch/sam3…3.https://github.com/IDEA-Research/Grounded-SAM-2…4.https://github.com/IDEA-Research/GroundingDINO…5.https://github.com/DepthAnything/Depth-Anything-V2…6.https://github.com/apple-aiml-research/ml-depth-pro…7.https://github.com/NVlabs/FoundationStereo…8.https://github.com/facebookresearch/vggt…9."
+    ],
+    "linked": []
+  },
+  "github_repos": [
+    {
+      "slug": "dscripka/openWakeWord",
+      "description": "An open-source audio wake word (or phrase) detection framework with a focus on performance and simplicity.",
+      "diskUsage": 2860,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "dscripka/openWakeWord",
+      "primaryLanguage": {
+        "name": "Jupyter Notebook"
+      },
+      "stargazerCount": 3043,
+      "readme_excerpt": "![Github CI](https://github.com/dscripka/openWakeWord/actions/workflows/tests.yml/badge.svg)\n\n# openWakeWord\n\nopenWakeWord is an open-source wakeword library that can be used to create voice-enabled applications and interfaces. It includes pre-trained models for common words & phrases that work well in real-world environments.\n\n**Quick Links**\n- [Installation](#installation)\n- [Training New Models](#training-new-models)\n- [FAQ](#faq)\n\n# Updates\n\n**2024/02/11**\n- v0.6.0 of openWakeWord released. See the [releases](https://github.com/dscripka/openWakeWord/releases) for a full descriptions of new features and changes.\n\n**2023/11/09**\n- Added example scripts under `examples/web` that demonstrate streaming audio from a web application into openWakeWord.\n\n**2023/10/11**\n- Significant improvements to the process of [training new models](#training-new-models), including an example Google Colab notebook demonstrating how to train a basic wake word model in <1 hour.\n\n**2023/06/15**\n- v0.5.0 of openWakeWord released. See the [releases](https://github.com/dscripka/openWakeWord/releases) for a full descriptions of new features and changes.\n\n# Demo\n\nYou can try an online demo of the included pre-trained models via HuggingFace Spaces [right here](https://huggingface.co/spaces/davidscripka/openWakeWord)!\n\nNote that real-time detection of a microphone stream can occasionally behave strangely in Spaces. For the most reliable testing, perform a local installation as described below.\n\n# Installation\n\nInstalling openWakeWord is simple and has minimal dependencies:\n\n```\npip install openwakeword\n```\n\nOn Linux systems, both the [onnxruntime](https://pypi.org/project/onnxruntime/) package and [tflite-runtime](https://pypi.org/project/tflite-runtime/) packages will be installed as dependencies since both inference frameworks are supported. On Windows, only onnxruntime is installed due to a lack of support for modern versions of tflite.\n\nTo (optionally) use [Speex](https://www.speex.org/) noise suppression on Linux systems to improve performance in noisy environments, install the Speex dependencies and then the pre-built Python package (see the assets [here](https://github.com/dscripka/openWakeWord/releases/tag/v0.1.1) for all .whl versions), adjusting for your python version and system architecture as needed.\n\n```\nsudo apt-get install libspeexdsp-dev\npip install https://github.com/dscripka/openWakeWord/releases/download/v0.1.1/speexdsp_ns-0.1.2-cp38-cp38-linux_x86_64.whl\n```\n\nMany thanks to [TeaPoly](https://github.com/TeaPoly/speexdsp-ns-python) for their Python wrapper of the Speex noise suppression libraries.\n\n# Usage\n\nFor quick local testing, clone this repository and use the included [example script](examples/detect_from_microphone.py) to try streaming detection from a local microphone. You can individually download pre-trained models from current and past [releases](https://github.com/dscripka/openWakeWord/releases/), or you can download them using Python (see below).\n\nAdding openWakeWord to your own Python code requires just a few lines:\n\n```python\nimport openwakeword\nfrom openwakeword.model import Model\n\n# One-time download of all pre-trained models (or only select models)\nopenwakeword.utils.download_models()\n\n# Instantiate the model(s)\nmodel = Model(\n    wakeword_models=[\"path/to/model.tflite\"],  # can also leave this argument empty to load all of the included pre-trained models\n)\n\n# Get audio data containing 16-bit 16khz PCM audio data from a file, microphone, network stream, etc.\n# For the best efficiency and latency, audio frames should be multiples of 80 ms, with longer frames\n# increasing overall efficiency at the cost of detection latency\nframe = my_function_to_get_audio_frame()\n\n# Get predictions for the frame\nprediction = model.predict(frame)\n```\n\nAdditionally, openWakeWord provides other useful utility functions. For example:\n\n```python\n# Get predictions for individual WAV files (16-bit 16khz PCM)\nfrom openwakeword.model import Model\n\nmodel = Model()\nmodel.predict_clip(\"path/to/wav/file\")\n\n# Get predictions for a large number of files using multiprocessing\nfrom openwakeword.utils import bulk_predict\n\nbulk_predict(\n    file_paths = [\"path/to/wav/file/1\", \"path/to/wav/file/2\"],\n    wakeword_models = [\"hey jarvis\"],\n    ncpu=2\n)\n```\n\nSee `openwakeword/utils.py` and `openwakeword/model.py` for the full specification of class methods and utility functions.\n\n# Recommendations for Usage\n\n## Noise Suppression and Voice Activity Dete"
+    },
+    {
+      "slug": "snakers4/silero-vad",
+      "description": "Silero VAD: pre-trained enterprise-grade Voice Activity Detector",
+      "diskUsage": 125324,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "snakers4/silero-vad",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 11016,
+      "readme_excerpt": "[![Mailing list : test](http://img.shields.io/badge/Email-gray.svg?style=for-the-badge&logo=gmail)](mailto:[REDACTED_EMAIL]) [![Mailing list : test](http://img.shields.io/badge/Telegram-blue.svg?style=for-the-badge&logo=telegram)](https://t.me/silero_speech) [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-MIT-lightgrey.svg?style=for-the-badge)](https://github.com/snakers4/silero-vad/blob/master/LICENSE) [![downloads](https://img.shields.io/pypi/dm/silero-vad?style=for-the-badge)](https://pypi.org/project/silero-vad/) \n\n[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/snakers4/silero-vad/blob/master/silero-vad.ipynb) [![Test Package](https://github.com/snakers4/silero-vad/actions/workflows/test.yml/badge.svg)](https://github.com/snakers4/silero-vad/actions/workflows/test.yml) [![Pypi version](https://img.shields.io/pypi/v/silero-vad)](https://pypi.org/project/silero-vad/) [![Python version](https://img.shields.io/pypi/pyversions/silero-vad)](https://pypi.org/project/silero-vad)\n\n![header](https://user-images.githubusercontent.com/12515440/89997349-b3523080-dc94-11ea-9906-ca2e8bc50535.png)\n\n<br/>\n<h1 align=\"center\">Silero VAD</h1>\n<br/>\n\n**Silero VAD** - pre-trained enterprise-grade [Voice Activity Detector](https://en.wikipedia.org/wiki/Voice_activity_detection) (also see our [STT models](https://github.com/snakers4/silero-models)).\n\n<br/>\n\n<p align=\"center\">\n  <img src=\"https://github.com/user-attachments/assets/dfd29c4f-226a-4687-8bea-e8faaaee0287\" />\n</p>\n\n\n<details>\n<summary>Real Time Example</summary>\n\nhttps://user-images.githubusercontent.com/36505480/144874384-95f80f6d-a4f1-42cc-9be7-004c891dd481.mp4\n\nPlease note, that video loads only if you are logged in your GitHub account. \n\n</details>\n\n<br/>\n\n<h2 align=\"center\">Fast start</h2>\n<br/>\n\n<details>\n<summary>Dependencies</summary>\n\n  System requirements to run python examples on `x86-64` systems:\n  \n  - `python 3.8+`;\n  - 1G+ RAM;\n  - A modern CPU with AVX, AVX2, AVX-512 or AMX instruction sets.\n\n  Required:\n  \n  - `torch>=1.12.0`.\n  \n  Everything else is optional and installed via extras:\n  \n  | Extra | Installs | Needed for |\n  |---|---|---|\n  | `silero-vad[audio]` | `torchaudio>=0.12.0,<2.10`, plus `torchcodec` on Python 3.9+ | `read_audio` / `save_audio` |\n  | `silero-vad[codec]` | `torchcodec` | `read_audio` / `save_audio` with no torchaudio at all |\n  | `silero-vad[onnx-cpu]` | `onnxruntime>=1.16.1`, `numpy` | ONNX and sequence models |\n  | `silero-vad[onnx-gpu]` | `onnxruntime-gpu>=1.16.1`, `numpy` | ONNX on GPU |\n  | `silero-vad[all]` | all of the above | everything |\n  \n  `[audio]` pulls in torchcodec on Python 3.9+ because `torchaudio>=2.9` hands decoding over to it and does not work without it; on Python 3.8 pip resolves an older torchaudio that decodes on its own. torchcodec itself needs FFmpeg (4-9) on the system.\n  \n  The model itself needs only `torch` — if you already load audio yourself, pass a 1-D float32 `torch.Tensor` straight to `get_speech_timestamps` and install nothing extra.\n  \n  The bundled I/O helpers (`read_audio`, `save_audio`) work with **either** backend: torchaudio if present, otherwise torchcodec. Note that torchcodec resamples through FFmpeg rather than `torchaudio.transforms.Resample`, so results can differ by ~1e-3 on files that need resampling.\n  \n  With torchaudio, a proper audio backend is required:\n  \n  - Option №1 - [**FFmpeg**](https://www.ffmpeg.org/) backend. `conda install -c conda-forge 'ffmpeg<7'`;\n  - Option №2 - [**sox_io**](https://pypi.org/project/sox/) backend. `apt-get install sox`, TorchAudio is tested on libsox 14.4.2;\n  - Option №3 - [**soundfile**](https://pypi.org/project/soundfile/) backend. `pip install soundfile`.\n\nIf you are planning to run the VAD using solely the `onnx-runtime`, it will run on any other system architectures where onnx-runtume is [supported](https://onnxruntime.ai/getting-started). In this case please note that:\n\n- You will have to implement the I/O;\n- You will have to adapt the existing wrappers / examples / post-processing for your use-case.\n\n</details>\n\n**Using pip**:\n`pip install silero-vad[audio]` (or plain `pip install silero-vad` if you load audio yourself)\n\n```python3\nfrom silero_vad import load_silero_vad, read_audio, get_speech_timestamps\nmodel = load_silero_vad()\nwav = read_audio('path_to_audio_file')\nspeech_timestamps = get_speech_timestamps(\n  wav,\n  model,\n  return_seconds=True,  # Return"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "开源音频唤醒词与短语检测框架",
+    "title_en": "openWakeWord open-source audio wake word detection framework",
+    "github_repo_slug": "dscripka/openWakeWord",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "dscripka/openWakeWord",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone the dscripka/openWakeWord repository from GitHub",
+      "Install the package via pip install openwakeword (installs onnxruntime and tflite-runtime on Linux)",
+      "Download pre-trained models using openwakeword.utils.download_models() or from GitHub releases",
+      "Run inference on 16-bit 16kHz PCM audio frames (multiples of 80 ms) using Model().predict(frame), on a WAV file using model.predict_clip('path/to/wav/file'), or across multiple files using bulk_predict()"
+    ],
+    "verification_goal_en": "Install openwakeword inside an isolated container, download pre-trained wake word models, run model.predict_clip() and bulk_predict() against sample 16-bit 16kHz PCM WAV files, and verify prediction outputs and latency.",
+    "detected_requirements_en": [
+      "Python environment with pip",
+      "onnxruntime and/or tflite-runtime (installed automatically via pip on Linux)",
+      "16-bit 16kHz PCM audio input (WAV files or audio frames for local testing)",
+      "Internet access during initial setup to download pre-trained models from GitHub releases"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 15
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3097,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.95,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}
