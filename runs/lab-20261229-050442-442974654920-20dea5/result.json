@@ -1,0 +1,66 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Atomic Chat (with its atomic-chat-core daemon and atomic-engine/strata-poly backend) is an Apache-2.0 local AI desktop app and inference engine that runs open-weight GGUFs locally with hardware auto-tuning, speculative drafting, and an OpenAI-compatible HTTP API.",
+  "summary_en": "We verified AtomicBot-ai/Atomic-Chat's headless core (v0.26.9) on Ubuntu RTX 5060 serving Qwen2.5-0.5B-Instruct over localhost:1337/v1 (GPU offload hit 517.2 tok/s decode and 1,359.7 tok/s prompt read with clean SSE streaming and shutdown) and benchmarked atomic-engine's Metal strata-poly (atomic-v0.1.66-r14) on Apple M1 Max 64 GiB with the 10.1 GiB LFM2.5-24B-A2B-UD-Q3_K_XL MoE GGUF (916.4 tok/s 4K prompt read and 38.2-42.7 tok/s decode, 51.5x faster 4K prefill than --no-metal-optimize). The post's 53.4 GB NemoChonk Nano 95B RTX 4090 numbers could not be reproduced verbatim because the Ubuntu RTX 5060 had only 1.3-1.8 GiB free VRAM alongside a shared host process and a 16 GiB container cap, and several real CLI/Auto-mode caveats surfaced.",
+  "highlights": [
+    "atomic-chat-core v0.26.9 verified SHA-256 checksums, detected RTX 5060 (compute capability 12.0, driver 580.159.03), and served valid OpenAI JSON + SSE streams on localhost:1337/v1 with GPU offload at 517.2 tok/s decode (1,359.7 tok/s prompt, 104.6 ms round trip, +583 MiB VRAM) and clean shutdown restoring VRAM.",
+    "strata-poly Metal (r14) loaded LFM2.5-24B-A2B-UD-Q3_K_XL (10.1 GiB, 2,432/2,432 experts in 9.5 GiB cache, 7 CPU threads, autotune=on) in 19.52 s on M1 Max 64 GiB and hit 916.4 tok/s on a 4,096-token prompt (4.47 s TTFT, 7.82 s full wall time, 38.2 tok/s decode, 40/107 drafts accepted).",
+    "Enabling default --metal-optimize yielded a 51.5x speedup on 4,096-token prompt processing (916.4 vs 17.8 tok/s) and 1.40x faster short-prompt decode (42.7 vs 30.4 tok/s) compared to --no-metal-optimize, cutting full 4K request time from 233.84 s to 7.82 s."
+  ],
+  "metrics": [
+    {
+      "name": "NemoChonk Nano 95B (53.4 GB) decode / 4K prompt / full answer",
+      "claimed": "116.6 tok/s / 4,094 tok/s / 2.1 s (RTX 4090, 16 CPU threads, Auto mode)",
+      "observed": "Not runnable on test nodes",
+      "note": "ubuntu_rtx5060 has 8,151 MiB total VRAM (1,341-1,793 MiB free due to shared host TTS process) and 16 GiB container RAM cap; orin_64g SSH timed out."
+    },
+    {
+      "name": "LFM2.5-24B-A2B (10.1 GiB) 4K prompt read & decode (strata-poly Metal, --metal-optimize)",
+      "claimed": "Not claimed for M1 Max (docs/MAC.md reports 37.5 tok/s short decode on M1 Pro 32 GiB)",
+      "observed": "916.4 tok/s 4K PP (4.47 s), 38.2 tok/s 4K decode, 7.82 s full answer, 42.7 tok/s short decode, 10.4 GiB RSS",
+      "note": "Apple M1 Max 64 GiB (all 2,432/2,432 experts resident in 9.5 GiB cache, no RAM/SSD swapping triggered); 4,096 prompt tokens, 128 output tokens, temp 0."
+    },
+    {
+      "name": "LFM2.5-24B-A2B (10.1 GiB) 4K prompt read & decode (strata-poly Metal, --no-metal-optimize)",
+      "claimed": "Baseline comparison",
+      "observed": "17.8 tok/s 4K PP (230.44 s), 36.9 tok/s 4K decode, 233.84 s full answer, 30.4 tok/s short decode, 10.4 GiB RSS",
+      "note": "Identical prompt and max-context=8192; confirms --metal-optimize delivers 51.5x faster 4K prompt processing."
+    },
+    {
+      "name": "atomic-chat-core localhost:1337/v1 (Qwen2.5-0.5B-Instruct Q4_K_M, RTX 5060 GPU)",
+      "claimed": "OpenAI-compatible server at http://localhost:1337/v1",
+      "observed": "HTTP 200 in 104.6 ms; 1,359.7 tok/s prompt, 517.2 tok/s decode (+583 MiB VRAM)",
+      "note": "Served via llama.cpp b13759 CUDA 12.8 with --port 1337 --n-gpu-layers=-1; CPU mode also verified at 66.99 tok/s decode with valid SSE streaming."
+    }
+  ],
+  "gotchas": [
+    "In atomic-v0.1.66-r14, strata-poly --auto is hardcoded to NemoChonk Nano and immediately exits 1 with 'NemoChonk: invalid Nano context' on LFM2.5-24B-A2B; use model-specific flags (--max-context, --metal-optimize) instead.",
+    "The first --metal-optimize run on M1 Max hit a transient fatal Metal GPU error mid-decode at token 58 ('kIOGPUCommandBufferCallbackErrorInnocentVictim'); a clean repeat run completed warmup, short, and 4K prompts with exit 0.",
+    "Non-Nano strata-poly rejects the CLEAR protocol command ('ERR expected: GEN <max_new> ...'), and the r14 Metal archive logs 'engine=0.1.63-metal-poly' instead of 0.1.66.",
+    "atomic-chat-core CLI defaults to port 6767 rather than 1337, requires '--n-gpu-layers=-1' (equals syntax) for negative values, throws Unknown option '--help' on subcommands, and rejects '--provider atomic-engine' in its 'backends' subcommand.",
+    "Inside the RTX 5060 Docker container, 'atomic-chat-core backends recommend' selected b11463/linux-vulkan-x64 (Vulkan) instead of CUDA despite detecting compute capability 12.0 and cuda13=true."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Default macOS SSH agent refused RSA key for ubuntu-rtx5060 ('Too many authentication failures').",
+      "fix": "Connected with explicit RSA identity file and SSH agent disabled.",
+      "outcome": "SSH succeeded reliably for all remote steps."
+    },
+    {
+      "issue": "Disposable Ubuntu container shipped Node v18.19.1 (<20) and lacked git, xz, and unzip.",
+      "fix": "Downloaded standalone Node v22.14.0 Linux x64 tarball into /work/tools/node and fetched repo source via codeload archive.",
+      "outcome": "Node v22.14.0 ran download-core.mjs --verify-only cleanly (exit 0)."
+    },
+    {
+      "issue": "Container outbound HTTPS stalled on IPv6/HTTP2, direct huggingface.co timed out, and GitHub release-assets stalled inside container.",
+      "fix": "Forced IPv4 HTTP/1.1, used hf-mirror.com for GGUF downloads (74.5-95.2 MB/s), and fetched GitHub release binaries via macOS with SHA-256 verification before pushing over SSH.",
+      "outcome": "All source, core, llama.cpp, and GGUF artifacts were verified bit-for-bit against upstream checksums."
+    },
+    {
+      "issue": "atomic-chat-core rejected '--n-gpu-layers -1' as ambiguous and non-Nano strata-poly rejected 'CLEAR'.",
+      "fix": "Used '--n-gpu-layers=-1' for the RTX 5060 GPU run and removed 'CLEAR' from the LFM2.5 benchmark driver.",
+      "outcome": "Both GPU API serving on port 1337 and paired short/4K Metal benchmarks completed cleanly."
+    }
+  ]
+}
