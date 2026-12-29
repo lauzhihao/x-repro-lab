@@ -326,3 +326,8 @@ Removed `/work/*`, removed container `xrl-lab-20261230-023342-161872089489-5f885
 - create-playwright does not accept --yes or --install-deps=false; non-interactive scaffolding requires --quiet --no-browsers --lang TypeScript.
 - The README test navigating to https://playwright.dev/ can exceed the default 30s load timeout on slower international routes; using waitUntil: 'domcontentloaded' and a 60s timeout eliminated those timeouts.
 - Under --cap-drop=ALL, Firefox logs Sandbox: CanCreateUserNamespace() clone() failure: EPERM, and apt-get/tar need APT::Sandbox::User=root with a writable archive dir plus tar --no-same-owner.
+
+### Quote Tweet Draft
+> Playwright gives devs one API to automate and test Chromium, Firefox, and WebKit. Fast 5.14s install and 254-991ms local Chromium tests, though browsers take 1.4 GB and CI needs over 256 PIDs.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/66

@@ -1,0 +1,3 @@
+Playwright gives devs one API to automate and test Chromium, Firefox, and WebKit. Fast 5.14s install and 254-991ms local Chromium tests, though browsers take 1.4 GB and CI needs over 256 PIDs.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/66
