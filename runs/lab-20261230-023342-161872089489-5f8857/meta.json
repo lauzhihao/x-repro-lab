@@ -1,0 +1,29 @@
+{
+  "run_id": "lab-20261230-023342-161872089489-5f8857",
+  "status": "completed",
+  "node": "ubuntu_rtx5060",
+  "title": "Playwright: Multi-browser automation and testing framework",
+  "post_url": "https://x.com/DivyanshT91162/status/2137791161872089489",
+  "post_author": "DivyanshT91162",
+  "decided_at": "2026-12-29T18:32:45.236Z",
+  "started_at": "2026-12-29T18:33:42.842Z",
+  "deadline_at": "2026-12-29T20:32:45.236Z",
+  "sla_minutes": 120,
+  "pid": 29088,
+  "pgid": 31216,
+  "ego_space_id": null,
+  "screenshots": [
+    "playwright-docs-chromium.png",
+    "playwright-docs-firefox.png",
+    "playwright-docs-webkit.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 31216,
+  "child_pgid": 31216,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-29T18:54:33.861Z",
+  "elapsed_minutes": 21.8
+}

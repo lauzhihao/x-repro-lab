@@ -1,0 +1,260 @@
+{
+  "post": {
+    "url": "https://x.com/DivyanshT91162/status/2137791161872089489",
+    "author": "DivyanshT91162",
+    "datetime": "2026-12-29T06:01:45.000Z",
+    "text": "Top 10 Open-Source GitHub Repositories for Browser-Based Data Extraction 🚀\n\n1. Playwright\nAutomate browsers and extract data from dynamic websites using a single API.\n\nhttps://\ngithub.com/microsoft/play\nwright\n…\n\n2. Crawlee\nBuild reliable browser-based crawlers and extract structured data from websites.\n\nhttps://\ngithub.com/apify/crawlee\n\n3. Oxylabs Web API MCP\nConnect AI agents to Oxylabs Web API for web data collection through MCP.\n\nhttps://\ngithub.com/oxylabs/web-ap\ni-mcp\n…\n\n4. Splash\nA lightweight, scriptable browser service with an HTTP API for rendering web pages.\n\nhttps://\ngithub.com/scrapinghub/sp\nlash\n…\n\n5. Scrapy\nA powerful Python framework for crawling websites and extracting structured information.\n\nhttps://\ngithub.com/scrapy/scrapy\n\n6. Portia\nA visual web scraping tool built around the Scrapy framework.\n\nhttps://\ngithub.com/scrapinghub/po\nrtia\n…\n\n7. Crawl4AI\nExtract clean, structured web content for AI and LLM applications.\n\nhttps://\ngithub.com/unclecode/craw\nl4ai\n…\n\n8. Colly\nA fast and flexible web scraping and crawling framework for Go.\n\nhttps://\ngithub.com/gocolly/colly\n\n9. Requests\nMake HTTP requests and retrieve website content with a simple Python interface.\n\nhttps://\ngithub.com/psf/requests\n\n10. EasyOCR\nExtract text from images and screenshots using an OCR engine supporting 80+ languages.\n\nhttps://\ngithub.com/JaidedAI/EasyO\nCR\n…\n\nWorth bookmarking",
+    "article_body": "",
+    "quote_text": "",
+    "links": [
+      "https://x.com/DivyanshT91162",
+      "https://t.co/nFgIKuQC7M",
+      "https://github.com/microsoft/playwright…",
+      "https://t.co/H18rK9fETH",
+      "https://github.com/apify/crawlee",
+      "https://t.co/OIlRFypLDe",
+      "https://github.com/oxylabs/web-api-mcp…",
+      "https://t.co/koaw9krYOf",
+      "https://github.com/scrapinghub/splash…",
+      "https://t.co/dYU5UOfxJ9",
+      "https://github.com/scrapy/scrapy",
+      "https://t.co/xDB7PhyZr6",
+      "https://github.com/scrapinghub/portia…",
+      "https://t.co/NiBk4Rak8O",
+      "https://github.com/unclecode/crawl4ai…",
+      "https://t.co/rBWQX4RSuq",
+      "https://github.com/gocolly/colly",
+      "https://t.co/6etNnZQm8P",
+      "https://github.com/psf/requests",
+      "https://t.co/Q5RtDohT9m",
+      "https://github.com/JaidedAI/EasyOCR…",
+      "https://x.com/DivyanshT91162/status/2137791161872089489/photo/1",
+      "https://x.com/DivyanshT91162/status/2137791161872089489/photo/2",
+      "https://x.com/DivyanshT91162/status/2137791161872089489/photo/3",
+      "https://x.com/DivyanshT91162/status/2137791161872089489/photo/4",
+      "https://x.com/DivyanshT91162/status/2137791161872089489",
+      "https://x.com/DivyanshT91162/status/2137791161872089489/analytics",
+      "https://x.com/DivyanshT91162/status/2137791161872089489/quotes"
+    ],
+    "linked": []
+  },
+  "github_repos": [
+    {
+      "slug": "microsoft/playwright",
+      "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+      "diskUsage": 251493,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "microsoft/playwright",
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 103815,
+      "readme_excerpt": "# 🎭 Playwright\n\n[![npm version](https://img.shields.io/npm/v/playwright.svg)](https://www.npmjs.com/package/playwright) <!-- GEN:chromium-version-badge -->[![Chromium version](https://img.shields.io/badge/chromium-161.0.8219.4-blue.svg?logo=google-chrome)](https://www.chromium.org/Home)<!-- GEN:stop --> <!-- GEN:firefox-version-badge -->[![Firefox version](https://img.shields.io/badge/firefox-162.0.1-blue.svg?logo=firefoxbrowser)](https://www.mozilla.org/en-US/firefox/new/)<!-- GEN:stop --> <!-- GEN:webkit-version-badge -->[![WebKit version](https://img.shields.io/badge/webkit-27.2-blue.svg?logo=safari)](https://webkit.org/)<!-- GEN:stop -->\n\n## [Documentation](https://playwright.dev) | [API reference](https://playwright.dev/docs/api/class-playwright)\n\nPlaywright is a framework for web automation and testing. It drives Chromium, Firefox, and WebKit with a single API — in your tests, in your scripts, and as a tool for AI agents.\n\n## Get Started\n\nChoose the path that fits your workflow:\n\n| | Best for | Install |\n|---|---|---|\n| **[Playwright Test](#playwright-test)** | End-to-end testing | `npm init playwright@latest` |\n| **[Playwright CLI](#playwright-cli)** | Coding agents (Claude Code, Copilot) | `npm i -g @playwright/cli@latest` |\n| **[Playwright MCP](#playwright-mcp)** | AI agents and LLM-driven automation | `npx @playwright/mcp@latest` |\n| **[Playwright Library](#playwright-library)** | Browser automation scripts | `npm i playwright` |\n| **[VS Code Extension](#vs-code-extension)** | Test authoring and debugging in VS Code | [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) |\n\n---\n\n## Playwright Test\n\nPlaywright Test is a full-featured test runner built for end-to-end testing. It runs tests across Chromium, Firefox, and WebKit with full browser isolation, auto-waiting, and web-first assertions.\n\n### Install\n\n```bash\nnpm init playwright@latest\n```\n\nOr add manually:\n\n```bash\nnpm i -D @playwright/test\nnpx playwright install\n```\n\n### Write a test\n\n```TypeScript\nimport { test, expect } from '@playwright/test';\n\ntest('has title', async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n  await expect(page).toHaveTitle(/Playwright/);\n});\n\ntest('get started link', async ({ page }) => {\n  await page.goto('https://playwright.dev/');\n  await page.getByRole('link', { name: 'Get started' }).click();\n  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();\n});\n```\n\n### Run tests\n\n```bash\nnpx playwright test\n```\n\nTests run in parallel across all configured browsers, in headless mode by default. Each test gets a fresh browser context — full isolation with near-zero overhead.\n\n### Key capabilities\n\n**Auto-wait and web-first assertions.** No artificial timeouts. Playwright waits for elements to be actionable, and assertions automatically retry until conditions are met.\n\n**Locators.** Find elements with resilient locators that mirror how users see the page:\n\n```TypeScript\npage.getByRole('button', { name: 'Submit' })\npage.getByLabel('Email')\npage.getByPlaceholder('Search...')\npage.getByTestId('login-form')\n```\n\n**Test isolation.** Each test runs in its own browser context — equivalent to a fresh browser profile. Save authentication state once and reuse it across tests:\n\n```TypeScript\n// Save state after login\nawait page.context().storageState({ path: 'auth.json' });\n\n// Reuse in other tests\ntest.use({ storageState: 'auth.json' });\n```\n\n**Tracing.** Capture execution traces, screenshots, and videos on failure. Inspect every action, DOM snapshot, network request, and console message in the [Trace Viewer](https://playwright.dev/docs/trace-viewer):\n\n```TypeScript\n// playwright.config.ts\nexport default defineConfig({\n  use: {\n    trace: 'on-first-retry',\n  },\n});\n```\n\n```bash\nnpx playwright show-trace trace.zip\n```\n\n<!-- TODO: screenshot of trace viewer -->\n\n**Parallelism.** Tests run in parallel by default across all configured browsers.\n\n[Full testing documentation](https://playwright.dev/docs/intro)\n\n---\n\n## Playwright CLI\n\n[Playwright CLI](https://github.com/microsoft/playwright-cli) is a command-line interface for browser automation designed for coding agents. It's more token-efficient than MCP — commands avoid loading large tool schemas and accessibility trees into the model context.\n\n### Install\n\n```bash\nnpm install -g @playwright/cli@latest\n```\n\nOptionally install skills for richer agent integration:\n\n```bash\nplaywright-cli install --skill"
+    },
+    {
+      "slug": "apify/crawlee",
+      "description": "Crawlee—A web scraping and browser automation library for Node.js to build reliable crawlers. In JavaScript and TypeScript. Extract data for AI, LLMs, RAG, or GPTs. Download HTML, PDF, JPG, PNG, and other files from websites. Works with Puppeteer, Playwright, Cheerio, JSDOM, and raw HTTP. Both headful and headless mode. With proxy rotation.",
+      "diskUsage": 184790,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "apify/crawlee",
+      "primaryLanguage": {
+        "name": "TypeScript"
+      },
+      "stargazerCount": 26878,
+      "readme_excerpt": "<h1 align=\"center\">\n    <a href=\"https://crawlee.dev\">\n        <picture>\n          <source media=\"(prefers-color-scheme: dark)\" srcset=\"https://raw.githubusercontent.com/apify/crawlee/master/website/static/img/crawlee-dark.svg?sanitize=true\" />\n          <img alt=\"Crawlee\" src=\"https://raw.githubusercontent.com/apify/crawlee/master/website/static/img/crawlee-light.svg?sanitize=true\" width=\"500\" />\n        </picture>\n    </a>\n    <br />\n    <small>A web scraping and browser automation library</small>\n</h1>\n\n<p align=\"center\">\n    <a href=\"https://trendshift.io/repositories/5179\" target=\"_blank\"><img src=\"https://trendshift.io/api/badge/repositories/5179\" alt=\"apify%2Fcrawlee | Trendshift\" width=\"250\" height=\"55\"/></a>\n</p>\n\n<p align=\"center\">\n    <a href=\"https://www.npmjs.com/package/@crawlee/core\" rel=\"nofollow\"><img src=\"https://img.shields.io/npm/v/@crawlee/core.svg\" alt=\"NPM latest version\" data-canonical-src=\"https://img.shields.io/npm/v/@crawlee/core/next.svg\" /></a>\n    <a href=\"https://www.npmjs.com/package/@crawlee/core\" rel=\"nofollow\"><img src=\"https://img.shields.io/npm/dm/@crawlee/core.svg\" alt=\"Downloads\" data-canonical-src=\"https://img.shields.io/npm/dm/@crawlee/core.svg\" /></a>\n    <a href=\"https://discord.gg/jyEM2PRvMU\" rel=\"nofollow\"><img src=\"https://img.shields.io/discord/801163717915574323?label=discord\" alt=\"Chat on discord\" data-canonical-src=\"https://img.shields.io/discord/801163717915574323?label=discord\" /></a>\n    <a href=\"https://github.com/apify/crawlee/actions/workflows/test-ci.yml\"><img src=\"https://github.com/apify/crawlee/actions/workflows/test-ci.yml/badge.svg?branch=master\" alt=\"Build Status\" /></a>\n</p>\n\nCrawlee covers your crawling and scraping end-to-end and **helps you build reliable scrapers. Fast.**\n\nYour crawlers will appear human-like and fly under the radar of modern bot protections even with the default configuration. Crawlee gives you the tools to crawl the web for links, scrape data, and store it to disk or cloud while staying configurable to suit your project's needs.\n\nCrawlee is available as the [`crawlee`](https://www.npmjs.com/package/crawlee) NPM package.\n\n> 👉 **View full documentation, guides and examples on the [Crawlee project website](https://crawlee.dev)** 👈\n\n> Do you prefer 🐍 Python instead of JavaScript? [👉 Checkout Crawlee for Python 👈](https://github.com/apify/crawlee-python).\n\n## Installation\n\nWe recommend visiting the [Introduction tutorial](https://crawlee.dev/js/docs/introduction) in Crawlee documentation for more information.\n\n> Crawlee requires **Node.js 22.15 or higher**.\n\n### With Crawlee CLI\n\nThe fastest way to try Crawlee out is to use the **Crawlee CLI** and choose the **Getting started example**. The CLI will install all the necessary dependencies and add boilerplate code for you to play with.\n\n```bash\nnpx crawlee create my-crawler\n```\n\n```bash\ncd my-crawler\nnpm start\n```\n\n### Manual installation\nIf you prefer adding Crawlee **into your own project**, try the example below. Because it uses `PlaywrightCrawler` we also need to install [Playwright](https://playwright.dev). It's not bundled with Crawlee to reduce install size.\n\n```bash\nnpm install crawlee playwright\n```\n\n```js\nimport { PlaywrightCrawler, Dataset } from 'crawlee';\n\n// PlaywrightCrawler crawls the web using a headless\n// browser controlled by the Playwright library.\nconst crawler = new PlaywrightCrawler({\n    // Use the requestHandler to process each of the crawled pages.\n    async requestHandler({ request, page, enqueueLinks, log }) {\n        const title = await page.title();\n        log.info(`Title of ${request.loadedUrl} is '${title}'`);\n\n        // Save results as JSON to ./storage/datasets/default\n        await Dataset.pushData({ title, url: request.loadedUrl });\n\n        // Extract links from the current page\n        // and add them to the crawling queue.\n        await enqueueLinks();\n    },\n    // Uncomment this option to see the browser window.\n    // headless: false,\n});\n\n// Add first URL to the queue and start the crawl.\nawait crawler.run(['https://crawlee.dev']);\n```\n\nBy default, Crawlee stores data to `./storage` in the current working directory. You can override this directory via Crawlee configuration. For details, see [Configuration guide](https://crawlee.dev/js/docs/guides/configuration), [Request storage](https://crawlee.dev/js/docs/guides/request-storage) and [Result storage](https://crawlee.dev/js/docs/guides/result-storage).\n\n### Installing pre-release versions"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "微软开源多浏览器自动化与测试框架Playwright",
+    "title_en": "Playwright: Multi-browser automation and testing framework",
+    "github_repo_slug": "microsoft/playwright",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "microsoft/playwright",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Initialize a Playwright Test project with `npm init playwright@latest`, or install manually with `npm i -D @playwright/test` and `npx playwright install`.",
+      "Write a test file using `@playwright/test` to navigate to a URL, interact with elements via locators, and assert page title or element visibility.",
+      "Run tests in parallel across configured browsers in headless mode using `npx playwright test`.",
+      "Optionally inspect execution traces with `npx playwright show-trace trace.zip`.",
+      "Optionally install Playwright CLI with `npm install -g @playwright/cli@latest` or run Playwright MCP with `npx @playwright/mcp@latest`."
+    ],
+    "verification_goal_en": "Install `@playwright/test` and browser binaries in an ephemeral Ubuntu container, run a headless test suite against a target web page across Chromium, Firefox, and WebKit, and verify element location, assertions, browser context isolation, and trace generation.",
+    "detected_requirements_en": [
+      "Node.js and npm",
+      "Browser binaries downloaded via `npx playwright install` (Chromium, Firefox, WebKit)",
+      "Disk space for browser binaries and package dependencies (~250MB+ repository size)"
+    ],
+    "proposed_node": "ubuntu_rtx5060",
+    "estimated_minutes": 20
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3118,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.99,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.93,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.05,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.02,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.99
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.93
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.02
+      }
+    }
+  }
+}

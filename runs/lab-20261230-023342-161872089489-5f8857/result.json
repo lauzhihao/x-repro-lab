@@ -1,0 +1,102 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "Playwright is a TypeScript-first multi-browser automation and end-to-end testing framework that drives headless Chromium, Firefox, and WebKit through a unified API with built-in tracing, context isolation, and companion CLI/MCP tools.",
+  "summary_en": "Cloned microsoft/playwright (1.67.0-next), installed @playwright/test 1.66.1, scaffolded a project with create-playwright, downloaded Chromium/Firefox/WebKit binaries (1.4 GB in 27.7s), installed 214 missing Ubuntu 24.04 system libraries (189.8s), and ran a 5-test suite across all three engines plus show-trace, @playwright/mcp (0.0.88), and @playwright/cli (0.1.27). Chromium passed 5/5 with zero PID-limit events, and WebKit/Firefox rendered live docs and passed local locator/extraction tests, but strict --pids-limit=256 container capping caused process crashes across parallel runs and during multi-context Firefox/WebKit tests.",
+  "highlights": [
+    "Fast core setup: @playwright/test 1.66.1 installs in 5.14s (20 MB node_modules, 3 packages, 0 vulnerabilities) and npx playwright install downloads Chromium, headless shell, Firefox, WebKit, and ffmpeg in 27.73s.",
+    "Resilient locators, auto-waiting (400 ms async table render), DOM data extraction, browser context isolation, and storageState round-trip completed in 254-991 ms on Chromium (5/5 passed with 0 pids.events).",
+    "Trace artifacts (33-49 KB trace.zip with action logs, network data, screencast frames, and HTML snapshots) served cleanly over headless show-trace (HTTP 302 -> HTTP 200 OK), and both @playwright/mcp 0.0.88 and @playwright/cli 0.1.27 are published and runnable."
+  ],
+  "metrics": [
+    {
+      "name": "Shallow clone size & time",
+      "claimed": "~250MB+ repository size",
+      "observed": "112M in 6.87s (HEAD 56ff7ff, v1.67.0-next)",
+      "note": "git clone --depth 1; full browser cache is much larger"
+    },
+    {
+      "name": "@playwright/test install",
+      "claimed": "npm i -D @playwright/test",
+      "observed": "v1.66.1 in 5.14s, 20M node_modules (3 packages)",
+      "note": "create-playwright scaffolding took 5.53s with --quiet --no-browsers --lang TypeScript"
+    },
+    {
+      "name": "Browser binary download & disk",
+      "claimed": "npx playwright install (Chromium, Firefox, WebKit)",
+      "observed": "1.4G total in 27.73s",
+      "note": "chromium 426M, chromium_headless_shell 292M, firefox 322M, webkit 301M, ffmpeg 5.1M"
+    },
+    {
+      "name": "Missing Ubuntu 24.04 OS deps",
+      "claimed": "Browser dependencies",
+      "observed": "214 packages installed in 189.77s",
+      "note": "Reported by npx playwright install-deps --dry-run (mostly WebKit GStreamer/GTK4/fonts)"
+    },
+    {
+      "name": "Default parallel suite (8 workers, pids-limit=256)",
+      "claimed": "Parallel headless execution across 3 browsers",
+      "observed": "1/15 passed in 38.10s (pids.events max 52)",
+      "note": "8 concurrent browser workers hit the container 256-PID ceiling"
+    },
+    {
+      "name": "Per-project serial suite (--workers=1, domcontentloaded)",
+      "claimed": "Cross-browser test execution",
+      "observed": "Chromium 5/5 (50.8s, +0 PID hits); Firefox 3/5 (65.9s, +4); WebKit 4/5 (50.3s, +2)",
+      "note": "All 3 browsers captured valid screenshots of playwright.dev Installation docs; WebKit previously passed isolation in 841ms"
+    },
+    {
+      "name": "Local test speed (Chromium)",
+      "claimed": "Near-zero overhead context isolation & auto-wait",
+      "observed": "locators+400ms wait 991ms, isolation+storageState 346ms, trace flow 254ms",
+      "note": "auth-chromium.json was 427 bytes (1 cookie, 1 origin, 1 localStorage key)"
+    },
+    {
+      "name": "Trace artifact & show-trace",
+      "claimed": "trace.zip + npx playwright show-trace",
+      "observed": "33K (Chromium passing) / 49K (WebKit, 20 files); HTTP 200 OK",
+      "note": "Served headlessly via localhost port 9324 after 302 redirect"
+    },
+    {
+      "name": "Container peak memory",
+      "claimed": "N/A",
+      "observed": "3.48 GiB (3741532160 bytes)",
+      "note": "cgroup memory.peak across the 8-worker default run"
+    },
+    {
+      "name": "Companion packages",
+      "claimed": "@playwright/cli & @playwright/mcp",
+      "observed": "@playwright/mcp 0.0.88; @playwright/cli 0.1.27",
+      "note": "Both resolved and printed valid CLI help output via npx"
+    }
+  ],
+  "gotchas": [
+    "Default --pids-limit=256 in hardened containers is too low for Playwright: 8 parallel workers triggered 52 PID-limit hits across all engines, and even --workers=1 hit PID-limit crashes on Firefox (+4 to +7 hits even with dom.ipc.processCount=1 and fission disabled) and intermittently on WebKit (+1 to +2 hits); use a higher PID limit (e.g. 2048+) for multi-browser CI containers.",
+    "Browser binaries plus headless shell consume 1.4 GB on disk (far above the ~250 MB repo note), and Ubuntu 24.04 required 214 extra apt packages (~3 min install) even when base Chromium/GTK3 libs were already present.",
+    "create-playwright does not accept --yes or --install-deps=false; non-interactive scaffolding requires --quiet --no-browsers --lang TypeScript.",
+    "The README test navigating to https://playwright.dev/ can exceed the default 30s load timeout on slower international routes; using waitUntil: 'domcontentloaded' and a 60s timeout eliminated those timeouts.",
+    "Under --cap-drop=ALL, Firefox logs Sandbox: CanCreateUserNamespace() clone() failure: EPERM, and apt-get/tar need APT::Sandbox::User=root with a writable archive dir plus tar --no-same-owner."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Base container image lacked npm, npx, and git, and shipped Node v18.19.1",
+      "fix": "Installed git, unzip, xz-utils, ca-certificates via apt-get with -o APT::Sandbox::User=root and extracted Node.js v22.24.0 Linux x64 binary using tar --no-same-owner",
+      "outcome": "Node v22.24.0, npm 10.9.9, npx 10.9.9, and git 2.43.0 worked cleanly"
+    },
+    {
+      "issue": "Host-owned bind mount rejected root writes under --cap-drop=ALL (no CAP_DAC_OVERRIDE)",
+      "fix": "Applied chmod 777 on the disposable host temporary directory before writing repo and test files inside the container",
+      "outcome": "Clone, install, and screenshot writes succeeded"
+    },
+    {
+      "issue": "create-playwright rejected --yes --install-deps=false flags",
+      "fix": "Checked create-playwright --help and re-ran with --quiet --no-browsers --lang TypeScript",
+      "outcome": "Scaffolded cleanly in 5.53s"
+    },
+    {
+      "issue": "Default 8-worker run hit --pids-limit=256 (1/15 passed, pids.events max 52) and live playwright.dev load timed out at 30s",
+      "fix": "Switched to --workers=1 per project, added waitUntil: 'domcontentloaded' with 60s timeout, and tested Firefox single-process prefs (dom.ipc.processCount=1, fission.autostart=false)",
+      "outcome": "Chromium passed 5/5 (0 PID hits), WebKit 4/5, Firefox 3/5; confirmed remaining Firefox/WebKit crashes were strictly caused by the fixed 256-PID container ceiling"
+    }
+  ]
+}
