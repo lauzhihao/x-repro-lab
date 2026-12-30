@@ -1,0 +1,31 @@
+{
+  "run_id": "lab-20261231-002607-825605828937-81ef68",
+  "status": "completed",
+  "node": "prompt_cli",
+  "title": "Claude Code Game Studios agent and workflow skill template",
+  "post_url": "https://x.com/pengsonal/status/2138196825605828937",
+  "post_author": "pengsonal",
+  "decided_at": "2026-12-30T16:25:29.993Z",
+  "started_at": "2026-12-30T16:26:07.292Z",
+  "deadline_at": "2026-12-30T18:25:29.993Z",
+  "sla_minutes": 120,
+  "pid": 25516,
+  "pgid": 26872,
+  "ego_space_id": null,
+  "screenshots": [
+    "00-oneshot-run.png",
+    "01-title.png",
+    "02-gameplay.png",
+    "03-evidence-play.png",
+    "04-evidence-figures.png"
+  ],
+  "executor_bin": "agy",
+  "executor_model": "gemini-pro-orchestrator-neon",
+  "child_pid": 26872,
+  "child_pgid": 26872,
+  "exit_code": 0,
+  "exit_signal": null,
+  "stream_result_status": "SUCCESS",
+  "finished_at": "2026-12-30T16:37:57.105Z",
+  "elapsed_minutes": 12.5
+}

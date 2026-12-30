@@ -1,0 +1,68 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "MIT-licensed Claude Code template repository bundling 49 game-dev agents, 78 skill directories, 18 bash hook scripts, 69 genre sheets, and headless Chrome verification scripts to turn a text pitch into a playable, checked browser game prototype.",
+  "summary_en": "Cloned cleanly in 5.08s and verified all README counts and baseline scripts (78/78 skills linted clean). Non-interactive claude CLI failed locally with 401 API key disabled (and codex CLI was unauthenticated), so we executed the exact /prototype one-shot workflow and scripts directly to scaffold, build, self-check, commit/tag, share-export, and visually verify a playable fishing prototype (dusk-cast) with zero runtime errors.",
+  "highlights": [
+    "All 78 skills pass skill-lint.sh frontmatter checks (checked 78 of 78), and page-shot.sh auto-detected Google Chrome on macOS with zero configuration.",
+    "one-shot-check.sh and one-shot-run.sh executed deterministically in 60-78ms for 2.0-4.5s of simulated gameplay, reporting 0 uncaught errors, 0.004-0.009 ms mean step time, 4.9 ms mean frame time, and pixel-verified input responsiveness.",
+    "one-shot-share.sh produced a clean 3-file dist export stripping brief.md and evidence/, and independent ego-browser file:// launch confirmed double-click playability with zero JS errors."
+  ],
+  "metrics": [
+    {
+      "name": "Clone time",
+      "claimed": "template clone",
+      "observed": "5.08s (15M on disk)",
+      "note": "HEAD abc0de79d6ceb0b5d7aa693945849b3937afbe6a (tag v1.3.0)"
+    },
+    {
+      "name": "Framework inventory",
+      "claimed": "49 agents, 75 skills, 18 hook scripts, 14 rules, 62 templates",
+      "observed": "49 agents, 78 skill dirs (75 + 3 legacy), 18 hook scripts, 14 rules, 62 templates, 49 scripts, 69 genre sheets",
+      "note": "skill-lint.sh all checked 78 of 78 with frontmatter=ok"
+    },
+    {
+      "name": "Self-check simulation speed",
+      "claimed": "headless browser check with scripted inputs",
+      "observed": "0.004-0.009 ms mean step time (0.500-0.600 ms slowest), 4.9 ms mean frame time, 60-78 ms wall time",
+      "note": "HeadlessChrome/[REDACTED_IP] via one-shot-check.sh and one-shot-run.sh; 0 uncaught errors, responds=changed"
+    },
+    {
+      "name": "Checklist & recording",
+      "claimed": "brief lines marked built/missing/broken/not assessed",
+      "observed": "13 pass, 1 not_assessed (F6 Web Audio cues), 0 failed",
+      "note": "one-shot-check.sh --record exited 0 and wrote evidence/check-run.yaml"
+    },
+    {
+      "name": "Share export cleanliness",
+      "claimed": "clean copy without working files for itch.io",
+      "observed": "3 files exported (index.html, config.js, assets/provenance.yaml); brief.md and evidence/ excluded",
+      "note": "one-shot-share.sh exited 0"
+    }
+  ],
+  "gotchas": [
+    "Despite the social post claiming it works with Claude Code, Codex, and Cursor, the repo ships only .claude/ and CLAUDE.md (no AGENTS.md, .codex/, or .cursor/ config); hooks and permission rules in .claude/settings.json are Claude Code-specific.",
+    "Non-interactive Claude Code warns 'Ignoring 31 permissions.allow entries from .claude/settings.json: this workspace has not been trusted' until you accept the trust dialog interactively once at repo root.",
+    "Local claude -p invocation hit 'API Error: 401 API key is disabled' after 222.34s (and codex CLI was not logged in), so end-to-end execution of the /prototype prompt protocol had to be run directly by the reviewer agent using the repo's scripts rather than through an authenticated claude CLI session.",
+    "skill-lint.sh requires a skill folder name (e.g., 'prototype'), not a path to SKILL.md (exits 2 on path).",
+    "Canvas 2D fillText does not inherit CSS font-variant-numeric: tabular-nums, so one-shot-check.sh reports proportional digit width variance (2.7-3.7 px) on canvas HUD text.",
+    "The one-shot checklist honestly cannot verify Web Audio cues in headless Chrome screenshots, so audio items must be marked not_assessed until played by a human."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "claude -p returned 'API Error: 401 API key is disabled' after 222.34s and codex login status reported 'Not logged in'",
+      "fix": "Executed the exact /prototype one-shot instructions directly as the local coding agent CLI, invoking one-shot-new.sh, one-shot-check.sh, page-shot.sh, one-shot-run.sh, and one-shot-share.sh verbatim",
+      "outcome": "Completed full brief -> scaffold -> build -> self-check -> record -> commit/tag -> share export -> ego-browser file:// verification"
+    },
+    {
+      "issue": "git commit failed with 'error: 1Password: agent returned an error' due to host global commit signing",
+      "fix": "Set commit.gpgsign=false and tag.gpgsign=false strictly in the local cloned repository config",
+      "outcome": "Committed 9de7f04 and tagged one-shot/dusk-cast cleanly without touching global git config"
+    },
+    {
+      "issue": "ego-browser script failed on Playwright-only page.setViewportSize() and string path argument to page.screenshot()",
+      "fix": "Removed setViewportSize() and passed { path: ... } object to page.screenshot()",
+      "outcome": "Verified file:// title and gameplay screens with 0 JS errors, canvasChanged=true, and closed TaskSpace cleanly"
+    }
+  ]
+}

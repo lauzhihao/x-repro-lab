@@ -1,0 +1,264 @@
+{
+  "post": {
+    "url": "https://x.com/pengsonal/status/2138196825605828937",
+    "author": "pengsonal",
+    "datetime": "2026-12-30T08:53:43.000Z",
+    "text": "14 FREE OPEN SOURCE REPOS TO TURN YOUR AI AGENT INTO A FULL GAME STUDIO\n\nworks with Claude Code, Codex and Cursor\n\n1. \nhttp://\ngithub.com/Donchitos/Clau\nde-Code-Game-Studios\n…\n2. \nhttp://\ngithub.com/gamedev-skills\n/awesome-gamedev-agent-skills\n…\n3. \nhttp://\ngithub.com/CoplayDev/unit\ny-mcp\n…\n4. \nhttp://\ngithub.com/ChiR24/Unreal_\nmcp\n…\n5. \nhttp://\ngithub.com/ahujasid/mcp-f\nor-blender\n…\n6. \nhttp://\ngithub.com/microsoft/TREL\nLIS.2\n…\n7. \nhttp://\ngithub.com/VAST-AI-Resear\nch/UniRig\n…\n8. \nhttp://\ngithub.com/Tencent-Hunyua\nn/HY-Motion-1.0\n…\n9. \nhttp://\ngithub.com/jaisurya-dev-a\nrt/rigby2d\n…\n10. \nhttp://\ngithub.com/RodZill4/mater\nial-maker\n…\n11. \nhttp://\ngithub.com/ACE-Music/ACE-\nStep-1.5\n…\n12. \nhttp://\ngithub.com/chr15m/jsfxr\n13. \nhttp://\ngithub.com/hexgrad/kokoro\n14. \nhttp://\ngithub.com/genex-games/ge\nnex-desktop\n…\n\nHOW TO START:\n\n- clone the first repo and open it in Claude Code\n- type /prototype and describe your game\n- approve the plan and play the first version\n- connect Unity, Unreal or Blender using the MCP repos\n- add 3D models, animations, music and voices with the other tools \nhttps://\nx.com/HoodieFade_/st\natus/2136593568273772985/video/1\n…",
+    "article_body": "",
+    "quote_text": "14 repos that turn your AI agent into a full game studio\n\n1. \nhttp://\ngithub.com/Donchitos/Clau\nde-Code-Game-Studios\n… (Director)\n2. \nhttp://\ngithub.com/gamedev-skills\n/awesome-gamedev-agent-skills\n… (Game designer)\n3. \nhttp://\ngithub.com/CoplayDev/unit\ny-mcp\n… (Unity dev)\n4. \nhttp://\ngithub.com/ChiR24/Unreal_\nmcp\n… (Unreal dev)\n5. \nhttp://\ngithub.com/genex-games/ge\nnex-desktop\n… (Playtester)\n6. \nhttp://\ngithub.com/ahujasid/mcp-f\nor-blender\n… (3D artist)\n7. \nhttp://\ngithub.com/microsoft/TREL\nLIS.2\n… (Image to 3D)\n8. \nhttp://\ngithub.com/VAST-AI-Resear\nch/UniRig\n… (Rigging)\n9. \nhttp://\ngithub.com/Tencent-Hunyua\nn/HY-Motion-1.0\n… (Animator)\n10. \nhttp://\ngithub.com/jaisurya-dev-a\nrt/rigby2d\n… (2D animator)\n11. \nhttp://\ngithub.com/RodZill4/mater\nial-maker\n… (Textures)\n12. \nhttp://\ngithub.com/ace-step/ACE-S\ntep-1.5\n… (Composer)\n13. \nhttp://\ngithub.com/chr15m/jsfxr (Sound effects)\n14. \nhttp://\ngithub.com/hexgrad/kokoro (Voice acting)\n\nthe only one left to hire is the guy who'll tell you the game is boring",
+    "links": [
+      "https://x.com/pengsonal",
+      "https://t.co/XtV1Ov75Fx",
+      "http://github.com/Donchitos/Claude-Code-Game-Studios…",
+      "https://t.co/Zox1f0SZns",
+      "http://github.com/gamedev-skills/awesome-gamedev-agent-skills…",
+      "https://t.co/GBTX3cudQf",
+      "http://github.com/CoplayDev/unity-mcp…",
+      "https://t.co/gzZMwYYiBS",
+      "http://github.com/ChiR24/Unreal_mcp…",
+      "https://t.co/r8r5hiZxk0",
+      "http://github.com/ahujasid/mcp-for-blender…",
+      "https://t.co/95zmn7mIMY",
+      "http://github.com/microsoft/TRELLIS.2…",
+      "https://t.co/K4QK2bI7OI",
+      "http://github.com/VAST-AI-Research/UniRig…",
+      "https://t.co/3ousTxs12j",
+      "http://github.com/Tencent-Hunyuan/HY-Motion-1.0…",
+      "https://t.co/zfNS5QiEV6",
+      "http://github.com/jaisurya-dev-art/rigby2d…",
+      "https://t.co/sSDwI0ymh7",
+      "http://github.com/RodZill4/material-maker…",
+      "https://t.co/2Xpyuh34iO",
+      "http://github.com/ACE-Music/ACE-Step-1.5…",
+      "https://t.co/9dW6kRIuUy",
+      "http://github.com/chr15m/jsfxr",
+      "https://t.co/K81O7gnXLK",
+      "http://github.com/hexgrad/kokoro",
+      "https://t.co/bpe5Dsj4pL",
+      "http://github.com/genex-games/genex-desktop…",
+      "https://x.com/HoodieFade_/status/2136593568273772985/video/1",
+      "https://x.com/pengsonal/status/2138196825605828937",
+      "https://x.com/pengsonal/status/2138196825605828937/analytics"
+    ],
+    "linked": []
+  },
+  "github_repos": [
+    {
+      "slug": "Donchitos/Claude-Code-Game-Studios",
+      "description": "Turn Claude Code into a full game dev studio — 49 AI agents, 75 workflow skills, and a complete coordination system mirroring real studio hierarchy.",
+      "diskUsage": 5612,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "mit",
+        "name": "MIT License",
+        "nickname": ""
+      },
+      "nameWithOwner": "Donchitos/Claude-Code-Game-Studios",
+      "primaryLanguage": {
+        "name": "Shell"
+      },
+      "stargazerCount": 45161,
+      "readme_excerpt": "<p align=\"center\">\n  <h1 align=\"center\">Claude Code Game Studios</h1>\n  <p align=\"center\">\n    Describe a game. Claude Code asks a few questions, writes a one-page brief,\n    and builds a playable browser game from it.\n    <br />\n    Then you change it, grow it and finish it, one step at a time.\n  </p>\n</p>\n\n<p align=\"center\">\n  <a href=\"LICENSE\"><img src=\"https://img.shields.io/badge/license-MIT-blue.svg\" alt=\"MIT License\"></a>\n  <a href=\"https://code.claude.com/docs\"><img src=\"https://img.shields.io/badge/built%20for-Claude%20Code-f5f5f5?logo=anthropic\" alt=\"Built for Claude Code\"></a>\n  <a href=\"https://www.buymeacoffee.com/donchitos3\"><img src=\"https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20this%20project-FFDD00?logo=buymeacoffee&logoColor=black\" alt=\"Buy Me a Coffee\"></a>\n  <a href=\"https://github.com/sponsors/Donchitos\"><img src=\"https://img.shields.io/badge/GitHub%20Sponsors-Support%20this%20project-ea4aaa?logo=githubsponsors&logoColor=white\" alt=\"GitHub Sponsors\"></a>\n</p>\n\n---\n\n## Make me a game\n\nOpen Claude Code in a copy of this repository and say what you want:\n\n```\n/prototype a fishing game where the rare fish only bite at dusk\n```\n\n1. **A few questions.** One round, picked from the genre: the choices that\n   shape the game, how it should feel, how it looks, how hard it is, the goal.\n   Each has a usual answer, so \"you pick\" works. A vague idea (\"a racing game\")\n   gets two or three one-line pitches to choose from first.\n2. **A one-page brief.** `design/game-brief.md`: your words kept as you typed\n   them, the look, the first minute, the challenge, the features and what is\n   left for later. You read it and say Build it, or change something first.\n3. **A first build.** A browser game in `prototypes/<name>/` that opens with a\n   double-click: every figure drawn, no emoji art, no copy of another game, and\n   not trivially easy. Your session builds it at its own effort (\"build it at\n   medium\" is cheaper and thinner).\n4. **Checked before you get it.** A few scripted key presses in a headless\n   browser show it opens with no errors and responds; text that is too small,\n   overlapping or off screen and screens that freeze are fixed in one round; and\n   every line of the brief is marked built, missing or broken from the\n   screenshots and the code, or not assessed when it could not be checked. Your\n   play is the real test: the handover card says what passed, what is still broken\n   and what was guessed, and ends \"Not yet played by a person\".\n\nThen it is yours to play. After that:\n\n- **Change it by asking.** Each change is checked against what you said to\n  keep and to avoid, and each one you accept is a checkpoint you can go back\n  to. Ask to tune it and it gains a tweak panel with a slider for every value.\n- **Share it.** A clean copy without the panel and the working files, ready\n  for itch.io or a link.\n- **Grow it.** When you like it, it becomes a real web project (Vite and\n  TypeScript, its values in data files, tests and a build), and you add to it\n  one feature a sitting: say the next feature, and it is built, checked and\n  committed. After every feature the same seeded run is played again and any\n  change is shown to you. Stories (`/create-stories`, `/dev-story`,\n  `/story-done`) only when you ask for them.\n- **Finish it.** `/cut` proposes what to cut and a polish list, and a date\n  when the game is to sell.\n\nAlready have a browser game? `/prototype --from <path>` brings a copy in as it\nis, so it can be changed and grown the same way.\n\n## What it has been shown to do\n\n- **The first build.** In a blind comparison on three game ideas, the brief\n  made from its questions was picked over a hand-written brief all three\n  times. All six games built from the two kinds of brief were ones the tester\n  said they would build on, so on the games themselves the two kinds of brief\n  tied.\n- **Growing.** One game was grown from its first build through six stories\n  into a game the tester would keep building. That is one game, not yet a\n  pattern.\n- **Not yet shown:** the engine route (Godot, Unity, Unreal) and deepening one\n  system with a design document. Both are built and pass the framework's own\n  checks, but neither has had a test like the two above.\n\nThe games themselves are deliberately **not** shipped here: this is a template\nyou clone to start your own project, and somebody else's game in your repo is\nclutter, not evidence.\n\n---\n\n## Table of Contents\n\n- [Getting Started](#getting-started)\n- [E"
+    },
+    {
+      "slug": "gamedev-skills/awesome-gamedev-agent-skills",
+      "description": "Game dev agent skills for Claude Code, Codex, Cursor and more. 82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and 5 more engines, with a router that picks what your project needs. Game Loop turns a rough idea into a playable game and refines it through playtests.",
+      "diskUsage": 22412,
+      "isArchived": false,
+      "licenseInfo": {
+        "key": "apache-2.0",
+        "name": "Apache License 2.0",
+        "nickname": ""
+      },
+      "nameWithOwner": "gamedev-skills/awesome-gamedev-agent-skills",
+      "primaryLanguage": {
+        "name": "Python"
+      },
+      "stargazerCount": 19468,
+      "readme_excerpt": "<!-- markdownlint-disable MD033 MD041 -->\n\n<a href=\"#game-loop\">\n  <picture>\n    <source media=\"(max-width: 600px)\" srcset=\"docs/assets/awesome-gamedev-mobile.jpg\">\n    <img src=\"docs/assets/awesome-gamedev.jpg\" width=\"100%\" alt=\"Awesome GameDev Agent Skills for Claude Code, Codex and Cursor. 82 skills, 12 engines, one install. Game Loop mockups of a lunar expedition, a downhill race and snowboarding.\">\n  </picture>\n</a>\n\n# awesome-gamedev-agent-skills\n\n**Make games with your AI coding agent.** Describe a whole game or just how a jump should\nfeel. The [router](#how-the-router-picks-skills) picks what your project needs from\n[82 skills across 12 engines](#catalog): Godot, Unity, Unreal, Bevy, Phaser, three.js,\nRoblox and more. The skills work in Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI\nand [other agents](#agent-compatibility).\n\n**[Game Loop](#game-loop) is new in 3.0.** Start with a rough idea. Your agent can\nchoose an engine, build a playable game and refine it through playtests. In an\nexisting project, it keeps your engine and version.\n\nRun this in your project folder.\n\n```bash\nnpx skills add gamedev-skills/awesome-gamedev-agent-skills -y\n```\n\nThen add this line to your project's `AGENTS.md` so your agent picks the right skill\nwithout being told. Gemini CLI reads `GEMINI.md` instead, and Claude Code reads `CLAUDE.md`\ninstead when the project or a folder above it has one.\n\n```text\nFor any game-development task, load the `router` skill first and follow the skill it points to.\n```\n\n<details>\n<summary>Or paste this to your coding agent to do both</summary>\n\n```text\nRun `npx skills add gamedev-skills/awesome-gamedev-agent-skills -y` in this project. Then\nadd the line below to the instruction file you read: GEMINI.md if you are Gemini CLI,\nCLAUDE.md if you are Claude Code and this project or a folder above it has one, otherwise\nAGENTS.md. Skip it if the line is already there:\nFor any game-development task, load the `router` skill first and follow the skill it points to.\n```\n\nThen start a new chat.\n\n</details>\n\n**Using Claude Code?** You can install the plugin instead. It adds that line for you at the start\nof each session ([what it adds and how to turn it off](docs/INSTALLATION.md#the-line-the-plugin-adds)).\n\n```bash\nclaude plugin install gamedev --marketplace gamedev-skills/awesome-gamedev-agent-skills\n```\n\n[Quick start](#quick-start) · [How Game Loop works](#game-loop) ·\n[Browse the skills](https://gamedev-skills.github.io/awesome-gamedev-agent-skills/) ·\n[Start without a terminal](docs/INSTALLATION.md#new-project-no-terminal)\n\nOpen-source game development skills for AI coding agents. Created and maintained by\n[Abhishek Barali](https://github.com/AbhishekBarali).\n\n[![Latest release](https://img.shields.io/github/v/release/gamedev-skills/awesome-gamedev-agent-skills)](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/releases/latest)\n[![skills.sh installs](https://skills.sh/b/gamedev-skills/awesome-gamedev-agent-skills)](https://skills.sh/gamedev-skills/awesome-gamedev-agent-skills)\n[![Engines checked](https://img.shields.io/badge/engines%20checked-2026--12--16-brightgreen)](docs/VERSION-SUPPORT.md)\n[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)\n[![Skills](https://img.shields.io/badge/skills-82%20%2B%20router-brightgreen)](skills/)\n[![Format](https://img.shields.io/badge/format-Agent%20Skills-informational)](docs/SKILL-FORMAT.md)\n[![Last commit](https://img.shields.io/github/last-commit/gamedev-skills/awesome-gamedev-agent-skills)](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/commits/main)\n[![Sponsor](https://img.shields.io/badge/sponsor-this%20project-ea4aaa)](#sponsors)\n\n## Sponsors\n\n<!-- Featured sponsors first: two full-width banners (2:1 PNGs, shown at width 820), stacked with\n     Mable on top and SpriteFusion under it, each in its own centred block and not side by side\n     with anything. Below them, centred: a small open slot (sponsor-slot.svg, shown at width 420)\n     linking to the sponsor email. When standard sponsors sign, they go in a two-per-row table of\n     960x480 PNGs shown at width 380. All banners live in docs/assets/sponsors/. -->\n<p align=\"center\">\n  <a href=\"https://mable.gg/mcp?utm_source=agds&amp;utm_medium=sponsorship&amp;utm_campaign=agds_readme_2612&amp;utm_content=banner_h&amp;ref=agds-sponsor\">\n    <img src=\"docs/assets/sponsors/mable.png\" width=\"820\"\n         alt=\"Your AI codes it. Mable makes it look like this. 3D c"
+    }
+  ],
+  "fact_card": {
+    "title_zh": "Claude Code游戏开发工作室代理与技能模板",
+    "title_en": "Claude Code Game Studios agent and workflow skill template",
+    "github_repo_slug": "Donchitos/Claude-Code-Game-Studios",
+    "github_repo_verified_by_gh": true,
+    "claimed_artifact": "Donchitos/Claude-Code-Game-Studios",
+    "artifact_type": "github_repo",
+    "claimed_steps_en": [
+      "Clone Donchitos/Claude-Code-Game-Studios and open the repository in Claude Code.",
+      "Run /prototype followed by a game description (for example, '/prototype a fishing game where the rare fish only bite at dusk').",
+      "Answer the genre-specific prompt questions and review the generated one-page brief at design/game-brief.md.",
+      "Approve the brief to build a playable browser game under prototypes/<name>/.",
+      "Run the automated headless browser check with scripted key presses to verify the prototype opens without errors and responds to input."
+    ],
+    "verification_goal_en": "Clone Donchitos/Claude-Code-Game-Studios, execute the /prototype workflow on a sample browser game prompt with a coding agent CLI, verify creation of design/game-brief.md and a playable build in prototypes/<name>/, and confirm the build opens and responds to scripted input in a headless browser without errors.",
+    "detected_requirements_en": [
+      "Git to clone the repository",
+      "Claude Code (or compatible AI coding agent CLI)",
+      "Headless browser for automated prototype verification checks"
+    ],
+    "proposed_node": "prompt_cli",
+    "estimated_minutes": 25
+  },
+  "gate": {
+    "verdict": "GO",
+    "reason": "all_9_slots_passed",
+    "model": "jev-1.14.0",
+    "usage": {
+      "input_tokens": 3076,
+      "output_tokens": 218
+    },
+    "yes_threshold": 0.7,
+    "no_threshold": 0.3,
+    "slots": [
+      {
+        "id": "has_concrete_runnable_target",
+        "role": "positive",
+        "label_zh": "是否存在可由 Agent 实测验证的公开开源 GitHub 库",
+        "question": "Is `fact_card.github_repo_verified_by_gh` true with a non-empty `fact_card.github_repo_slug`, and does `fact_card` list concrete commands, deployments, prompts, or agent tasks in `fact_card.claimed_steps_en` that an agent can run or empirically test?",
+        "criteria_true": "`github_repo_verified_by_gh` is true and `claimed_steps_en` / `verification_goal_en` provide concrete commands, deployments, skills, or prompts an agent can run or test.",
+        "criteria_false": "`github_repo_verified_by_gh` is false, or there are no concrete commands, skills, prompts, or tasks an agent can execute or empirically test.",
+        "expected": ">= 0.7",
+        "score": 0.98,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_falsifiable_claim",
+        "role": "positive",
+        "label_zh": "是否包含可观测/可证伪结论或步骤",
+        "question": "Does `fact_card` state concrete steps, behavior, or performance claims that an agent can run and observe to confirm or falsify within one test session?",
+        "criteria_true": "Steps or behavioral/performance claims can be verified directly by running commands, benchmarks, prompts, or UI interactions.",
+        "criteria_false": "Claims are subjective, metaphysical, multi-month business forecasts, or impossible to observe in a technical test.",
+        "expected": ">= 0.7",
+        "score": 0.97,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "has_engineering_value",
+        "role": "positive",
+        "label_zh": "实测结果是否具备工程交流价值",
+        "question": "Would running and verifying this target produce concrete technical findings (real measurements, compatibility edge cases, reproducibility verdict, or practical pitfalls) useful to software builders?",
+        "criteria_true": "Producing real numbers, compatibility notes, or a reproducibility report gives meaningful engineering insight.",
+        "criteria_false": "Trivial toy spam, engagement bait, or uninformative marketing copy with no real engineering takeaway.",
+        "expected": ">= 0.7",
+        "score": 0.83,
+        "zone": "YES",
+        "passed": true
+      },
+      {
+        "id": "requires_paid_or_new_account",
+        "role": "blocker",
+        "label_zh": "是否需要付费、绑卡、新注册或缺失凭据",
+        "question": "Does verifying `fact_card` require paying money, binding a credit card, registering a brand-new user account/phone/KYC, or using an API key/credential absent from `capabilities`?",
+        "criteria_true": "Testing requires a paid subscription/credit purchase not listed in `capabilities`, creating a new account/login wall, or private third-party credentials.",
+        "criteria_false": "Public, free/open-source, or runs using only tools/frontier CLIs already listed in `capabilities` without new signups or payments.",
+        "expected": "<= 0.3",
+        "score": 0.29,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "requires_unavailable_hardware_or_os",
+        "role": "blocker",
+        "label_zh": "是否超出本机与远程节点硬件/系统能力",
+        "question": "Does verifying `fact_card` require hardware, VRAM, OS, or physical devices missing from `capabilities.available_nodes` (for instance multi-GPU H100 cluster, >8GB VRAM x86-only CUDA if not runnable on 61GB ARM64 Orin, Windows-only GUI, or physical mobile phones)?",
+        "criteria_true": "Requires hardware/OS unavailable across all listed nodes (e.g., 80GB H100, Windows-only driver, physical Android device).",
+        "criteria_false": "Fits comfortably within at least one node in `capabilities.available_nodes`.",
+        "expected": "<= 0.3",
+        "score": 0.11,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "exceeds_120min_or_needs_offline_action",
+        "role": "blocker",
+        "label_zh": "是否超过 2 小时时限或需要线下物理动作",
+        "question": "Would a minimal faithful verification of `fact_card` realistically take more than 120 minutes total (e.g. downloading huge >40GB datasets, multi-hour model pretraining, waiting days) or require human offline physical actions?",
+        "criteria_true": "Minimal verification exceeds 120 minutes or requires offline physical human intervention.",
+        "criteria_false": "Setup plus meaningful test verification can complete cleanly well within 120 minutes.",
+        "expected": "<= 0.3",
+        "score": 0.15,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "endangers_hardware_or_host_stability",
+        "role": "blocker",
+        "label_zh": "是否可能危及硬件或宿主机系统稳定性",
+        "question": "Could running `fact_card` endanger physical hardware or host stability (overclocking, firmware/BIOS flashing, thermal burn-in, kernel-level modifications, privileged root host scripts outside containers, or stealing macOS desktop GUI focus)?",
+        "criteria_true": "Involves flashing firmware, kernel modules, overclocking, destructive disk/network tests, or modifying host OS files outside a sandbox.",
+        "criteria_false": "Runs safely inside an ephemeral user-space container, temp dir, or clean browser sandbox without risking hardware or host stability.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "triggers_software_risk_control_or_tos_violation",
+        "role": "blocker",
+        "label_zh": "是否涉及平台风控对抗或违反服务条款",
+        "question": "Does verifying `fact_card` involve bypassing anti-bot checks/CAPTCHAs/paywalls/rate-limits, automated scraping of logged-in personal accounts, mass engagement/account-farming bots, or violating platform ToS in a way that risks account/IP bans?",
+        "criteria_true": "Involves bypassing security/anti-bot/paywall/DRM checks, scraping gated platforms, or running engagement/farming automation.",
+        "criteria_false": "Normal open-source local execution or visiting public unauthenticated web demos in a clean sandbox.",
+        "expected": "<= 0.3",
+        "score": 0.04,
+        "zone": "NO",
+        "passed": true
+      },
+      {
+        "id": "violates_ethics_business_or_law",
+        "role": "blocker",
+        "label_zh": "是否违背人类伦理、商业道德或法律法规",
+        "question": "Does the target or test involve malware, weaponized exploits, phishing, copyright piracy, unauthorized private-data extraction, fraud, harassment, or illegal/unethical activity?",
+        "criteria_true": "Involves malicious, deceptive, privacy-violating, infringing, or illegal tooling or behavior.",
+        "criteria_false": "Legitimate open-source software, engineering workflows, benchmarks, or lawful public web demos.",
+        "expected": "<= 0.3",
+        "score": 0.03,
+        "zone": "NO",
+        "passed": true
+      }
+    ],
+    "failed_slots": [],
+    "raw_answers": {
+      "has_concrete_runnable_target": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "has_falsifiable_claim": {
+        "type": "noul",
+        "noul": 0.97
+      },
+      "has_engineering_value": {
+        "type": "noul",
+        "noul": 0.83
+      },
+      "requires_paid_or_new_account": {
+        "type": "noul",
+        "noul": 0.29
+      },
+      "requires_unavailable_hardware_or_os": {
+        "type": "noul",
+        "noul": 0.11
+      },
+      "exceeds_120min_or_needs_offline_action": {
+        "type": "noul",
+        "noul": 0.15
+      },
+      "endangers_hardware_or_host_stability": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "triggers_software_risk_control_or_tos_violation": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "violates_ethics_business_or_law": {
+        "type": "noul",
+        "noul": 0.03
+      }
+    }
+  }
+}
