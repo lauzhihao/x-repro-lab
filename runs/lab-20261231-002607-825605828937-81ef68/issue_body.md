@@ -280,3 +280,8 @@ bash .claude/scripts/one-shot-run.sh prototypes/dusk-cast \
 - skill-lint.sh requires a skill folder name (e.g., 'prototype'), not a path to SKILL.md (exits 2 on path).
 - Canvas 2D fillText does not inherit CSS font-variant-numeric: tabular-nums, so one-shot-check.sh reports proportional digit width variance (2.7-3.7 px) on canvas HUD text.
 - The one-shot checklist honestly cannot verify Web Audio cues in headless Chrome screenshots, so audio items must be marked not_assessed until played by a human.
+
+### Quote Tweet Draft
+> For Claude Code devs turning a pitch into a playable browser game, this packs 78 skills, 60-78 ms headless Chrome checks, and a 3-file export. Heads up: only .claude/ ships, no Codex or Cursor config.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/67

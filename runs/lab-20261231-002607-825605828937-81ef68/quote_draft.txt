@@ -1,0 +1,3 @@
+For Claude Code devs turning a pitch into a playable browser game, this packs 78 skills, 60-78 ms headless Chrome checks, and a 3-file export. Heads up: only .claude/ ships, no Codex or Cursor config.
+
+Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/67
