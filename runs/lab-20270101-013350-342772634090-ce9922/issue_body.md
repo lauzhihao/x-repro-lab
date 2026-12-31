@@ -370,3 +370,8 @@ CLEANUP_OK
 - Gemma 4 models are 4.59-6.58 GB on the Ollama registry (2.84 GB as Q4_0 GGUF) and emit a separate thinking reasoning trace by default (increasing token count and latency on simple prompts); with only ~1.4 GiB free VRAM, Ollama fell back to 0/36 layers on GPU while still keeping a 92 MiB CUDA compute buffer.
 - Even for a 397 MB model (qwen2.5:0.5b), Ollama conservatively split 19/25 layers onto GPU under 1.4 GiB free VRAM; passing num_gpu=99 unlocked 25/25 layers (100% GPU) and boosted eval speed from 249.7-319.7 tok/s to 384.4 tok/s.
 - Piping or scripting after ollama run inside bash -s causes ollama run to consume trailing stdin as prompt context unless stdin is redirected from /dev/null.
+
+### Quote Tweet Draft
+> Ollama lets builders run open-weight LLMs locally via CLI or OpenAI-compatible APIs. It booted in 2.54s and hit 384.4 tok/s on qwen2.5:0.5b, though the CUDA runtime takes 4.4 GiB on disk.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/68
