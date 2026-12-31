@@ -1,0 +1,113 @@
+{
+  "verdict": "verified_with_numbers",
+  "matches_claim": true,
+  "what_it_does_en": "Ollama is a Go-based local model runner and REST/OpenAI-compatible server built on llama.cpp that lets developers pull or import open-weight LLMs and call them via CLI, HTTP API, Python, or JavaScript.",
+  "summary_en": "Deployed Ollama v0.40.26 inside an unprivileged Linux Docker container on an RTX 5060 (Blackwell compute 12.0, ~1.4 GiB free VRAM alongside an existing workload) and verified CUDA 13.0 GPU discovery in 2.54s startup. Small model qwen2.5:0.5b ran at 249.7-384.4 tok/s (100% GPU with num_gpu=99, +593 MiB VRAM) across CLI, interactive PTY, /api/chat, /v1/chat/completions, custom Modelfile, Python, and JavaScript clients. Imported gemma-4-E2B-it-Q4_0.gguf (2.84 GB) in 4.73s with automatic Gemma 4 renderer/thinking detection, running cleanly at 24.0-26.8 tok/s under hybrid CPU-mapped execution (+213 MiB VRAM).",
+  "highlights": [
+    "Fast CUDA 13.0 Blackwell (compute 12.0) detection on RTX 5060 with 2.542s server startup, hitting 384.4 tok/s eval on qwen2.5:0.5b (100% GPU, +593 MiB VRAM) and 319.7 tok/s via warm /api/chat.",
+    "Full developer workflow verified end-to-end: CLI, interactive PTY (/bye exit 0), native /api/chat, OpenAI-compatible /v1/chat/completions with cached_tokens reporting, custom Modelfile, ollama-python 0.6.5, and ollama-js 0.6.4.",
+    "Raw GGUF import of gemma-4-E2B-it-Q4_0.gguf (2.84 GB) took 4.73s and auto-selected Ollama's gemma4 renderer/parser with separate thinking and content fields, answering 17*23=391 accurately at 26.8 tok/s."
+  ],
+  "metrics": [
+    {
+      "name": "Server startup latency",
+      "claimed": "not specified",
+      "observed": "2.542 s",
+      "note": "Measured until localhost:11434/api/version returned {\"version\":\"0.40.26\"}"
+    },
+    {
+      "name": "Extracted runtime footprint",
+      "claimed": "~107 MB repo size",
+      "observed": "4.4 GiB",
+      "note": "Bundled Ollama v0.40.26 binary plus CUDA v12/v13 and CPU backend libraries"
+    },
+    {
+      "name": "qwen2.5:0.5b pull time (397 MB)",
+      "claimed": "not specified",
+      "observed": "1167.12 s (~0.34 MB/s)",
+      "note": "Constrained by registry.ollama.ai bandwidth from the test host"
+    },
+    {
+      "name": "qwen2.5:0.5b cold CLI (--verbose)",
+      "claimed": "not specified",
+      "observed": "12.45 tok/s eval, 30.27 s load",
+      "note": "12%/88% CPU/GPU (19/25 layers on GPU, +529 MiB VRAM, num_ctx=4096)"
+    },
+    {
+      "name": "qwen2.5:0.5b warm CLI (--verbose)",
+      "claimed": "not specified",
+      "observed": "249.72 tok/s eval, 342.64 tok/s prompt",
+      "note": "2.168 s total duration at default num_ctx=4096"
+    },
+    {
+      "name": "qwen2.5:0.5b warm REST /api/chat",
+      "claimed": "stream: false endpoint works",
+      "observed": "319.7 tok/s eval, 2613.3 tok/s prompt",
+      "note": "0.228 s total duration (68 output tokens)"
+    },
+    {
+      "name": "qwen2.5:0.5b forced full GPU (num_gpu=99)",
+      "claimed": "fits within <=8GB VRAM",
+      "observed": "384.4 tok/s eval, 100% GPU",
+      "note": "25/25 layers on GPU, 481 MB model footprint, +593 MiB VRAM delta"
+    },
+    {
+      "name": "qwen2.5:0.5b Python & JS clients",
+      "claimed": "official client chat() works",
+      "observed": "289.7 tok/s (Python 0.6.5), 309.1 tok/s (JS 0.6.4)",
+      "note": "0.350 s (Python) and 0.254 s (JS) end-to-end with prompt cache hit"
+    },
+    {
+      "name": "Gemma 4 manifest sizes (registry)",
+      "claimed": "ollama run gemma4",
+      "observed": "4.59 GB (e2b), 6.58 GB (latest/e4b)",
+      "note": "Checked directly against registry.ollama.ai manifests"
+    },
+    {
+      "name": "gemma4-e2b GGUF import time",
+      "claimed": "Modelfile import supported",
+      "observed": "4.73 s",
+      "note": "2.84 GB gemma-4-E2B-it-Q4_0.gguf (SHA256 verified)"
+    },
+    {
+      "name": "gemma4-e2b REST /api/chat & CLI",
+      "claimed": "Gemma 4 chat generation",
+      "observed": "26.4 tok/s API, 24.04 tok/s CLI, 26.8 tok/s Python",
+      "note": "0/36 layers offloaded with 1.4 GiB free VRAM; +213 MiB VRAM for CUDA compute buffer; separate thinking field enabled by default"
+    }
+  ],
+  "gotchas": [
+    "README install.sh fails in unprivileged minimal containers (requires root/sudo and zstd for .tar.zst extraction), and the extracted Linux CUDA runtime takes 4.4 GiB on disk rather than the ~107 MB repo size.",
+    "ollama-python 0.6.5 returns a plain dict from chat() rather than an object with attributes, so the README snippet response.message.content raises AttributeError (use response['message']['content'] instead). ollama-js 0.6.4 matches the README snippet verbatim.",
+    "Gemma 4 models are 4.59-6.58 GB on the Ollama registry (2.84 GB as Q4_0 GGUF) and emit a separate thinking reasoning trace by default (increasing token count and latency on simple prompts); with only ~1.4 GiB free VRAM, Ollama fell back to 0/36 layers on GPU while still keeping a 92 MiB CUDA compute buffer.",
+    "Even for a 397 MB model (qwen2.5:0.5b), Ollama conservatively split 19/25 layers onto GPU under 1.4 GiB free VRAM; passing num_gpu=99 unlocked 25/25 layers (100% GPU) and boosted eval speed from 249.7-319.7 tok/s to 384.4 tok/s.",
+    "Piping or scripting after ollama run inside bash -s causes ollama run to consume trailing stdin as prompt context unless stdin is redirected from /dev/null."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "install.sh exited 1 inside unprivileged container (no sudo, no zstd); GitHub Releases and Docker Hub were unreachable or stalled from the remote host.",
+      "fix": "Fetched official ollama/ollama:0.40.26 OCI binary and library layers via 16 parallel curl byte-range requests from a public OCI registry mirror, verified manifest SHA256 digests, and extracted directly into /work/ollama.",
+      "outcome": "Resolved in 78.7 s (71.9 MB/s on runtime layer); verified CUDA 13.0 RTX 5060 support."
+    },
+    {
+      "issue": "Python urllib failed with HTTP 403 when following OCI CDN 302 redirects.",
+      "fix": "Switched byte-range layer downloads to curl so Authorization headers are stripped on cross-host redirects.",
+      "outcome": "Resolved; all chunks downloaded and passed SHA256 verification."
+    },
+    {
+      "issue": "pip install ollama stalled backtracking pydantic after ReadTimeoutError against default PyPI.",
+      "fix": "Cancelled the stalled install and re-ran pip install from a public PyPI mirror with --timeout 60.",
+      "outcome": "Installed ollama-python 0.6.5 cleanly (88.5 MB/s wheel download)."
+    },
+    {
+      "issue": "Initial ollama pull qwen2.5:0.5b exited 141 (SIGPIPE) when piped into head -n 10 under pipefail.",
+      "fix": "Redirected progress output to a log file and re-ran ollama pull, resuming the partial blob.",
+      "outcome": "Completed pull and SHA256 verification cleanly."
+    },
+    {
+      "issue": "registry.ollama.ai capped throughput around ~0.3-1 MB/s from the host (making the 4.59 GB gemma4:e2b registry pull impractical within budget), and ollama run inside bash -s consumed trailing script stdin.",
+      "fix": "Downloaded SHA256-verified gemma-4-E2B-it-Q4_0.gguf (2.84 GB) in 100 s via 16 parallel byte-range requests from a public Hugging Face GGUF mirror and imported it via Modelfile; re-ran CLI with < /dev/null and ran SDK tests in a separate invocation.",
+      "outcome": "Verified real Gemma 4 E2B inference across REST API, CLI, Python, and JavaScript clients."
+    }
+  ]
+}
