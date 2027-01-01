@@ -288,3 +288,8 @@ Removed `/tmp/brain-snapshot.md`, `/tmp/skills-snapshot.md`, `/tmp/brain-snapsho
 - `.claude/settings.json` sets PostToolUse `"matcher": "brain/"` (a path fragment), whereas Claude Code matches PostToolUse matchers against tool names (e.g., Write/Edit/MultiEdit); config mismatch found statically (not fired via live Claude API tool call due to local 401 auth error).
 - Skill prompt inconsistencies: `plan/SKILL.md` tells agents not to edit `brain/index.md` (assuming the hook works) while the other skills instruct manual updates; `meditate/SKILL.md` Step 6 permits merging principles while `meditate/references/agents.md` forbids proposing merges; `plan`/`review` reference unbundled skills (`find-skills`, `skill-creator`); `ruminate` hardcodes `model: opus` and `TeamCreate`.
 - Local environment note: `claude -p` API calls returned `401 API key is disabled` and `codex` was not logged in, so live hook/skill-discovery probes used offline `claude -p --setting-sources project` while the 5 workflow skills were evaluated by fresh local subagents reading the exact verbatim `SKILL.md` files.
+
+### Quote Tweet Draft
+> For Claude Code builders wanting persistent Markdown memory, this 524K kit injects context in 17ms so sessions start fast. Symlink .claude/skills to .agents/skills, or 0/6 skills load in 2.1.358.
+> 
+> Full test log & gotchas: https://github.com/lauzhihao/x-repro-lab/issues/69
