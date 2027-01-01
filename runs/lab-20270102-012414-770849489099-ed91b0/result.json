@@ -1,0 +1,75 @@
+{
+  "verdict": "repro_with_gotcha",
+  "matches_claim": true,
+  "what_it_does_en": "A lightweight MIT-licensed Markdown/Obsidian vault, 16 starter engineering principles, 6 agent skills, and 2 Claude Code hooks that inject persistent memory at session start and guide reflection, history mining, vault pruning, phased planning, and code review.",
+  "summary_en": "Cloned poteto/brainmaxxing (commit ec4d8e4, 36 files, 524K) into a sample Python project and verified all scripts, startup hook injection, skill discovery, and all 5 workflow skills (reflect, plan, review, meditate, ruminate). The core learning and work-structuring loop works strongly—reflect even generated a working AST check script, review caught all 4 planted defects plus 2 extra bugs, and meditate pruned 4/4 seeded bad notes while avoiding duplicate principles. However, the stock install hits concrete portability and Claude Code integration bugs: auto-index-brain.sh corrupts brain/index.md on macOS BSD sed and strips plans/index, .agents/skills/ is not auto-discovered by Claude Code 2.1.358 without symlinking .claude/skills, and .claude/settings.json uses a file-path PostToolUse matcher ('brain/') instead of tool names.",
+  "highlights": [
+    "Fast, zero-dependency starter kit: cloned in 4.63s (524K, 16 principles, 6 skills, 2 hooks, all scripts already +x); SessionStart inject-brain.sh ran in 17ms inside Claude Code 2.1.358, snapshot.sh ran in 21-44ms, and extract-conversations.py processed synthetic JSONL archives in 32-33ms with clean isMeta/system-reminder/length/date filtering.",
+    "Strong principle-grounded skill loop: /reflect created a working stdlib AST checker (scripts/check_utc_timestamps.py) instead of a passive note; /plan produced 9 cohesive phases with static+runtime verification and zero code edits; /review caught 4/4 planted defects plus 2 extra bugs and returned Revise; /meditate deleted 4/4 bad notes and surfaced 12 genuine skill/hook inconsistencies.",
+    "Clean /ruminate history mining: correctly extracted recurring user corrections with verbatim quotes (explicit HTTP timeouts, no silent except blocks), recognized already-enforced UTC timestamp rules to avoid duplicate notes, and discarded one-off and test-padding noise."
+  ],
+  "metrics": [
+    {
+      "name": "Clone time and repo footprint",
+      "claimed": "16 principles, 6 skills, 2 hooks",
+      "observed": "4634.2 ms clone; 36 non-git files, 524K total; 16 principles, 6 skills, 2 hooks (commit ec4d8e4)",
+      "note": "All 4 shell/Python scripts shipped executable (+x)."
+    },
+    {
+      "name": "SessionStart hook (inject-brain.sh)",
+      "claimed": "Injects brain index at startup",
+      "observed": "exit 0, 17 ms inside Claude Code 2.1.358 (797 bytes, 25 lines emitted)",
+      "note": "Verified live in Claude Code 2.1.358 stream-json and debug log."
+    },
+    {
+      "name": "Claude Code 2.1.358 skill discovery",
+      "claimed": "Copy .agents/skills/ into project",
+      "observed": "0/6 discovered from .agents/skills/ alone (17 total); 6/6 discovered after symlinking .claude/skills -> ../.agents/skills (23 total)",
+      "note": "Observed via system/init event in stream-json."
+    },
+    {
+      "name": "auto-index-brain.sh on macOS starter vault",
+      "claimed": "Rebuilds index when files change",
+      "observed": "Rewrote untouched starter brain/index.md (1002.6 ms), turned ## Principles into ## Uprinciples, dropped ## Plans ([[plans/index]]), duplicated [[principles]] under ## Other",
+      "note": "Add/delete runs took 29.2 ms and 23.0 ms and produced ## Ucodebase."
+    },
+    {
+      "name": "snapshot.sh runtime",
+      "claimed": "Concatenates vault and skills for audits",
+      "observed": "brain/: 44.3 ms (19 files, 19266 B); .agents/skills/: 21.3 ms (7 files, 30070 B)",
+      "note": "Exit 0 with clean === path === delimiters."
+    },
+    {
+      "name": "extract-conversations.py runtime & filtering",
+      "claimed": "Parses JSONL history into batches with date/size filters",
+      "observed": "32.0 ms (5/6 files extracted, 2 batches); 33.0 ms with --from (4/6 extracted); isMeta/system-reminder/<=10-char skipped; 800/3000-char truncation enforced",
+      "note": "Malformed JSON lines tolerated without failing."
+    },
+    {
+      "name": "Workflow skill evaluations (5 skills)",
+      "claimed": "reflect, plan, review, meditate, ruminate work end-to-end",
+      "observed": "5/5 produced contract-compliant outputs (reflect: 1 AST script + 1 note; plan: 9 phases + testing matrix; review: 5 numbered issues, Revise; meditate: 4/4 bad notes pruned, 0 duplicate principles, 12 skill findings; ruminate: 2 recurring gaps surfaced with quotes)",
+      "note": "Executed via fresh local subagents following verbatim SKILL.md contracts because local Claude API key returned 401."
+    }
+  ],
+  "gotchas": [
+    "auto-index-brain.sh fails on macOS BSD sed: `sed 's/./\\U&/'` writes literal `## Uprinciples` and `## Ucodebase` instead of capitalizing section headers.",
+    "auto-index-brain.sh excludes `index.md` (`! -name \"index.md\"`) and overlaps root-file matching (`grep \"^${section}\\(/\\|$\\)\"` vs `grep -v '/'`), causing drift even on the untouched starter vault, deleting `[[plans/index]]`, and duplicating `[[principles]]` under `## Other`.",
+    "README instructs copying skills to `.agents/skills/` only, but Claude Code 2.1.358 discovered 0/6 skills there until `.claude/skills` was symlinked to `../.agents/skills` (which registered all 6/6 skills and slash commands).",
+    "`.claude/settings.json` sets PostToolUse `\"matcher\": \"brain/\"` (a path fragment), whereas Claude Code matches PostToolUse matchers against tool names (e.g., Write/Edit/MultiEdit); config mismatch found statically (not fired via live Claude API tool call due to local 401 auth error).",
+    "Skill prompt inconsistencies: `plan/SKILL.md` tells agents not to edit `brain/index.md` (assuming the hook works) while the other skills instruct manual updates; `meditate/SKILL.md` Step 6 permits merging principles while `meditate/references/agents.md` forbids proposing merges; `plan`/`review` reference unbundled skills (`find-skills`, `skill-creator`); `ruminate` hardcodes `model: opus` and `TeamCreate`.",
+    "Local environment note: `claude -p` API calls returned `401 API key is disabled` and `codex` was not logged in, so live hook/skill-discovery probes used offline `claude -p --setting-sources project` while the 5 workflow skills were evaluated by fresh local subagents reading the exact verbatim `SKILL.md` files."
+  ],
+  "self_healing_events": [
+    {
+      "issue": "Claude Code 2.1.358 `system/init` registered 0/6 brainmaxxing skills from `.agents/skills/` alone.",
+      "fix": "Created symlink `sample-app/.claude/skills -> ../.agents/skills` and re-ran the `claude -p --setting-sources project` init probe.",
+      "outcome": "All 6/6 skills and slash commands (`brain`, `meditate`, `plan`, `reflect`, `review`, `ruminate`) registered immediately (total skills 17 -> 23, slash commands 45 -> 51)."
+    },
+    {
+      "issue": "Local `claude -p` API requests failed with `401 API key is disabled` (retrying until timeout) and `codex` reported `Not logged in`.",
+      "fix": "Split verification into (a) offline `claude -p --setting-sources project` probes (~165-210 ms, zero API calls) for SessionStart hook execution and skill discovery, and (b) fresh local subagents executing each verbatim `SKILL.md` for the 5 workflow skills.",
+      "outcome": "Completed full end-to-end verification of scripts, SessionStart hook, skill registration, and all 5 workflow skills; explicitly noted the PostToolUse matcher finding as static config inspection."
+    }
+  ]
+}
